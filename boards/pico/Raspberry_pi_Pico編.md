@@ -145,7 +145,7 @@
 > 確認: インストール完了後、左側のアクティビティバーに Raspberry Pi のアイコンが表示されれば成功。  
 > ![Raspberry Pi アイコン表示](images/p1/p1_1_VSCode_InstallCheck.png)
 
-> 注意: 拡張機能のインストール後、必要なツールや SDK の自動ダウンロードがバックグラウンドで実行される場合がある。画面右下の通知が消えるまで待つこと。また、同名の非公式拡張機能と間違えないよう、発行元が **raspberry-pi** であることを必ず確認すること。
+> 注意: 拡張機能のインストール後、必要なツールや SDK の自動ダウンロードがバックグラウンドで実行される場合がある。画面右下の通知が消えるまで待つこと。また、同名の非公式拡張機能と間違えないよう、発行元が **raspberry-pi** であることを必ず確認すること。s
 
 ---
 
@@ -280,8 +280,122 @@
 
 ## 3. プロジェクト作成
 
+本章では、VS Code の公式拡張機能（Raspberry Pi Pico）を用いて、マイコン用の新規 C/C++ プロジェクトを作成する手順と、生成されるフォルダ・ファイルの構成について説明します。
+
+---
+
 ### 3.1 新規プロジェクトの作成
-### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
+
+本節では、VS Code 上で新規 C/C++ プロジェクトを作成する手順を記載する。  
+各題材（第 4 章以降）を進める際は、本節の手順をベースとし、題材ごとに指定されたオプション項目にチェックを入れてプロジェクトを作成すること。
+
+1. VS Code を起動する。  
+2. 左側のアクティビティバーにある **Raspberry Pi** のアイコンをクリックする。  
+   <img src="images/p3/p3_1_pico_icon.png" alt="Raspberry Pi アイコン選択" width="600">  
+3. サイドバーの **Project** メニューから **New C/C++ Project** をクリックする。  
+   <img src="images/p3/p3_1_new_project.png" alt="New C/C++ Project 選択" width="600">  
+4. プロジェクト作成画面が開いたら、**Name** に任意のプロジェクト名（半角英数字）を入力する。  
+   <img src="images/p3/p3_1_project_name.png" alt="プロジェクト名入力" width="600">  
+5. **Board type** のプルダウンから、使用するマイコンを選択する。  
+   * **Pico W を使用する場合**: **Pico W** を選択する。  
+   * **Pico 2 W を使用する場合**: **Pico 2 W** を選択する。  
+   <img src="images/p3/p3_1_board_select.png" alt="ボード選択画面" width="600">  
+6. **Location** の「Change」をクリックし、プロジェクトを保存するフォルダを選択する。  
+   <img src="images/p3/p3_1_location.png" alt="保存先フォルダ選択" width="600">  
+7. **Features** 欄で、各題材で指定されたオプションにチェックを入れる。  
+   <img src="images/p3/p3_1_features.png" alt="オプション選択欄" width="600">  
+8. **Create** ボタンをクリックする。  
+   <img src="images/p3/p3_1_create_btn.png" alt="Create ボタン押下" width="600">
+
+> 確認: 新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに `CMakeLists.txt` やソースファイル（`.c` / `.cpp`）が生成されていれば成功。  
+> ![プロジェクト生成完了画面](images/p3/p3_1_project_created.png)
+
+> 注意:
+> * **ボード間の互換性について**: Pico W（RP2040）と Pico 2 W（RP2350）は搭載されているマイコンのアーキテクチャが異なるため、プロジェクトの互換性はない。**Pico W では Pico 2 W 用のプロジェクトは動作せず、Pico 2 W でも Pico W 用のプロジェクトは動作しない**ため、必ず手元のボードと一致する **Board type** を選択すること。
+> * **文字種・パスについて**: プロジェクト名（**Name**）や保存先パス（**Location**）には、全角文字（日本語）や半角スペースを含めないこと。ビルドエラーの原因となる。
+> * **初回作成時の待ち時間**: 初回作成時は SDK やビルドツールの初期化に数分かかる場合があるため、画面右下の通知が消えるまで待つこと。
+
+<details>
+<summary>New C/C++ Project の設定項目一覧（クリックして詳細を表示）</summary>
+
+プロジェクト作成画面で設定する全項目の役割は以下の通りです。
+
+#### Basic Settings（基本設定）
+
+| 項目名 | 内容 | 本手順書での基本設定 |
+|---|---|---|
+| **Name** | プロジェクト名（半角英数字のみ。全角や半角スペースは不可） | 題材ごとに指定する名称 |
+| **Example（ボタン）** | 公式のサンプルプロジェクトからベースを選択するボタン | 押下不要（空のプロジェクトから作成） |
+| **Board type** | 開発対象のマイコンを選択するプルダウン | 手元のボード（**Pico W** または **Pico 2 W**）を選択 |
+| **Architecture (Pico 2)** | **Pico 2 W** 選択時に有効となる CPU アーキテクチャ（ARM / RISC-V）の選択 | デフォルト（**ARM**）のまま |
+| **Location（Change ボタン）** | プロジェクトフォルダの保存先パスを指定するボタン | 任意の作業フォルダ（全角・半角スペース不可） |
+| **Select Pico SDK version** | 使用する Raspberry Pi Pico SDK のバージョン選択 | デフォルト（インストール済みの最新版）のまま |
+
+#### Features（ハードウェア機能・周辺機器）
+
+※ チェックを入れた機能のライブラリが `CMakeLists.txt` に自動で追加されます（本手順書では未チェックのまま作成します）。
+
+| 項目名 | 内容 |
+|---|---|
+| **SPI** | SPI（Serial Peripheral Interface）通信ライブラリを有効化 |
+| **I2C interface** | I2C（Inter-Integrated Circuit）通信ライブラリを有効化 |
+| **UART** | ハードウェア UART 通信の制御ライブラリを有効化 |
+| **PIO interface** | プログラマブル I/O（PIO）制御ライブラリを有効化 |
+| **DMA support** | ダイレクトメモリアクセス（DMA）転送ライブラリを有効化 |
+| **HW interpolation** | ハードウェア補間器（Interpolator）ライブラリを有効化 |
+| **HW watchdog** | ハードウェアウォッチドッグタイマ（WDT）ライブラリを有効化 |
+| **HW timer** | ハードウェアタイマ・アラーム制御ライブラリを有効化 |
+| **HW clocks** | システムクロック制御ライブラリを有効化 |
+
+#### Stdio support（標準入出力設定）
+
+| 項目名 | 内容 | 本手順書での基本設定 |
+|---|---|---|
+| **Console over UART** | `printf` などの標準出力を UART ピン経由で出力する設定 | 題材 3（UART 出力）などで使用 |
+| **Console over USB (disables other USB use)** | `printf` などの標準出力を USB ケーブル経由で PC に出力する設定 | 題材 1 などで使用 |
+
+#### Code generation options（コード生成オプション）
+
+| 項目名 | 内容 | 本手順書での基本設定 |
+|---|---|---|
+| **Run the program from RAM rather than flash** | プログラムをフラッシュメモリではなく RAM 上に配置して実行する設定 | 未チェック（フラッシュ実行） |
+| **Use project name as entry point file name** | メインのソースファイル名を `main.c` ではなく `<プロジェクト名>.c` にする設定 | チェックあり（デフォルト） |
+| **Generate C++ code** | メインのソースファイルを C（`.c`）ではなく C++（`.cpp`）として生成する設定 | C++ で記述する場合にチェックを入れる |
+| **Enable C++ RTTI (Uses more memory)** | C++ の実行時型情報（`dynamic_cast` や `typeid`）を有効化（メモリ消費増） | 未チェック（必要時のみ有効化） |
+| **Enable C++ exceptions (Uses more memory)** | C++ の例外処理（`try` / `catch`）を有効化（メモリ消費増） | 未チェック（必要時のみ有効化） |
+
+#### Pico wireless options（無線チップ・オンボード LED 設定）
+
+| 項目名 | 内容 | 本手順書での基本設定 |
+|---|---|---|
+| **None** | 無線機能およびオンボード LED 制御ライブラリを使用しない設定 | オンボード LED や無線を使わない題材で選択 |
+| **Pico W onboard LED** | オンボード LED（無線チップ経由）を制御するためのライブラリを有効化 | 題材 1（LED 点滅）などで選択 |
+| **Polled lwIP** | ポーリング方式の TCP/IP ネットワークスタック（lwIP）を有効化 | 本手順書では使用しない |
+| **Background lwIP** | バックグラウンド（割込み）方式の TCP/IP ネットワークスタック（lwIP）を有効化 | 本手順書では使用しない |
+
+#### Debugger（デバッガ設定）
+
+| 項目名 | 内容 | 本手順書での基本設定 |
+|---|---|---|
+| **DebugProbe (CMSIS-DAP) [Default]** | Raspberry Pi デバッグプローブ（USB 接続）を使用する設定 | **こちらを選択（デフォルト）** |
+| **SWD (Pi host, on Pi 5 it requires Linux Kernel >= 6.6.47)** | Raspberry Pi 本体の GPIO ピンから直接 SWD デバッグを行う設定 | 選択しない |
+
+#### CMake Tools（拡張機能連携）
+
+| 項目名 | 内容 | 本手順書での基本設定 |
+|---|---|---|
+| **Enable CMake-Tools extension integration** | VS Code の CMake Tools 拡張機能との連携を有効化する設定 | 未チェック（デフォルト） |
+
+#### 画面下部の操作ボタン
+
+| ボタン名 | 役割 |
+|---|---|
+| **Show（Hide） Advanced Options** | 高度なビルドオプション（コンパイラ設定など）の追加表示・非表示を切り替え |
+| **Cancel** | プロジェクト作成を中止して画面を閉じる |
+| **Create** | 入力・選択した設定内容で新規プロジェクトを生成する |
+
+</details>
+
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
 <!-- 各題材の節は「作るもの → 配線 → プログラム → ビルドと書込み → 動作確認」の順で書く -->
