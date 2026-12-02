@@ -1043,14 +1043,14 @@ int main(void)
 第 4 章のプログラムでは、1 つのループ内で経過時間を計算したり、タイマ割込みと共有変数・割込み禁止処理を組み合わせてタイミングを管理したりする必要があった。
 
 FreeRTOS を導入すると、機能ごとに独立したタスクとして記述できる。  
-そのため、**他の処理の待ち時間を意識したタイミング調整や複雑な割込み管理を書かずに、複数の処理を同時に動かしやすくなる**。
+そのため、<br>他の処理の待ち時間を意識したタイミング調整や複雑な割込み管理を書かずに、複数の処理を同時に動かしやすくなる</b>。
 
 </details>
 
 <details>
 <summary>1 コア動作と 2 コア動作（SMP）の違い(クリックして詳細を表示)</summary>
-Pico W および Pico 2 W には、計算を行う頭脳（CPU コア）が **2 つ** 搭載されている。  
-FreeRTOS では、設定によって **1 つのコアだけを使う動き** と **2 つのコアを同時に使う動き（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）** を切り替えられる。
+Pico W および Pico 2 W には、計算を行う頭脳（CPU コア）が <b>2 つ</b> 搭載されている。  
+FreeRTOS では、設定によって <b>1 つのコアだけを使う動き</b> と <b>2 つのコアを同時に使う動き（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）</b> を切り替えられる。
  
 | 比較項目 | 1 コア動作（本手順書の標準設定） | 2 コア動作（SMP） |
 |---|---|---|
@@ -1063,13 +1063,13 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 あらかじめ [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照して新規プロジェクトを作成したうえで、以下の手順を実施する。
 
 1. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。  
-2. 下記のリンクより、[FreeRTOS-Kernel 公式 GitHub](https://github.com/FreeRTOS/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。  
+2. 下記のリンクより、[Raspberry Pi 公式 FreeRTOS-Kernel GitHub](https://github.com/raspberrypi/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。  
 3. ページ右上の **Code** ボタンをクリックする。  
    <img src="images/p3/p3_5_freertos_code.png" alt="FreeRTOS-Kernel Code ボタン" width="600">
 4. **Download ZIP** をクリックしてダウンロードする。  
    <img src="images/p3/p3_5_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="600">
 5. ダウンロードした ZIP ファイルを展開する。  
-   <img src="images/p3/p3_5_freertos_unzip_1.png" alt="FreeRTOS-Kernel 解凍" width="600">
+   <img src="images/p3/p3_5_freertos_unzip.png" alt="FreeRTOS-Kernel 解凍" width="600">
 6. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更し、プロジェクトのルートフォルダ直下に配置する。  
    <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="600">
 7. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
@@ -1138,6 +1138,15 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    #define INCLUDE_vTaskDelayUntil                 1                       // 一定周期で正確に待機する関数を有効化
    #define INCLUDE_vTaskDelay                      1                       // 指定した時間だけタスクを待機させる関数を有効化
    #define INCLUDE_xTaskGetSchedulerState          1                       // スケジューラの動作状態を取得する関数を有効化
+   #define INCLUDE_xTimerPendFunctionCall          1                       // 割込みからタイマ管理タスクへ処理を委譲する関数を有効化
+
+   // RP2350（Pico 2 W / Cortex-M33）固有ハードウェア設定
+   #define configENABLE_FPU                        1                       // 浮動小数点演算ユニット（FPU）を有効化（1: 有効）
+   #define configENABLE_MPU                        0                       // メモリ保護ユニット（MPU）を無効化（0: 無効）
+   #define configENABLE_TRUSTZONE                  0                       // セキュリティ機能（TrustZone）を無効化（0: 無効）
+
+   // アサーション（異常検知）設定
+   #define configASSERT( x ) if( ( x ) == 0 ) { portDISABLE_INTERRUPTS(); for( ;; ); }
 
    #endif /* FREERTOS_CONFIG_H */
    ```
@@ -1159,7 +1168,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
    </details>
 
-9. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **2 箇所** に設定を追記して保存する。
+9. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **3 箇所** に設定を追記して保存する。
 
    <img src="images/p3/p3_5_freertos_cmakelists.png" alt="FreeRTOS CMakeLists" width="600">
 
@@ -1182,10 +1191,24 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
      # Initialise the Raspberry Pi Pico SDK
      pico_sdk_init()
 
-     include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2350_ARM_NTZ/non_secure/FreeRTOS_Kernel_import.cmake)
+     include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2350_ARM_NTZ/FreeRTOS_Kernel_import.cmake)
      ```
 
-   #### ② ファイル下部の `target_link_libraries` に FreeRTOS ライブラリを追記する
+   #### ② `add_executable` の直下にインクルードフォルダ設定を追記する
+   `FreeRTOSConfig.h` を読み込ませるため、`add_executable(...)` ブロックのすぐ下に以下の `target_include_directories` を追記する（`プロジェクト名` の部分は、作成したプロジェクト名に合わせる）。
+
+   ```cmake
+   add_executable(プロジェクト名
+       プロジェクト名.c
+   )
+
+   # FreeRTOSConfig.h を読み込むためにルートフォルダを追加
+   target_include_directories(プロジェクト名 PRIVATE
+       ${CMAKE_CURRENT_LIST_DIR}
+   )
+   ```
+
+   #### ③ ファイル下部の `target_link_libraries` に FreeRTOS ライブラリを追記する
    ファイル下部にある `target_link_libraries`（ライブラリ設定）を探し、`FreeRTOS-Kernel-Heap4` を追記する（`プロジェクト名` の部分は、作成したプロジェクト名そのままにしておく）。
 
    ```cmake
@@ -1199,11 +1222,11 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
    > 注意:
    > * `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
-   > * `target_link_libraries` の直上にある `target_include_directories` に `${CMAKE_CURRENT_LIST_DIR}` が含まれていることを確認する（新規作成時のテンプレートに最初から記述されている場合は変更不要）。
+   > * ② の `target_include_directories` がテンプレートに最初から記述されている場合は、重複して書かずに `${CMAKE_CURRENT_LIST_DIR}` が含まれていることだけ確認すればよい。
 
    </details>
    
-10. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。
+10. `CMakeLists.txt` を編集したため、コマンドパレット（`Ctrl + Shift + P`）から **Raspberry Pi Pico: Configure CMake** を実行したうえで、[4.1.5 ビルド](#415-ビルド) を参照してビルドを実行する。
 
 > 確認: ビルドがエラーなく完了すれば成功。
 
