@@ -1023,33 +1023,50 @@ int main(void)
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 
-本章では、リアルタイム OS（RTOS）である **FreeRTOS** を導入し、複数タスクの並行動作およびタスク間通信の実装と実機での動作確認を行う。
+本章では、**FreeRTOS** をプロジェクトに導入する。  
+複数の処理を並行して動かす方法や、処理同士でデータを受け渡す方法の実装と動作確認を行う。
 
 ---
 
 ### 5.1 FreeRTOSの導入・設定
 
-この節では、FreeRTOS の概要とコア動作の違いを理解したうえで、FreeRTOS-Kernel をプロジェクトに導入してビルドできるよう設定する。
+**FreeRTOS** を導入すると、プログラムの処理を **タスク** と呼ばれる単位に分割できる。  
+これにより、複数の処理を並行して動かすことが可能になる。
 
-**FreeRTOS** は、組込みシステム向けに広く使われているオープンソースのリアルタイム OS であり、その中核プログラムである **FreeRTOS-Kernel** を導入することで、処理を **タスク** と呼ばれる単位に分割して並行実行できる。  
-[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照し、あらかじめ新規プロジェクトを作成しておくこと。
+本節で理解してほしい内容は以下の通り。
+* **RTOS なし（第 4 章）と比べて何が楽になるか**
+* **1 コア動作と 2 コア動作（SMP）の違い**
+* **FreeRTOS をプロジェクトへ導入・設定する手順**
 
-#### 5.1.1 1 コア動作と 2 コア動作（SMP）の違い
+> <details>
+> <summary>RTOS なしの題材との違い(クリックして詳細を表示)</summary>
+> <div style="padding-left: 1.2em;">
+> 第 4 章のプログラムでは、1 つのループ内で経過時間を計算したり、タイマ割込みと共有変数・割込み禁止処理を組み合わせてタイミングを管理したりする必要があった。
+>
+> FreeRTOS を導入すると、機能ごとに独立したタスクとして記述できる。  
+> そのため、**他の処理の待ち時間を意識したタイミング調整や複雑な割込み管理を書かずに、複数の処理を同時に動かしやすくなる**。
+>
+> </div>
+> </details>
 
-Pico W（RP2040）および Pico 2 W（RP2350）はいずれも CPU コアを **2 つ** 搭載している。FreeRTOS では、設定によって **1 コアのみを使う動作** と **2 コアを同時に使う動作（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）** を選択できる。
+> <details>
+> <summary>1 コア動作と 2 コア動作（SMP）の違い(クリックして詳細を表示)</summary>
+> <div style="padding-left: 1.2em;">
+> Pico W および Pico 2 W には、計算を行う頭脳（CPU コア）が **2 つ** 搭載されている。  
+> FreeRTOS では、設定によって **1 つのコアだけを使う動き** と **2 つのコアを同時に使う動き（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）** を切り替えられる。
+> 
+> | 比較項目 | 1 コア動作（本手順書の標準設定） | 2 コア動作（SMP） |
+> |---|---|---|
+> | **タスクの動き方** | **1 つのコアだけ**を使い、複数のタスクを高速に切り替えながら並行して動かす | **2 つのコアの両方**にタスクを割り振り、本当に同時に動かす |
+> | **扱いやすさ** | 同時に動く処理が 1 つずつ切り替わるため、データの衝突が起きにくく扱いやすい | 2 つの処理が同時に同じデータへ触れることがあるため、順番待ちの制御が必要になる |
+> </details>
 
-| 比較項目 | 1 コア動作（本手順書の標準設定） | 2 コア動作（SMP） |
-|---|---|---|
-| **タスクの実行方法** | **コア 0 のみ**を使用し、OS が短時間でタスクを高速に切り替えながら並行実行する（擬似的な同時実行） | **コア 0 とコア 1 の両方**にタスクを自動で割り振り、2 つのタスクを物理的に完全同時実行する |
-| **排他制御の難易度** | 同時に動くタスクは常に 1 つのため、データ競合が起きにくく扱いやすい | 2 つのコアが同時にメモリやペリフェラルへアクセスするため、排他制御（ミューテックスやスピンロック）の設計が重要になる |
-| **主な設定マクロ** | `configNUMBER_OF_CORES` を未設定（または `1`）にする | `configNUMBER_OF_CORES` を `2` に設定し、SMP 用オプションを有効化する |
+#### 5.1.1 FreeRTOS の導入と設定手順
 
-> 注意: 本手順書（題材 5・題材 6）では、基礎的なマルチタスクの仕組みを安全に学ぶため、**1 コア動作** の設定を使用する。2 コア（SMP）で動作させたい場合は、`FreeRTOSConfig.h` に `#define configNUMBER_OF_CORES 2` などの SMP 用マクロを追記する。
-
-#### 5.1.2 FreeRTOS-Kernel の導入と設定手順
+あらかじめ [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照して新規プロジェクトを作成したうえで、以下の手順を実施する。
 
 1. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。
-2. 下記のリンクより、[FreeRTOS-Kernel 公式 GitHub](https://github.com/FreeRTOS/FreeRTOS-Kernel) にアクセスする。
+2. 下記のリンクより、[FreeRTOS-Kernel 公式 GitHub](https://github.com/FreeRTOS/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。
 3. ページ右上の **Code** ボタンをクリックする。
 4. **Download ZIP** をクリックしてダウンロードする。  
    <img src="images/p5/p5_2_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="600">
@@ -1061,305 +1078,136 @@ Pico W（RP2040）および Pico 2 W（RP2350）はいずれも CPU コアを **
 
    <details>
    <summary>FreeRTOSConfig.hの記述内容(クリックして詳細を表示)</summary>
-   `FreeRTOSConfig.h` ファイル内のコードを以下の内容に変更する。
+   FreeRTOS の動作に必要な全設定が含まれているため、以下のコードを**すべて**コピーして `FreeRTOSConfig.h` に貼り付ける。
 
    ```c
    #ifndef FREERTOS_CONFIG_H
    #define FREERTOS_CONFIG_H
 
-   #define configUSE_PREEMPTION                    1
-   #define configUSE_PORT_OPTIMISED_TASK_SELECTION 0
-   #define configUSE_TICKLESS_IDLE                 0
-   #define configCPU_CLOCK_HZ                      150000000
-   #define configTICK_RATE_HZ                      ((TickType_t)1000)
-   #define configMAX_PRIORITIES                    5
-   #define configMINIMAL_STACK_SIZE                ((configSTACK_DEPTH_TYPE)256)
-   #define configMAX_TASK_NAME_LEN                 16
-   #define configUSE_16_BIT_TICKS                  0
-   #define configIDLE_SHOULD_YIELD                 1
-   #define configUSE_TASK_NOTIFICATIONS            1
-   #define configTASK_NOTIFICATION_ARRAY_ENTRIES   3
-   #define configUSE_MUTEXES                       1
-   #define configUSE_RECURSIVE_MUTEXES             1
-   #define configUSE_COUNTING_SEMAPHORES           1
-   #define configQUEUE_REGISTRY_SIZE               10
-   #define configUSE_QUEUE_SETS                    0
-   #define configUSE_TIME_SLICING                  1
-   #define configUSE_NEWLIB_REENTRANT              0
-   #define configENABLE_BACKWARD_COMPATIBILITY     0
-   #define configNUM_THREAD_LOCAL_STORAGE_POINTERS 5
+   // スケジューリング・タスク基本設定
+   #define configUSE_PREEMPTION                    1                       // 優先度が高いタスクへの自動切り替えを有効化（1: 有効）
+   #define configUSE_PORT_OPTIMISED_TASK_SELECTION 0                       // 汎用的なタスク選択方式を使用（0: 汎用方式）
+   #define configUSE_TICKLESS_IDLE                 0                       // アイドル時の省電力（ティックレス）機能を無効化（0: 無効）
+   #define configCPU_CLOCK_HZ                      150000000               // マイコンの動作周波数（Pico 2 W: 150 MHz / Pico W: 125 MHz）
+   #define configTICK_RATE_HZ                      ((TickType_t)1000)      // 時間カウントの基準周波数（1000 Hz = 1 ミリ秒単位）
+   #define configMAX_PRIORITIES                    5                       // タスクに設定できる優先度の段階数（0 〜 4）
+   #define configMINIMAL_STACK_SIZE                ((configSTACK_DEPTH_TYPE)256) // 1 タスクあたりの最小作業メモリ量（256 ワード = 1,024 バイト）
+   #define configMAX_TASK_NAME_LEN                 16                      // タスク名の最大文字数（終端文字を含む）
+   #define configUSE_16_BIT_TICKS                  0                       // 時間カウント変数に 32 bit 型を使用（0: 32 bit 使用）
+   #define configIDLE_SHOULD_YIELD                 1                       // アイドルタスクが同じ優先度の他タスクへ処理権を譲る（1: 有効）
+   #define configUSE_TASK_NOTIFICATIONS            1                       // タスク間での軽量な通知機能を有効化（1: 有効）
+   #define configTASK_NOTIFICATION_ARRAY_ENTRIES   3                       // タスクごとに保持できる通知の数
+   #define configUSE_MUTEXES                       1                       // 共有データの順番待ち制御（ミューテックス）を有効化（1: 有効）
+   #define configUSE_RECURSIVE_MUTEXES             1                       // 同じタスクから複数回ロックできるミューテックスを有効化（1: 有効）
+   #define configUSE_COUNTING_SEMAPHORES           1                       // 複数の利用枠を管理するカウンティングセマフォを有効化（1: 有効）
+   #define configQUEUE_REGISTRY_SIZE               10                      // デバッグ用に登録できるキュー・セマフォの最大数
+   #define configUSE_QUEUE_SETS                    0                       // 複数のキューをまとめて待機する機能を無効化（0: 無効）
+   #define configUSE_TIME_SLICING                  1                       // 同じ優先度のタスク同士を一定時間ごとに切り替える（1: 有効）
+   #define configUSE_NEWLIB_REENTRANT              0                       // C 標準ライブラリ用の再入可能構造体を無効化（0: 無効）
+   #define configENABLE_BACKWARD_COMPATIBILITY     0                       // 古いバージョンの FreeRTOS との互換機能を無効化（0: 無効）
+   #define configNUM_THREAD_LOCAL_STORAGE_POINTERS 5                       // タスク固有のデータを保存するポインタの数
 
-   /* メモリ割り当て設定 */
-   #define configSUPPORT_STATIC_ALLOCATION         0
-   #define configSUPPORT_DYNAMIC_ALLOCATION        1
-   #define configTOTAL_HEAP_SIZE                   (128 * 1024)
-   #define configAPPLICATION_ALLOCATED_HEAP        0
+   // メモリ割り当て設定
+   #define configSUPPORT_STATIC_ALLOCATION         0                       // 静的メモリ割り当てを無効化（0: 無効）
+   #define configSUPPORT_DYNAMIC_ALLOCATION        1                       // 動的メモリ割り当て（xTaskCreate 等）を有効化（1: 有効）
+   #define configTOTAL_HEAP_SIZE                   (128 * 1024)            // タスクやキュー生成に使用する専用メモリの総容量（128 KB）
+   #define configAPPLICATION_ALLOCATED_HEAP        0                       // ヒープメモリ領域を FreeRTOS 側で自動確保する（0: 自動確保）
 
-   /* フック関数設定 */
-   #define configUSE_IDLE_HOOK                     0
-   #define configUSE_TICK_HOOK                     0
-   #define configCHECK_FOR_STACK_OVERFLOW          0
-   #define configUSE_MALLOC_FAILED_HOOK            0
-   #define configUSE_DAEMON_TASK_STARTUP_HOOK      0
+   // フック関数設定（デバッグ・監視用コールバック）
+   #define configUSE_IDLE_HOOK                     0                       // アイドル時に呼ばれる独自処理（フック）を無効化（0: 無効）
+   #define configUSE_TICK_HOOK                     0                       // 1 ミリ秒ごとに呼ばれる独自処理（フック）を無効化（0: 無効）
+   #define configCHECK_FOR_STACK_OVERFLOW          0                       // スタック領域のあふれ検知機能を無効化（0: 無効）
+   #define configUSE_MALLOC_FAILED_HOOK            0                       // メモリ確保失敗時の独自処理を無効化（0: 無効）
+   #define configUSE_DAEMON_TASK_STARTUP_HOOK      0                       // タイマ管理タスク起動時の独自処理を無効化（0: 無効）
 
-   /* タイマ設定 */
-   #define configUSE_TIMERS                        1
-   #define configTIMER_TASK_PRIORITY               (configMAX_PRIORITIES - 1)
-   #define configTIMER_QUEUE_LENGTH                10
-   #define configTIMER_TASK_STACK_DEPTH            1024
+   // ソフトウェアタイマ設定
+   #define configUSE_TIMERS                        1                       // FreeRTOS 管理のソフトウェアタイマ機能を有効化（1: 有効）
+   #define configTIMER_TASK_PRIORITY               (configMAX_PRIORITIES - 1) // タイマ管理タスクの優先度（最高優先度: 4）
+   #define configTIMER_QUEUE_LENGTH                10                      // タイマ操作コマンドを貯められるキューの長さ
+   #define configTIMER_TASK_STACK_DEPTH            1024                    // タイマ管理タスクに割り当てる作業メモリ量（1024 ワード）
 
-   /* 割込み優先度設定 */
-   #define configKERNEL_INTERRUPT_PRIORITY         255
-   #define configMAX_SYSCALL_INTERRUPT_PRIORITY    16
+   // 割込み優先度設定
+   #define configKERNEL_INTERRUPT_PRIORITY         255                     // FreeRTOS カーネル自身の割込み優先度（最低優先度）
+   #define configMAX_SYSCALL_INTERRUPT_PRIORITY    16                      // FreeRTOS の関数を呼び出せる割込みの最高優先度
 
-   /* API 関数の有効化 */
-   #define INCLUDE_vTaskPrioritySet                1
-   #define INCLUDE_uxTaskPriorityGet               1
-   #define INCLUDE_vTaskDelete                     1
-   #define INCLUDE_vTaskSuspend                    1
-   #define INCLUDE_vTaskDelayUntil                 1
-   #define INCLUDE_vTaskDelay                      1
-   #define INCLUDE_xTaskGetSchedulerState          1
+   // 機能関数の有効化（1: 使用可能にする）
+   #define INCLUDE_vTaskPrioritySet                1                       // タスクの優先度を後から変更する関数を有効化
+   #define INCLUDE_uxTaskPriorityGet               1                       // タスクの現在の優先度を取得する関数を有効化
+   #define INCLUDE_vTaskDelete                     1                       // タスクを削除する関数を有効化
+   #define INCLUDE_vTaskSuspend                    1                       // タスクを一時停止する関数を有効化
+   #define INCLUDE_vTaskDelayUntil                 1                       // 一定周期で正確に待機する関数を有効化
+   #define INCLUDE_vTaskDelay                      1                       // 指定した時間だけタスクを待機させる関数を有効化
+   #define INCLUDE_xTaskGetSchedulerState          1                       // スケジューラの動作状態を取得する関数を有効化
 
    #endif /* FREERTOS_CONFIG_H */
    ```
 
-   </details>
-
-   <details>
-   <summary>FreeRTOSConfig.hの主な項目の意味(クリックして詳細を表示)</summary>
-   `FreeRTOSConfig.h` は、FreeRTOS の動作仕様やメモリ使用量をカスタマイズするための設定ファイルである。主な項目の意味は以下の通り。
+   ##### 主な項目の意味
+   `FreeRTOSConfig.h` には動作に必要な全設定を記述する必要があるが、そのうち動き方やメモリ使用量に関わる代表的な項目の意味は以下の通り。
 
    | マクロ名 | 設定値（例） | 意味・役割 |
    |---|---|---|
-   | **`configUSE_PREEMPTION`** | `1` | プリエンプティブ（優先度ベースの横取り）スケジューリングの有効化（`1`: 有効、`0`: 無効）。優先度の高いタスクが実行可能になると即座に切り替わる |
-   | **`configCPU_CLOCK_HZ`** | `150000000` | マイコンの CPU 動作周波数（Hz）。Pico 2 W は `150000000`（150 MHz）、Pico W は `125000000`（125 MHz）などを指定する |
-   | **`configTICK_RATE_HZ`** | `1000` | OS の基本時間単位（ティック割込み）の周波数（Hz）。`1000` の場合、1 ティック = 1 ms となり、`pdMS_TO_TICKS()` による時間計算の基準になる |
-   | **`configMAX_PRIORITIES`** | `5` | タスクに設定できる優先度の段階数（`0` 〜 `configMAX_PRIORITIES - 1`）。数値が大きいほど優先度が高い |
-   | **`configMINIMAL_STACK_SIZE`** | `256` | アイドルタスクなどに割り当てられる最小スタックサイズ（ワード単位）。`256` の場合、32 bit マイコンでは 256 × 4 = 1,024 バイトとなる |
-   | **`configTOTAL_HEAP_SIZE`** | `128 * 1024` | タスクやキューの動的生成（`xTaskCreate` / `xQueueCreate`）に使用する FreeRTOS 専用ヒープメモリの総容量（バイト単位） |
-   | **`configUSE_MUTEXES`** | `1` | 共有リソースの排他制御に使用する「ミューテックス（Mutex）」機能を有効化する設定（`1`: 有効） |
-   | **`configUSE_TIMERS`** | `1` | OS 管理のソフトウェアタイマ機能を有効化する設定（`1`: 有効） |
-   | **`INCLUDE_vTaskDelay`** | `1` | タスクを一定時間スリープさせる API 関数 `vTaskDelay()` を有効化する設定（`1`: 有効） |
+   | **`configUSE_PREEMPTION`** | `1` | 優先度の高いタスクが動ける状態になったとき、実行中のタスクを切り替えるかどうかの設定（`1`: 切り替える、`0`: 切り替えない） |
+   | **`configCPU_CLOCK_HZ`** | `150000000` | マイコンの動作速度（Hz）。Pico 2 W は `150000000`（150 MHz）、Pico W は `125000000`（125 MHz）を指定する |
+   | **`configTICK_RATE_HZ`** | `1000` | 時間を数える基準の周波数（Hz）。`1000` にすると 1 ミリ秒（0.001 秒）単位で待ち時間を指定できる |
+   | **`configMAX_PRIORITIES`** | `5` | タスクにつけられる優先度の段階数（`0` 〜 `4`）。数字が大きいほど優先して動く |
+   | **`configMINIMAL_STACK_SIZE`** | `256` | 1 つのタスクに割り当てる最小限の作業メモリ量（ワード単位。32 bit マイコンでは 256 × 4 = 1,024 バイト） |
+   | **`configTOTAL_HEAP_SIZE`** | `128 * 1024` | タスクとデータ受け渡し用の領域（キュー）を作るために確保する、FreeRTOS 専用のメモリ総容量（バイト単位） |
+   | **`configUSE_MUTEXES`** | `1` | 複数のタスクが同じデータへ同時に触れないよう順番待ちさせる機能を使うかどうかの設定（`1`: 使う） |
+   | **`configUSE_TIMERS`** | `1` | FreeRTOS が管理するタイマ機能を使うかどうかの設定（`1`: 使う） |
+   | **`INCLUDE_vTaskDelay`** | `1` | タスクを一定時間待機させる関数 `vTaskDelay()` を使えるようにする設定（`1`: 使う） |
 
    </details>
 
-9. `CMakeLists.txt` を開き、使用ボードに応じたポート設定およびライブラリ設定を追記して保存する。  
-   * **Pico W を使用する場合**: `RP2040` 用のパスを有効化する。
-   * **Pico 2 W を使用する場合**: `RP2350_ARM_NTZ` 用のパスを有効化する。
+9. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **2 箇所** に設定を追記して保存する。
+
+   > 注意: `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
 
    <details>
    <summary>CMakeLists.txtの追記内容(クリックして詳細を表示)</summary>
-   `pico_sdk_init()` の直後にポート設定を追記する。
+
+   #### ① `pico_sdk_init()` の直下にポート設定を追記する
+   ファイル中ほどにある `pico_sdk_init()` を探し、そのすぐ下に **使用しているマイコン側の 1 行のみ** を追記する（片方だけ記述すればよい）。
+
+   * **Pico W を使用する場合**（こちらを記載）
+     ```cmake
+     # Initialise the Raspberry Pi Pico SDK
+     pico_sdk_init()
+
+     include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
+     ```
+
+   * **Pico 2 W を使用する場合**（こちらを記載）
+     ```cmake
+     # Initialise the Raspberry Pi Pico SDK
+     pico_sdk_init()
+
+     include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2350_ARM_NTZ/non_secure/FreeRTOS_Kernel_import.cmake)
+     ```
+
+   #### ② ファイル下部の `target_link_libraries` に FreeRTOS ライブラリを追記する
+   ファイル下部にある `target_link_libraries`（ライブラリ設定）を探し、`FreeRTOS-Kernel-Heap4` を追記する（`プロジェクト名` の部分は、作成したプロジェクト名そのままにしておく）。
 
    ```cmake
-   # --- Pico W の場合 ---
-   include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
-
-   # --- Pico 2 W の場合（上記をコメントアウトし、こちらを有効化） ---
-   # include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2350_ARM_NTZ/non_secure/FreeRTOS_Kernel_import.cmake)
-   ```
-
-   続けて、インクルードパスと `FreeRTOS-Kernel-Heap4` ライブラリを追記する。
-
-   ```cmake
-   target_include_directories(${PROJECT_NAME} PRIVATE
-      ${CMAKE_CURRENT_LIST_DIR}
-   )
-
-   target_link_libraries(${PROJECT_NAME}
-      pico_stdlib
-      pico_cyw43_arch_none
-      FreeRTOS-Kernel-Heap4
+   # Add any user requested libraries
+   target_link_libraries(プロジェクト名
+       pico_stdlib
+       pico_cyw43_arch_none
+       FreeRTOS-Kernel-Heap4        # ← 追記：FreeRTOS 本体のライブラリ
    )
    ```
+
+   ※ あわせて、その直上にある `target_include_directories` に `${CMAKE_CURRENT_LIST_DIR}` が含まれていることを確認する（新規作成時のテンプレートに最初から記述されている場合はそのまま変更不要）。
 
    </details>
 
 10. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。
 
-   > 確認: ビルドがエラーなく完了すれば成功。
+> 確認: ビルドがエラーなく完了すれば成功。
 
----
-
-### 5.2 題材5:複数タスク
-
-この節では、オンボード LED を点滅させるタスクと UART ログを出力するタスクを実装し、複数タスクの並行動作を確認する。
-
-1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照し、**Pico W onboard LED** と **Console over USB** にチェックを入れてプロジェクトを作成する。
-2. [5.1 FreeRTOSの導入・設定](#51-freertosの導入設定) の手順に従い、プロジェクトへ FreeRTOS を導入する。
-3. 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更して保存する。
-
-<details>
-<summary>[プロジェクト名].cの変更(クリックして詳細を表示)</summary>
-`[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
-
-```c
-#include <stdio.h>
-#include "pico/stdlib.h"
-#include "pico/cyw43_arch.h"
-#include "FreeRTOS.h"
-#include "task.h"
-
-/* タスク 1: オンボード LED を 500 ms 間隔で点滅させる */
-void vLedTask(void *pvParameters)
-{
-    bool led_state = false;
-
-    while (1) {
-        led_state = !led_state;
-        cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, led_state);
-        vTaskDelay(pdMS_TO_TICKS(500));
-    }
-}
-
-/* タスク 2: 1000 ms 間隔で UART（USB）にログを出力する */
-void vLogTask(void *pvParameters)
-{
-    uint32_t count = 0;
-
-    while (1) {
-        count++;
-        printf("[LogTask] Running... count = %lu\r\n", count);
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
-}
-
-int main(void)
-{
-    stdio_init_all();
-
-    if (cyw43_arch_init()) {
-        printf("Wi-Fi / LED init failed\r\n");
-        return -1;
-    }
-
-    /* 2 つのタスクを生成する */
-    xTaskCreate(vLedTask, "LED_Task", 256, NULL, 1, NULL);
-    xTaskCreate(vLogTask, "Log_Task", 256, NULL, 1, NULL);
-
-    /* FreeRTOS スケジューラを開始する */
-    vTaskStartScheduler();
-
-    while (1) {
-        /* スケジューラ開始後はここには到達しない */
-    }
-}
-```
-
-</details>
-
-4. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを行う。
-5. [4.1.6 書き込み](#416-書き込み) を参照し、マイコンへの書込みを行う。
-6. [2.3 動作確認](#23-動作確認) を参照し、Tera Term でマイコンの COM ポートへ接続する（ボーレート: `115200`）。
-
-> 確認: マイコン上の LED が 0.5 秒間隔で点滅し、同時に Tera Term の画面に `[LogTask] Running... count = 1` と 1 秒間隔で表示されれば成功。
-
-> 注意: タスク内の待機処理には `sleep_ms()` ではなく必ず `vTaskDelay()` を使用すること。`sleep_ms()` を使うと他のタスクへの切り替えが行われなくなる。
-
----
-
-### 5.3 題材6:タスク間通信
-
-この節では、FreeRTOS のキュー（Queue）を用いてタスク間でデータを受け渡し、ボタン押下に応じて LED の点灯状態を切り替える処理を実装する。
-
-1. マイコンの **GP14** ピン（または配線図指定のピン）と **GND** ピンの間にタクトスイッチを接続する（配線は [4.1.2 配線](#412-配線) を参照）。  
-   <img src="images/p5/p5_4_wiring.png" alt="タクトスイッチ配線図" width="600">
-2. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照し、**Pico W onboard LED** と **Console over USB** にチェックを入れてプロジェクトを作成する。
-3. [5.1 FreeRTOSの導入・設定](#51-freertosの導入設定) の手順に従い、プロジェクトへ FreeRTOS を導入する。
-4. 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更して保存する。
-
-<details>
-<summary>[プロジェクト名].cの変更(クリックして詳細を表示)</summary>
-`[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
-
-```c
-#include <stdio.h>
-#include "pico/stdlib.h"
-#include "pico/cyw43_arch.h"
-#include "FreeRTOS.h"
-#include "task.h"
-#include "queue.h"
-
-#define BUTTON_PIN 14
-
-/* タスク間でデータをやり取りするキューのハンドル */
-static QueueHandle_t xButtonQueue = NULL;
-
-/* 送信側タスク: ボタン押下を検知してキューにイベントを送る */
-void vButtonTask(void *pvParameters)
-{
-    gpio_init(BUTTON_PIN);
-    gpio_set_dir(BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(BUTTON_PIN);
-
-    bool prev_state = true; /* プルアップのため未押下時は true (High) */
-
-    while (1) {
-        bool current_state = gpio_get(BUTTON_PIN);
-
-        /* 押された瞬間（High -> Low）を検出する */
-        if (prev_state == true && current_state == false) {
-            uint8_t event = 1;
-            xQueueSend(xButtonQueue, &event, portMAX_DELAY);
-        }
-
-        prev_state = current_state;
-        vTaskDelay(pdMS_TO_TICKS(20)); /* チャタリング防止の待ち時間 */
-    }
-}
-
-/* 受信側タスク: キューからデータを受け取ったら LED を反転しログを出す */
-void vControlTask(void *pvParameters)
-{
-    bool led_state = false;
-    uint8_t received_event = 0;
-
-    while (1) {
-        /* キューにデータが届くまで待機する */
-        if (xQueueReceive(xButtonQueue, &received_event, portMAX_DELAY) == pdPASS) {
-            led_state = !led_state;
-            cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, led_state);
-            printf("[ControlTask] Button pressed! LED = %s\r\n", led_state ? "ON" : "OFF");
-        }
-    }
-}
-
-int main(void)
-{
-    stdio_init_all();
-
-    if (cyw43_arch_init()) {
-        printf("Wi-Fi / LED init failed\r\n");
-        return -1;
-    }
-
-    /* uint8_t 型のデータを最大 5 個格納できるキューを作成する */
-    xButtonQueue = xQueueCreate(5, sizeof(uint8_t));
-
-    if (xButtonQueue != NULL) {
-        xTaskCreate(vButtonTask, "Button_Task", 256, NULL, 2, NULL);
-        xTaskCreate(vControlTask, "Control_Task", 256, NULL, 1, NULL);
-
-        /* スケジューラを開始する */
-        vTaskStartScheduler();
-    }
-
-    while (1) {
-    }
-}
-```
-
-</details>
-
-5. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを行う。
-6. [4.1.6 書き込み](#416-書き込み) を参照し、マイコンへの書込みを行う。
-7. [2.3 動作確認](#23-動作確認) を参照し、Tera Term でマイコンの COM ポートへ接続する（ボーレート: `115200`）。
-8. ブレッドボード上のタクトスイッチを押下する。
-
-> 確認: タクトスイッチを押すたびにオンボード LED の点灯・消灯が切り替わり、Tera Term に `[ControlTask] Button pressed! LED = ON`（または `OFF`）と表示されれば成功。
-
-> 注意: キューの生成（`xQueueCreate`）は、必ずタスク生成（`xTaskCreate`）およびスケジューラ開始（`vTaskStartScheduler`）よりも前に実行すること。未生成のキューにアクセスするとプログラムが停止する原因となる。
+> 注意:
+> * **FreeRTOS の取り込み手順の重要性**: FreeRTOS は Pico W および Pico 2 W の開発ツールに最初から含まれていないため、プロジェクトへ取り込む手順（`FreeRTOS-Kernel` の配置、`FreeRTOSConfig.h` の作成、`CMakeLists.txt` の編集）そのものが重要な工程となる。題材 5 および題材 6 で新規プロジェクトを作成する際は、毎回本節の手順を実施すること。
+> * **ボードごとのパス指定**: Pico W と Pico 2 W では読み込む `FreeRTOS_Kernel_import.cmake` のパス（`RP2040` と `RP2350_ARM_NTZ`）が異なる。手元のマイコンと一致するパスが有効になっているか必ず確認すること。
 
 ## 6. デバッグ
 
