@@ -1038,43 +1038,43 @@ int main(void)
 * **1 コア動作と 2 コア動作（SMP）の違い**
 * **FreeRTOS をプロジェクトへ導入・設定する手順**
 
-> <details>
-> <summary>RTOS なしの題材との違い(クリックして詳細を表示)</summary>
-> <div style="padding-left: 1.2em;">
-> 第 4 章のプログラムでは、1 つのループ内で経過時間を計算したり、タイマ割込みと共有変数・割込み禁止処理を組み合わせてタイミングを管理したりする必要があった。
->
-> FreeRTOS を導入すると、機能ごとに独立したタスクとして記述できる。  
-> そのため、**他の処理の待ち時間を意識したタイミング調整や複雑な割込み管理を書かずに、複数の処理を同時に動かしやすくなる**。
->
-> </div>
-> </details>
+<details>
+<summary>RTOS なしの題材との違い(クリックして詳細を表示)</summary>
+第 4 章のプログラムでは、1 つのループ内で経過時間を計算したり、タイマ割込みと共有変数・割込み禁止処理を組み合わせてタイミングを管理したりする必要があった。
 
-> <details>
-> <summary>1 コア動作と 2 コア動作（SMP）の違い(クリックして詳細を表示)</summary>
-> <div style="padding-left: 1.2em;">
-> Pico W および Pico 2 W には、計算を行う頭脳（CPU コア）が **2 つ** 搭載されている。  
-> FreeRTOS では、設定によって **1 つのコアだけを使う動き** と **2 つのコアを同時に使う動き（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）** を切り替えられる。
-> 
-> | 比較項目 | 1 コア動作（本手順書の標準設定） | 2 コア動作（SMP） |
-> |---|---|---|
-> | **タスクの動き方** | **1 つのコアだけ**を使い、複数のタスクを高速に切り替えながら並行して動かす | **2 つのコアの両方**にタスクを割り振り、本当に同時に動かす |
-> | **扱いやすさ** | 同時に動く処理が 1 つずつ切り替わるため、データの衝突が起きにくく扱いやすい | 2 つの処理が同時に同じデータへ触れることがあるため、順番待ちの制御が必要になる |
-> </details>
+FreeRTOS を導入すると、機能ごとに独立したタスクとして記述できる。  
+そのため、**他の処理の待ち時間を意識したタイミング調整や複雑な割込み管理を書かずに、複数の処理を同時に動かしやすくなる**。
+
+</details>
+
+<details>
+<summary>1 コア動作と 2 コア動作（SMP）の違い(クリックして詳細を表示)</summary>
+Pico W および Pico 2 W には、計算を行う頭脳（CPU コア）が **2 つ** 搭載されている。  
+FreeRTOS では、設定によって **1 つのコアだけを使う動き** と **2 つのコアを同時に使う動き（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）** を切り替えられる。
+ 
+| 比較項目 | 1 コア動作（本手順書の標準設定） | 2 コア動作（SMP） |
+|---|---|---|
+| **タスクの動き方** | **1 つのコアだけ**を使い、複数のタスクを高速に切り替えながら並行して動かす | **2 つのコアの両方**にタスクを割り振り、本当に同時に動かす |
+| **扱いやすさ** | 同時に動く処理が 1 つずつ切り替わるため、データの衝突が起きにくく扱いやすい | 2 つの処理が同時に同じデータへ触れることがあるため、順番待ちの制御が必要になる |
+</details>
 
 #### 5.1.1 FreeRTOS の導入と設定手順
 
 あらかじめ [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照して新規プロジェクトを作成したうえで、以下の手順を実施する。
 
-1. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。
-2. 下記のリンクより、[FreeRTOS-Kernel 公式 GitHub](https://github.com/FreeRTOS/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。
-3. ページ右上の **Code** ボタンをクリックする。
+1. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。  
+2. 下記のリンクより、[FreeRTOS-Kernel 公式 GitHub](https://github.com/FreeRTOS/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。  
+3. ページ右上の **Code** ボタンをクリックする。  
+   <img src="images/p3/p3_5_freertos_code.png" alt="FreeRTOS-Kernel Code ボタン" width="600">
 4. **Download ZIP** をクリックしてダウンロードする。  
-   <img src="images/p5/p5_2_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="600">
-5. ダウンロードした ZIP ファイルを展開する。
+   <img src="images/p3/p3_5_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="600">
+5. ダウンロードした ZIP ファイルを展開する。  
+   <img src="images/p3/p3_5_freertos_unzip_1.png" alt="FreeRTOS-Kernel 解凍" width="600">
 6. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更し、プロジェクトのルートフォルダ直下に配置する。  
-   <img src="images/p5/p5_2_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="600">
-7. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。
-8. `FreeRTOSConfig.h` の内容を以下に記述して保存する。
+   <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="600">
+7. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
+   <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル生成" width="600">
+8. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
 
    <details>
    <summary>FreeRTOSConfig.hの記述内容(クリックして詳細を表示)</summary>
@@ -1161,7 +1161,7 @@ int main(void)
 
 9. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **2 箇所** に設定を追記して保存する。
 
-   > 注意: `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
+   <img src="images/p3/p3_5_freertos_cmakelists.png" alt="FreeRTOS CMakeLists" width="600">
 
    <details>
    <summary>CMakeLists.txtの追記内容(クリックして詳細を表示)</summary>
@@ -1197,10 +1197,12 @@ int main(void)
    )
    ```
 
-   ※ あわせて、その直上にある `target_include_directories` に `${CMAKE_CURRENT_LIST_DIR}` が含まれていることを確認する（新規作成時のテンプレートに最初から記述されている場合はそのまま変更不要）。
+   > 注意:
+   > * `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
+   > * `target_link_libraries` の直上にある `target_include_directories` に `${CMAKE_CURRENT_LIST_DIR}` が含まれていることを確認する（新規作成時のテンプレートに最初から記述されている場合は変更不要）。
 
    </details>
-
+   
 10. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。
 
 > 確認: ビルドがエラーなく完了すれば成功。
@@ -1208,6 +1210,185 @@ int main(void)
 > 注意:
 > * **FreeRTOS の取り込み手順の重要性**: FreeRTOS は Pico W および Pico 2 W の開発ツールに最初から含まれていないため、プロジェクトへ取り込む手順（`FreeRTOS-Kernel` の配置、`FreeRTOSConfig.h` の作成、`CMakeLists.txt` の編集）そのものが重要な工程となる。題材 5 および題材 6 で新規プロジェクトを作成する際は、毎回本節の手順を実施すること。
 > * **ボードごとのパス指定**: Pico W と Pico 2 W では読み込む `FreeRTOS_Kernel_import.cmake` のパス（`RP2040` と `RP2350_ARM_NTZ`）が異なる。手元のマイコンと一致するパスが有効になっているか必ず確認すること。
+
+### 5.2 題材5:複数タスク
+
+この節では、オンボード LED を点滅させるタスクと UART ログを出力するタスクを実装し、複数タスクの並行動作を確認する。
+
+1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照し、**Pico W onboard LED** と **Console over USB** にチェックを入れてプロジェクトを作成する。
+2. [5.1 FreeRTOSの導入・設定](#51-freertosの導入設定) の手順に従い、プロジェクトへ FreeRTOS を導入する。
+3. 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更して保存する。
+
+<details>
+<summary>[プロジェクト名].cの変更(クリックして詳細を表示)</summary>
+`[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
+
+```c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "pico/cyw43_arch.h"
+#include "FreeRTOS.h"
+#include "task.h"
+
+/* タスク 1: オンボード LED を 500 ms 間隔で点滅させる */
+void vLedTask(void *pvParameters)
+{
+    bool led_state = false;
+
+    while (1) {
+        led_state = !led_state;
+        cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, led_state);
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
+
+/* タスク 2: 1000 ms 間隔で UART（USB）にログを出力する */
+void vLogTask(void *pvParameters)
+{
+    uint32_t count = 0;
+
+    while (1) {
+        count++;
+        printf("[LogTask] Running... count = %lu\r\n", count);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+
+int main(void)
+{
+    stdio_init_all();
+
+    if (cyw43_arch_init()) {
+        printf("Wi-Fi / LED init failed\r\n");
+        return -1;
+    }
+
+    /* 2 つのタスクを生成する */
+    xTaskCreate(vLedTask, "LED_Task", 256, NULL, 1, NULL);
+    xTaskCreate(vLogTask, "Log_Task", 256, NULL, 1, NULL);
+
+    /* FreeRTOS スケジューラを開始する */
+    vTaskStartScheduler();
+
+    while (1) {
+        /* スケジューラ開始後はここには到達しない */
+    }
+}
+```
+
+</details>
+
+4. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを行う。
+5. [4.1.6 書き込み](#416-書き込み) を参照し、マイコンへの書込みを行う。
+6. [2.3 動作確認](#23-動作確認) を参照し、Tera Term でマイコンの COM ポートへ接続する（ボーレート: `115200`）。
+
+> 確認: マイコン上の LED が 0.5 秒間隔で点滅し、同時に Tera Term の画面に `[LogTask] Running... count = 1` と 1 秒間隔で表示されれば成功。
+
+> 注意: タスク内の待機処理には `sleep_ms()` ではなく必ず `vTaskDelay()` を使用すること。`sleep_ms()` を使うと他のタスクへの切り替えが行われなくなる。
+
+---
+
+### 5.3 題材6:タスク間通信
+
+この節では、FreeRTOS のキュー（Queue）を用いてタスク間でデータを受け渡し、ボタン押下に応じて LED の点灯状態を切り替える処理を実装する。
+
+1. マイコンの **GP14** ピン（または配線図指定のピン）と **GND** ピンの間にタクトスイッチを接続する（配線は [4.1.2 配線](#412-配線) を参照）。  
+   <img src="images/p5/p5_4_wiring.png" alt="タクトスイッチ配線図" width="600">
+2. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照し、**Pico W onboard LED** と **Console over USB** にチェックを入れてプロジェクトを作成する。
+3. [5.1 FreeRTOSの導入・設定](#51-freertosの導入設定) の手順に従い、プロジェクトへ FreeRTOS を導入する。
+4. 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更して保存する。
+
+<details>
+<summary>[プロジェクト名].cの変更(クリックして詳細を表示)</summary>
+`[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
+
+```c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "pico/cyw43_arch.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "queue.h"
+
+#define BUTTON_PIN 14
+
+/* タスク間でデータをやり取りするキューのハンドル */
+static QueueHandle_t xButtonQueue = NULL;
+
+/* 送信側タスク: ボタン押下を検知してキューにイベントを送る */
+void vButtonTask(void *pvParameters)
+{
+    gpio_init(BUTTON_PIN);
+    gpio_set_dir(BUTTON_PIN, GPIO_IN);
+    gpio_pull_up(BUTTON_PIN);
+
+    bool prev_state = true; /* プルアップのため未押下時は true (High) */
+
+    while (1) {
+        bool current_state = gpio_get(BUTTON_PIN);
+
+        /* 押された瞬間（High -> Low）を検出する */
+        if (prev_state == true && current_state == false) {
+            uint8_t event = 1;
+            xQueueSend(xButtonQueue, &event, portMAX_DELAY);
+        }
+
+        prev_state = current_state;
+        vTaskDelay(pdMS_TO_TICKS(20)); /* チャタリング防止の待ち時間 */
+    }
+}
+
+/* 受信側タスク: キューからデータを受け取ったら LED を反転しログを出す */
+void vControlTask(void *pvParameters)
+{
+    bool led_state = false;
+    uint8_t received_event = 0;
+
+    while (1) {
+        /* キューにデータが届くまで待機する */
+        if (xQueueReceive(xButtonQueue, &received_event, portMAX_DELAY) == pdPASS) {
+            led_state = !led_state;
+            cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, led_state);
+            printf("[ControlTask] Button pressed! LED = %s\r\n", led_state ? "ON" : "OFF");
+        }
+    }
+}
+
+int main(void)
+{
+    stdio_init_all();
+
+    if (cyw43_arch_init()) {
+        printf("Wi-Fi / LED init failed\r\n");
+        return -1;
+    }
+
+    /* uint8_t 型のデータを最大 5 個格納できるキューを作成する */
+    xButtonQueue = xQueueCreate(5, sizeof(uint8_t));
+
+    if (xButtonQueue != NULL) {
+        xTaskCreate(vButtonTask, "Button_Task", 256, NULL, 2, NULL);
+        xTaskCreate(vControlTask, "Control_Task", 256, NULL, 1, NULL);
+
+        /* スケジューラを開始する */
+        vTaskStartScheduler();
+    }
+
+    while (1) {
+    }
+}
+```
+
+</details>
+
+5. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを行う。
+6. [4.1.6 書き込み](#416-書き込み) を参照し、マイコンへの書込みを行う。
+7. [2.3 動作確認](#23-動作確認) を参照し、Tera Term でマイコンの COM ポートへ接続する（ボーレート: `115200`）。
+8. ブレッドボード上のタクトスイッチを押下する。
+
+> 確認: タクトスイッチを押すたびにオンボード LED の点灯・消灯が切り替わり、Tera Term に `[ControlTask] Button pressed! LED = ON`（または `OFF`）と表示されれば成功。
+
+> 注意: キューの生成（`xQueueCreate`）は、必ずタスク生成（`xTaskCreate`）およびスケジューラ開始（`vTaskStartScheduler`）よりも前に実行すること。未生成のキューにアクセスするとプログラムが停止する原因となる。
 
 ## 6. デバッグ
 
