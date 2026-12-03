@@ -1045,10 +1045,152 @@ int main(void)
 - 
 
 <!-- ボード独自の追加章がある場合は、ここから「## 9. 〜」として追加する -->
-## 9. MicroPython
+## 9. MicroPython による開発
 
 ### 9.1 準備・開発環境構築
+
+この節では、**MicroPython** の概要と C/C++ との違いを理解し、VS Code と **MicroPico** 拡張機能を使って Raspberry Pi Pico W および Pico 2 W で MicroPython を動かす環境を構築する。
+
+<details>
+<summary>MicroPython とは何か(クリックして詳細を表示)</summary>
+
+**MicroPython** は、Python 3 をマイクロコントローラ（マイコン）などの組み込み機器向けに最適化したプログラミング言語処理系である。
+
+マイコン内部に MicroPython のファームウェアを書き込むことで、PC 上で書いた Python コードをボードへ転送して動作させたり、対話型シェル（**REPL**）を使って 1 行ずつ処理を試したりできる。
+
+</details>
+
+<details>
+<summary>C/C++ との違い（メリット・デメリット）(クリックして詳細を表示)</summary>
+
+C/C++（Pico SDK）と MicroPython では、開発の流れや得意な領域が異なる。
+
+| 比較項目 | MicroPython | C/C++（Pico SDK） |
+|---|---|---|
+| **コードの書きやすさ** | 文法がシンプルで短く書けるため、初心者やプロトタイピング（試作）に向いている | 型宣言やポインタ、ビルド設定などが必要で学習コストが高い |
+| **変更の反映スピード** | ファイルを保存してボードへ転送するだけで試せるため、試行錯誤が速い | ソースコード変更のたびに CMake 設定やビルド（`.uf2` 生成）が必要になる |
+| **実行速度・メモリ効率** | インタプリタ／バイトコード実行のため、C/C++ より処理速度は遅くメモリも消費する | ネイティブ機械語として動作するため、高速処理・リアルタイム制御・省メモリに強い |
+| **ハードウェア制御・ライブラリ** | 標準ライブラリやボード向けモジュールが揃っているが、細かい低レベル制御や最新 SDK 機能の追従は C/C++ が有利 | レジスタ操作や割込み、FreeRTOS など細かい制御や最新 SDK 機能へ直接アクセスしやすい |
+
+</details>
+
+<details>
+<summary>導入するものとバージョン目安・構成図(クリックして詳細を表示)</summary>
+
+MicroPython 開発を始めるにあたり、以下のツール・ファイルを準備する。
+
+* **Visual Studio Code（VS Code）**: エディタ本体（MicroPico 要件として `v1.137.0` 以降を推奨。Windows 11 環境を想定）
+* **Python**: PC 側の実行環境（MicroPico 要件として `3.10` 以降を推奨）
+* **MicroPico 拡張機能**: VS Code 上で MicroPython プロジェクトの初期化、ファイル転送、REPL 操作を行う拡張機能（旧称 `Pico-W-Go`）
+* **MicroPython ファームウェア（`.uf2`）**: 使用するボード（Raspberry Pi Pico W または Raspberry Pi Pico 2 W）向けの公式 `.uf2` ファイル（MicroPython 公式サイトから入手する最新版）
+* **対象ハードウェア・SDK 参考情報**: Raspberry Pi Pico W（RP2040）または Raspberry Pi Pico 2 W（RP2350、ARM 構成）および Pico SDK ベース環境
+
+```mermaid
+flowchart LR
+    PC["PC (VS Code + MicroPico 拡張機能)"] -- "USB ケーブル (データ通信対応)" --> FW["MicroPython ファームウェア (.uf2)"]
+    FW --> PICO["Raspberry Pi Pico W / Pico 2 W"]
+    PICO -- "シリアル接続 (REPL / ファイル転送)" --> PC
+```
+
+</details>
+
+#### 9.1.1 環境構築の手順
+
+1. ブラウザで [MicroPython 公式サイトのダウンロードページ](https://micropython.org/download/) を開く。  
+2. 使用するボード（`Pico W` または `Pico 2 W`）のページを開き、最新の MicroPython ファームウェア（`.uf2` ファイル）をダウンロードする。  
+3. マイコン本体の **BOOTSEL** ボタンを押しながら、USB ケーブルでマイコンと PC を接続する。  
+4. PC 上にストレージドライブ（Pico W は `RPI-RP2`、Pico 2 W は `RP2350`）が表示されたら、**BOOTSEL** ボタンを離す。  
+5. ダウンロードした `.uf2` ファイルを、表示されたストレージドライブの直下にコピーして配置する。  
+6. ドライブが自動的に切断され、マイコンが再起動したことを確認する。  
+7. PC に **Visual Studio Code** と **Python**（`3.10` 以降）がインストールされていることを確認する。  
+8. VS Code を起動し、左側のアクティビティバーから **拡張機能** アイコンをクリックする。  
+9. 検索ボックスに `MicroPico` と入力する。  
+10. 検索結果の **MicroPico** を選択し、**インストール** ボタンをクリックする。  
+
+<details>
+<summary>確認と注意(クリックして詳細を表示)</summary>
+
+> 確認: 拡張機能一覧に **MicroPico** が表示され、マイコン再起動後に USB シリアルポートが認識されていれば成功
+
+> 注意: 充電専用の USB ケーブルを使うと、BOOTSEL ドライブの認識や MicroPython とのシリアル通信ができない場合がある。必ずデータ通信対応の USB ケーブルを使用すること。また、MicroPython ファームウェアを書き込むと、それまでマイコンに入っていた C/C++ プログラムは上書きされる。
+
+</details>
+
+---
+
 ### 9.2 基本操作
+
+この節では、VS Code と **MicroPico** 拡張機能を使って MicroPython プロジェクトを初期化し、プログラムを作成してボード上で実行するまでの基本操作を学ぶ。
+
+#### 9.2.1 プロジェクトの作成と初期化
+
+<details>
+<summary>プロジェクト作成・初期化の補足(クリックして詳細を表示)</summary>
+
+MicroPython では、C/C++ のような CMake プロジェクト生成ではなく、作業用フォルダを作成して **MicroPico** によるプロジェクト初期化を行う。
+
+</details>
+
+1. エクスプローラーで任意の位置にプロジェクト用フォルダ（例: `micropython_blink`）を新規作成する。  
+2. VS Code を起動し、メニューの **ファイル** から **フォルダーを開く** を選択して、作成したフォルダを開く。  
+3. コマンドパレット（`Ctrl + Shift + P`）を開く。  
+4. コマンドパレットに `MicroPico: Initialize MicroPico Project` と入力して実行する。  
+5. プロジェクトフォルダ内に設定ファイルやスタブ（補完用ファイル）が生成されたことを確認する。  
+
+> 確認: プロジェクトフォルダ内に設定ファイルが生成され、VS Code のステータスバーに MicroPico 関連の表示や接続操作が出れば成功
+
+> 注意: すでに別のシリアルモニタ（Tera Term や VS Code の Serial Monitor など）が同じ COM ポートを占有していると、MicroPico がボードへ接続できない場合がある。接続時は他のシリアル端末を閉じておくこと。
+
+
+#### 9.2.2 プログラムの作成と実行
+
+<details>
+<summary>プログラム作成・実行の補足(クリックして詳細を表示)</summary>
+
+C/C++ ではソースコードを編集したあとにビルド（コンパイル・リンク）を行うが、MicroPython では **作成した `.py` ファイルをマイコンへアップロード（転送）して実行** する。
+
+</details>
+
+1. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `main.py` を新規作成する。  
+2. 作成した `main.py` に、以下のサンプルコードを記述して保存する。  
+
+   <details>
+   <summary>main.py の記述内容(クリックして詳細を表示)</summary>
+
+   ```python
+   import time              # 待機処理（sleep）を行うためのモジュールを読み込む
+   from machine import Pin  # マイコンの GPIO ピンを制御するためのクラスを読み込む
+
+   # Pico W / Pico 2 W のオンボード LED ピンを出力設定で初期化する
+   # ボードやファームウェア構成によっては "LED" または Pin("WL_GPIO0") を指定する
+   led = Pin("LED", Pin.OUT)
+
+   while True:
+       # オンボード LED を点灯する
+       led.value(1)
+       print("LED: ON")
+       time.sleep(0.5)  # 0.5 秒待機する
+
+       # オンボード LED を消灯する
+       led.value(0)
+       print("LED: OFF")
+       time.sleep(0.5)  # 0.5 秒待機する
+   ```
+
+   </details>
+
+3. マイコンと PC を USB ケーブルで接続する。  
+4. コマンドパレット（`Ctrl + Shift + P`）から `MicroPico: Connect` を実行してボードへ接続する。  
+5. コマンドパレット（`Ctrl + Shift + P`）から `MicroPico: Upload current file to Pico` を実行し、`main.py` をマイコンへ転送する。  
+6. コマンドパレット（`Ctrl + Shift + P`）から `MicroPico: Open REPL` を実行して対話型コンソールを開く。  
+
+> 確認: オンボード LED が約 0.5 秒間隔で点滅し、REPL 画面に `LED: ON` と `LED: OFF` が交互に表示されれば成功
+
+> 注意: マイコンのストレージ上に `main.py` という名前でファイルを保存すると、電源投入時や再起動時に自動的に `main.py` が実行される。テストが終わったあとに自動実行を止めたい場合は、ボード上の `main.py` を削除またはリネームすること。
+
+
+---
+
 ### 9.3 題材1:LED点滅
 ### 9.4 題材2:ボタン入力
 ### 9.5 題材3:UART出力
