@@ -1076,8 +1076,8 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 5. ダウンロードした ZIP ファイルを展開する。  
    <img src="images/p3/p3_5_freertos_unzip.png" alt="FreeRTOS-Kernel 解凍" width="450">  
 6. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更する。  
-7. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
    <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="450">  
+7. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
 8. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
    <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル生成" width="450">  
 9. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
