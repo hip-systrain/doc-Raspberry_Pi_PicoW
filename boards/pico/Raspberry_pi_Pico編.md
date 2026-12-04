@@ -1023,15 +1023,22 @@ int main(void)
 
 ---
 
+## 5. コーディング・ビルド・書込み(FreeRTOS)
+
+本章では、リアルタイム OS（RTOS）である **FreeRTOS** を導入し、複数タスクの並行動作およびタスク間通信の実装と実機での動作確認を行う。
+本章では、**FreeRTOS** をプロジェクトに導入する。  
+複数の処理を並行して動かす方法や、処理同士でデータを受け渡す方法の実装と動作確認を行う。
+
+---
 
 ### 5.1 FreeRTOS の導入・設定
 
 この節では、マルチタスク OS である **FreeRTOS** をプロジェクトへ導入し、複数の処理をタスクとして並行動作させるための設定を行う。
 
 本節で理解してほしい内容は以下の通り。
-* **RTOS なし（第 4 章）と比べて何が楽になるか**
-* **1 コア動作と 2 コア動作（SMP）の違い**
-* **FreeRTOS をプロジェクトへ導入・設定する手順**
+- **RTOS なし（第 4 章）と比べて何が楽になるか**
+- **1 コア動作と 2 コア動作（SMP）の違い**
+- **FreeRTOS をプロジェクトへ導入・設定する手順**
 
 <details>
 <summary>RTOS なしの題材との違い(クリックして詳細を表示)</summary>
@@ -1063,16 +1070,16 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 1. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。  
 2. 下記のリンクより、[Raspberry Pi 公式 FreeRTOS-Kernel GitHub](https://github.com/raspberrypi/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。  
 3. ページ右上の **Code** ボタンをクリックする。  
-   <img src="images/p3/p3_5_freertos_code.png" alt="FreeRTOS-Kernel Code ボタン" width="600">  
+   <img src="images/p3/p3_5_freertos_code.png" alt="FreeRTOS-Kernel Code ボタン" width="450">  
 4. **Download ZIP** をクリックしてダウンロードする。  
-   <img src="images/p3/p3_5_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="600">  
+   <img src="images/p3/p3_5_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="450">  
 5. ダウンロードした ZIP ファイルを展開する。  
-   <img src="images/p3/p3_5_freertos_unzip.png" alt="FreeRTOS-Kernel 解凍" width="600">  
+   <img src="images/p3/p3_5_freertos_unzip.png" alt="FreeRTOS-Kernel 解凍" width="450">  
 6. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更する。  
 7. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
-   <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="600">  
+   <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="450">  
 8. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
-   <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル生成" width="600">  
+   <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル生成" width="450">  
 9. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
 
    <details>
@@ -1185,7 +1192,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
     #### ① `pico_sdk_init()` の直下にポート設定を追記する
     ファイル中ほどにある `pico_sdk_init()` を探し、そのすぐ下に **使用しているマイコン側の 1 行のみ** を追記する（片方だけ記述すればよい）。
 
-    * **Pico W を使用する場合**（こちらを記載）
+    - **Pico W を使用する場合**（こちらを記載）
       ```cmake
       # Initialise the Raspberry Pi Pico SDK
       pico_sdk_init()
@@ -1193,7 +1200,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
       include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
       ```
 
-    * **Pico 2 W を使用する場合**（こちらを記載）
+    - **Pico 2 W を使用する場合**（こちらを記載）
       ```cmake
       # Initialise the Raspberry Pi Pico SDK
       pico_sdk_init()
@@ -1228,8 +1235,8 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
     ```
 
     > 注意:
-    > * `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
-    > * ② の `target_include_directories` がテンプレートに最初から記述されている場合は、重複して書かずに `${CMAKE_CURRENT_LIST_DIR}` が含まれていることだけ確認すればよい。
+    > - `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
+    > - ② の `target_include_directories` がテンプレートに最初から記述されている場合は、重複して書かずに `${CMAKE_CURRENT_LIST_DIR}` が含まれていることだけ確認すればよい。
 
     </details>
 
@@ -1246,25 +1253,17 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
 この節では、FreeRTOS の **タスク（Task）** を使い、オンボード LED を点滅させる処理とタクトスイッチ（GP14）の押下を監視する処理を並行して動作させるプログラムを作成する。
 
-```mermaid
-flowchart LR
-    BTN["タクトスイッチ (GP14)"] --> T2["Button_Task\n(ボタン監視・状態切替)"]
-    T2 -- "共有フラグ\ns_blink_enabled (ON/OFF)" --> T1["LED_Task\n(0.25 秒間隔で点滅制御)"]
-    T2 -- "シリアル出力" --> PC["PC (Serial Monitor)"]
-    T1 --> LED["オンボード LED (CYW43)"]
-```
-
 #### 5.2.1 題材 5 で作成するもの
 題材 5 では、以下の 2 つのタスクを同時に動かし、LED の点滅中であってもボタン操作へ即座に反応できるプログラムを作成する。
-* **LED タスク（`vLedTask`）**: 点滅フラグが有効な間、オンボード LED を 0.25 秒間隔で点滅させる。
-* **ボタンタスク（`vButtonTask`）**: GP14 のタクトスイッチの押下を監視し、押されるたびに点滅の ON / OFF を切り替えてシリアルモニタへ出力する。
+- **LED タスク（`vLedTask`）**: 点滅フラグが有効な間、オンボード LED を 0.25 秒間隔で点滅させる。
+- **ボタンタスク（`vButtonTask`）**: GP14 のタクトスイッチの押下を監視し、押されるたびに点滅の ON / OFF を切り替える。
 
 #### 5.2.2 配線
 マイコンと機材の配線は、[4.1.2 配線](#412-配線) の項目を参照して行う（オンボード LED と GP14 に接続したタクトスイッチを使用する）。
 
 #### 5.2.3 題材 5 のプロジェクト作成と FreeRTOS の導入
-1. [4.1.3 題材1のプロジェクト作成](#413-題材1のプロジェクト作成) を参照し、**Console over USB** と **Pico W onboard LED** にチェックを入れて新規プロジェクトを作成する。  
-2. [5.1.1 FreeRTOS の導入と設定手順](#511-freertos-の導入と設定手順) の手順 1 〜 11 を実施し、プロジェクトへ FreeRTOS を導入する。  
+1. [4.1.3 題材1のプロジェクト作成](#413-題材1のプロジェクト作成) を参照し、新規プロジェクトを作成する。  
+2. [5.1.1 FreeRTOS の導入と設定手順](#511-freertos-の導入と設定手順) を実施し、プロジェクトへ FreeRTOS を導入する。  
 
 #### 5.2.4 コーディング
 1. 作成したプロジェクト内にある `[プロジェクト名].c` を開く。  
@@ -1276,7 +1275,6 @@ flowchart LR
    `[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
 
    ```c
-   #include <stdio.h>              // printf によるシリアル出力に使用
    #include "pico/stdlib.h"        // GPIO や基本入出力機能に使用
    #include "pico/cyw43_arch.h"    // Pico W / Pico 2 W の無線チップ（CYW43）経由でオンボード LED を制御するために使用
    #include "FreeRTOS.h"           // FreeRTOS の基本型・マクロ定義
@@ -1356,7 +1354,6 @@ flowchart LR
            {
                // 点滅の有効・無効を反転させる
                s_blink_enabled = !s_blink_enabled;
-               printf("ボタン押下検知 -> LED 点滅: %s\n", s_blink_enabled ? "ON" : "OFF");
            }
 
            // 次回の比較用に現在の状態を保存する
@@ -1372,9 +1369,6 @@ flowchart LR
    // --------------------------------------------------
    int main(void)
    {
-       // USB / UART の標準入出力（printf）を初期化する
-       stdio_init_all();
-
        // 無線チップ（CYW43）を初期化する（オンボード LED の制御に必須）
        if (cyw43_arch_init() != 0)
        {
@@ -1433,9 +1427,9 @@ flowchart LR
    | **`vTaskStartScheduler()`** | 登録されたタスクの管理（スケジューリング）を開始する | `main()` の最後で 1 回だけ呼び出す。この関数を呼んだ瞬間から各タスクが動き始める |
 
    ##### タスク関数の書き方のルール
-   1. **戻り値と引数の型を固定する**: `void 関数名(void *pvParameters)` の形で定義する。
-   2. **無限ループ（`while (1)`）で構成する**: タスクはマイコンの電源が入っている間ずっと動き続ける前提のため、関数の末尾に到達して `return` してはいけない。
-   3. **ループ内に必ず待機処理（`vTaskDelay()` など）を入れる**: 待機処理を入れずに無限ループを回すと、同じ優先度や低い優先度のタスクへ処理権が回らなくなる。
+   - **戻り値と引数の型を固定する**: `void 関数名(void *pvParameters)` の形で定義する。
+   - **無限ループ（`while (1)`）で構成する**: タスクはマイコンの電源が入っている間ずっと動き続ける前提のため、関数の末尾に到達して `return` してはいけない。
+   - **ループ内に必ず待機処理（`vTaskDelay()` など）を入れる**: 待機処理を入れずに無限ループを回すと、同じ優先度や低い優先度のタスクへ処理権が回らなくなる。
 
    </details>
 
@@ -1446,12 +1440,11 @@ flowchart LR
 [4.1.6 書き込み](#416-書き込み) の項目を参照し、書き込みを行う。
 
 #### 5.2.7 動作確認
-1. [2.3 動作確認](#23-動作確認)（または VS Code 下部の Serial Monitor）を参照し、シリアルモニタをマイコンに接続する。  
-2. 起動直後はオンボード LED が消灯していることを目視で確認する。  
-3. ブレッドボード上のタクトスイッチ（GP14）を 1 回押下する。  
-4. もう 1 回タクトスイッチ（GP14）を押下する。  
+1. 起動直後はオンボード LED が消灯していることを目視で確認する。  
+2. ブレッドボード上のタクトスイッチ（GP14）を 1 回押下する。  
+3. もう 1 回タクトスイッチ（GP14）を押下する。  
 
-> 確認: 1 回目の押下で `ボタン押下検知 -> LED 点滅: ON` と表示されてオンボード LED が約 0.25 秒間隔で点滅し、2 回目の押下で `ボタン押下検知 -> LED 点滅: OFF` と表示されて消灯すれば成功  
+> 確認: 1 回目の押下でオンボード LED が約 0.25 秒間隔で点滅を始め、2 回目の押下で消灯して点滅が止まれば成功  
 
 > 注意: 本プログラムでは `prev_pressed` 変数で「離された状態 → 押された状態」に変化した瞬間だけを判定しているため、ボタンを長押ししても 1 回だけ切り替わる。
 
@@ -1461,26 +1454,34 @@ flowchart LR
 
 この節では、FreeRTOS の **キュー（Queue）** を使い、ボタン押下イベントを安全に受け渡してオンボード LED の点灯・消灯を切り替えるプログラムを作成する。
 
-```mermaid
-flowchart LR
-    BTN["タクトスイッチ (GP14)"] --> T1["Button_Task\n(送信側タスク)"]
-    T1 -- "xQueueSend()" --> Q[("s_button_queue\n(最大 5 件の FIFO キュー)")]
-    Q -- "xQueueReceive()" --> T2["Control_Task\n(受信側タスク)"]
-    T2 --> LED["オンボード LED (CYW43)"]
-    T2 -- "シリアル出力" --> PC["PC (Serial Monitor)"]
-```
+<details>
+<summary>キュー（Queue）とは何か(クリックして詳細を表示)</summary>
+
+**キュー（Queue）** とは、複数のタスク間でデータを安全に受け渡すための仕組みである。
+本題材では、送信側タスクがキューの末尾へデータを入れ（送信）、受信側タスクがキューの先頭から入れた順番通りにデータを取り出す活用をしている。
+
+#### 共有変数（題材 5）との違い
+題材 5 では `s_blink_enabled` という共有変数を使ってタスク間で状態をやり取りしたが、複数タスクが同時に変数を読み書きするとデータの衝突や取りこぼしが起きるおそれがある。キューを使うと、以下のメリットが得られる。
+
+| 比較項目 | 共有変数（題材 5） | キュー（題材 6） |
+|---|---|---|
+| **データの安全性** | 複数タスクが同時に読み書きすると値が上書き・破損する危険がある | FreeRTOS が内部で排他制御を行うため、安全に受け渡しできる |
+| **複数イベントの保持** | 最新の 1 つの状態しか保持できない | 指定した個数（本題材では最大 5 件）まで順番に貯めて処理できる |
+| **受信側の待ち方** | 定期的に変数の変化を監視（ポーリング）する必要がある | データが届くまで CPU を使わずに休止し、届いた瞬間に自動で動き出す |
+
+</details>
 
 #### 5.3.1 題材 6 で作成するもの
 題材 6 では、以下の 2 つのタスクをキューで連携させ、共有変数を使わずにイベントを順番通り安全に受け渡すプログラムを作成する。
-* **ボタンタスク（`vButtonTask` / 送信側）**: GP14 のタクトスイッチの押下を検知し、キューへイベントデータを送信する。
-* **制御タスク（`vControlTask` / 受信側）**: キューからイベントデータを受信するまで待機し、届いたらオンボード LED の点灯・消灯を切り替えてシリアルモニタへ出力する。
+- **ボタンタスク（`vButtonTask` / 送信側）**: GP14 のタクトスイッチの押下を検知し、キューへイベントデータを送信する。
+- **制御タスク（`vControlTask` / 受信側）**: キューからイベントデータを受信するまで待機し、届いたらオンボード LED の点灯・消灯を切り替える。
 
 #### 5.3.2 配線
 マイコンと機材の配線は、[4.1.2 配線](#412-配線) の項目を参照して行う（題材 5 と同じ配線）。
 
 #### 5.3.3 題材 6 のプロジェクト作成と FreeRTOS の導入
-1. [4.1.3 題材1のプロジェクト作成](#413-題材1のプロジェクト作成) を参照し、**Console over USB** と **Pico W onboard LED** にチェックを入れて新規プロジェクトを作成する。  
-2. [5.1.1 FreeRTOS の導入と設定手順](#511-freertos-の導入と設定手順) の手順 1 〜 11 を実施し、プロジェクトへ FreeRTOS を導入する。  
+1. [4.1.3 題材1のプロジェクト作成](#413-題材1のプロジェクト作成) を参照し、新規プロジェクトを作成する。  
+2. [5.1.1 FreeRTOS の導入と設定手順](#511-freertos-の導入と設定手順) を実施し、プロジェクトへ FreeRTOS を導入する。  
 
 #### 5.3.4 コーディング
 1. 作成したプロジェクト内にある `[プロジェクト名].c` を開く。  
@@ -1492,7 +1493,6 @@ flowchart LR
    `[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
 
    ```c
-   #include <stdio.h>              // printf によるシリアル出力に使用
    #include "pico/stdlib.h"        // GPIO や基本入出力機能に使用
    #include "pico/cyw43_arch.h"    // Pico W / Pico 2 W の無線チップ（CYW43）経由でオンボード LED を制御するために使用
    #include "FreeRTOS.h"           // FreeRTOS の基本型・マクロ定義
@@ -1540,10 +1540,7 @@ flowchart LR
                uint8_t event = 1;
 
                // キューの末尾にイベントデータを送信する（空きができるまで待機）
-               if (xQueueSend(s_button_queue, &event, portMAX_DELAY) == pdPASS)
-               {
-                   printf("[ButtonTask] ボタン押下を検知 -> キューへ送信しました\n");
-               }
+               xQueueSend(s_button_queue, &event, portMAX_DELAY);
            }
 
            // 次回の比較用に現在の状態を保存する
@@ -1576,10 +1573,6 @@ flowchart LR
                // イベントを受信したら LED の点灯状態を反転して出力する
                led_state = !led_state;
                set_onboard_led(led_state);
-
-               printf("[ControlTask] イベント受信（値: %u） -> LED = %s\n",
-                      received_event,
-                      led_state ? "ON" : "OFF");
            }
        }
    }
@@ -1589,9 +1582,6 @@ flowchart LR
    // --------------------------------------------------
    int main(void)
    {
-       // USB / UART の標準入出力（printf）を初期化する
-       stdio_init_all();
-
        // 無線チップ（CYW43）を初期化する（オンボード LED の制御に必須）
        if (cyw43_arch_init() != 0)
        {
@@ -1643,6 +1633,8 @@ flowchart LR
    }
    ```
 
+   > 注意: キューの生成（`xQueueCreate`）は、必ずタスク生成（`xTaskCreate`）およびスケジューラ開始（`vTaskStartScheduler`）よりも前に実行すること。未生成のキュー（`NULL`）へアクセスするとプログラムが停止する原因となる。
+
    </details>
 
    <details>
@@ -1657,9 +1649,9 @@ flowchart LR
    | **`portMAX_DELAY`** | キューの空き待ちやデータ到着待ちの最大時間を「無期限」に指定する定数 | `xQueueReceive(..., portMAX_DELAY)` と指定することで、ボタンが押されるまで `vControlTask` が無駄なループを回さず効率よく待機できる |
 
    ##### キューを使うメリットと注意点
-   1. **データの取りこぼしを防げる（FIFO：先入れ先出し）**: 素早くボタンを複数回押した場合でも、キューに順番にデータが蓄えられるため、受信側タスクは送られた回数分だけ確実に処理を実行できる。
-   2. **イベント駆動で効率よく待機できる**: 受信側の `vControlTask` には `vTaskDelay()` を書いていないが、`xQueueReceive()` がデータ到着まで自動的にタスクを待機状態にしてくれる。
-   3. **生成順序のルール**: キューは必ず `xTaskCreate()` および `vTaskStartScheduler()` よりも前に `xQueueCreate()` で生成し、戻り値が `NULL` でないことを確認してからタスクを起動する。
+   - **データの取りこぼしを防げる（FIFO：先入れ先出し）**: 素早くボタンを複数回押した場合でも、キューに順番にデータが蓄えられるため、受信側タスクは送られた回数分だけ確実に処理を実行できる。
+   - **イベント駆動で効率よく待機できる**: 受信側の `vControlTask` には `vTaskDelay()` を書いていないが、`xQueueReceive()` がデータ到着まで自動的にタスクを待機状態にしてくれる。
+   - **生成順序のルール**: キューは必ず `xTaskCreate()` および `vTaskStartScheduler()` よりも前に `xQueueCreate()` で生成し、戻り値が `NULL` でないことを確認してからタスクを起動する。
 
    </details>
 
@@ -1670,17 +1662,13 @@ flowchart LR
 [4.1.6 書き込み](#416-書き込み) の項目を参照し、書き込みを行う。
 
 #### 5.3.7 動作確認
-1. [2.3 動作確認](#23-動作確認)（または VS Code 下部の Serial Monitor）を参照し、シリアルモニタをマイコンに接続する。  
-2. 起動直後はオンボード LED が消灯していることを目視で確認する。  
-3. ブレッドボード上のタクトスイッチ（GP14）を 1 回押下する。  
-4. もう 1 回タクトスイッチ（GP14）を押下する。  
+1. 起動直後はオンボード LED が消灯していることを目視で確認する。  
+2. ブレッドボード上のタクトスイッチ（GP14）を 1 回押下する。  
+3. もう 1 回タクトスイッチ（GP14）を押下する。  
 
-> 確認: 押下するたびに `[ButtonTask] ボタン押下を検知 -> キューへ送信しました` に続けて `[ControlTask] イベント受信（値: 1） -> LED = ON`（または `OFF`）と表示され、オンボード LED の点灯・消灯が切り替われば成功  
-
-> 注意: キューの生成（`xQueueCreate`）は、必ずタスク生成（`xTaskCreate`）およびスケジューラ開始（`vTaskStartScheduler`）よりも前に実行すること。未生成のキュー（`NULL`）へアクセスするとプログラムが停止する原因となる。
+> 確認: タクトスイッチを押下するたびにオンボード LED の点灯・消灯が切り替われば成功
 
 ---
-
 
 ## 6. デバッグ
 
