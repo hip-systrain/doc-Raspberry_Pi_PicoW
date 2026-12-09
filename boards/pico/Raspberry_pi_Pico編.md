@@ -2126,9 +2126,512 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 ---
 
 ### 9.3 題材1:LED点滅
+本節では、MicroPythonで[4.1 題材1:LED点滅](#41-題材1led点滅)と同様のプログラムを作成する手順を示す。
+
+#### 9.3.1 題材1で作成するもの
+マイコン上にあるLEDを点滅させるプログラムを作成する。
+
+#### 9.3.2 配線
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、接続を行う。
+
+#### 9.3.3 題材1のプロジェクト作成
+以下の手順で MicroPython のプロジェクトを作成する。
+
+1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
+2. サイドバーから New MicroPython Project をクリックする。
+   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
+3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
+4. Create ボタンをクリックする。
+	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
+
+>確認：新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに`blink.py`が生成されていれば成功。
+><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+
+#### 9.3.4 コーディング
+以下の手順で MicroPython のコーディングを行う。
+
+1. プロジェクト内にある`blink.py`を削除する。
+2. プロジェクト内に`main.py`を作成する。
+
+	<details><summary>ファイル名と自動実行について</summary>
+	
+	標準的なMicroPythonの仕様において、マイコンに書き込んだ.pyファイルのうち`main.py`と`boot.py`の2つは、起動時に自動実行される。
+	<br>本節では作成したプログラムを自動実行させるため、`blink.py`(デフォルトのファイル名)を削除し、`main.py`に変更している。
+
+	|ファイル名|実行タイミング|主な用途|
+	|:-|:-|:-|
+	|boot.py|起動時（最初）|初期設定|
+	|main.py|起動時（boot.pyの後）|メイン処理|
+	|その他の.py|実行指示・呼び出し時|個別の機能・処理|
+
+	≪未定≫参考：[MicroPython公式 - Reset and Boot Sequence](https://docs.micropython.org/en/latest/reference/reset_boot.html)
+
+	</details>
+	<br>
+
+3. `main.py`の内容を以下に変更する。
+
+	<details>
+	<summary>main.pyの変更(クリックして詳細を表示)</summary>
+
+	```python
+	from machine import Pin
+	from time import sleep_ms
+
+	# オンボードLEDを出力として設定する
+	led = Pin("LED", Pin.OUT)
+
+	# LEDの点滅処理を繰り返す
+	while True:
+
+		# オンボードLEDを点灯させる
+		led.value(1)
+
+		# 500ミリ秒（0.5秒）待機する
+		sleep_ms(500)
+
+		# オンボードLEDを消灯させる
+		led.value(0)
+
+		# 500ミリ秒（0.5秒）待機する
+		sleep_ms(500)
+	```
+
+	</details>
+
+#### 9.3.5 ビルド
+標準的なMicroPythonの仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+
+#### 9.3.6 書き込み
+以下の手順でマイコンに MicroPython のコードを書き込む。
+
+1. main.pyを保存する。
+2. マイコンとPCがUSBケーブル(黒)で接続されていることを確認する。
+3. main.py を右クリックし、`Upload File to Board`を選択する。
+    <br><img src="./images/p5/p5_9.3_Upload_Main_to_Board.png" width="300">
+
+>確認：VScode右下に、下記のポップアップが表示されれば成功。
+>	<br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
+
+#### 9.3.7 動作確認
+1.  キーボードで`Ctrl + Shift + P`を押下し、コマンドパレットを開く。
+2.  コマンドパレットから`Restart Board and Show Output`を選択する。
+    <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
+
+>確認：マイコンのオンボードLEDが0.5秒の間隔で点滅していることを確認する。
+
 ### 9.4 題材2:ボタン入力
+本節では、MicroPythonで[4.2 題材2:ボタン入力](#42-題材2ボタン入力)と同様のプログラムを作成する手順を示す。
+
+#### 9.4.1 題材2で作成するもの
+マイコンのタクトスイッチを押下すると、オンボードのLEDが点灯するプログラムを作成する。
+
+#### 9.4.2 配線
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、接続を行う。
+
+#### 9.4.3 題材2のプロジェクト作成
+以下の手順で MicroPython のプロジェクトを作成する。
+
+1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
+2. サイドバーから New MicroPython Project をクリックする。
+   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
+3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
+4. Create ボタンをクリックする。
+	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
+
+>確認：新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに`blink.py`が生成されていれば成功。
+><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+
+#### 9.4.4 コーディング
+以下の手順で MicroPython のコーディングを行う。
+
+1. プロジェクト内にある`blink.py`を削除する。
+2. プロジェクト内に`main.py`を作成する。
+3. `main.py`の内容を以下に変更する。
+
+	<details>
+	<summary>main.pyの変更(クリックして詳細を表示)</summary>
+
+	```python
+	from machine import Pin, disable_irq, enable_irq
+	from time import ticks_us, ticks_diff, sleep_ms
+
+	# ボタンを接続するGPIO番号
+	BUTTON_PIN = 14
+
+	# チャタリングを除去するための待ち時間（20ミリ秒）
+	DEBOUNCE_TIME_US = 20000
+
+	# ボタンの状態変化を通知するフラグ
+	button_changed = False
+
+	# 最後に割込みが発生した時刻
+	interrupt_time = 0
+
+	# GPIO割込み発生時に呼び出される関数
+	def gpio_callback(pin):
+		global button_changed, interrupt_time
+
+		# ボタンの状態変化を通知する
+		button_changed = True
+
+		# 割込みが発生した時刻を記録する
+		interrupt_time = ticks_us()
+
+	# オンボードLEDを出力として設定し、消灯する
+	led = Pin("LED", Pin.OUT)
+	led.value(0)
+
+	# ボタン用GPIOを入力モードに設定する
+	# 内部プルアップ抵抗を有効にする
+	button = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)
+
+	# 前回確定したボタンの状態
+	button_pressed = False
+
+	# GPIOの立ち下がり・立ち上がりで割込みを有効にする
+	button.irq(
+		trigger=Pin.IRQ_FALLING | Pin.IRQ_RISING,
+		handler=gpio_callback,
+		hard=True
+	)
+
+	# メインループ
+	while True:
+
+		# ボタンの状態変化が通知されている場合
+		if button_changed:
+
+			# 割込みを一時停止する
+			irq_state = disable_irq()
+
+			# 最後の割込みから20ミリ秒経過したか確認する
+			if ticks_diff(ticks_us(), interrupt_time) >= DEBOUNCE_TIME_US:
+
+				# GPIOの現在の状態を読み取る
+				# LOWなら押下中、HIGHなら未押下
+				current_state = (button.value() == 0)
+
+				# 状態変化の通知を解除する
+				button_changed = False
+
+				# 割込みを再開する
+				enable_irq(irq_state)
+
+				# ボタンの状態が変化した場合
+				if current_state != button_pressed:
+
+					# ボタンの状態を更新する
+					button_pressed = current_state
+
+					# 押下中はLEDを点灯し、未押下時は消灯する
+					led.value(button_pressed)
+
+			else:
+				# チャタリングが収まっていないため割込みを再開する
+				enable_irq(irq_state)
+
+		# ループ処理によるCPUの負荷軽減
+		sleep_ms(1)
+	```
+
+	</details>
+
+#### 9.4.5 ビルド
+標準的なMicroPythonの仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+
+#### 9.4.6 書き込み
+以下の手順でマイコンに MicroPython のコードを書き込む。
+
+1. main.pyを保存する。
+2. マイコンとPCがUSBケーブル(黒)で接続されていることを確認する。
+3. main.py を右クリックし、`Upload File to Board`を選択する。
+    <br><img src="./images/p5/p5_9.3_Upload_Main_to_Board.png" width="300">
+
+>確認：VScode右下に、下記のポップアップが表示されれば成功。
+><br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
+
+#### 9.4.7 動作確認
+1. キーボードで`Ctrl + Shift + P`を押下し、コマンドパレットを開く。
+2. コマンドパレットから`Restart Board and Show Output`を選択する。
+   <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
+3. マイコンのタクトスイッチを押下する。
+
+>確認：タクトスイッチを押下するとLEDが点灯し、離すと消灯すれば成功。
+
+
 ### 9.5 題材3:UART出力
+本節では、MicroPythonで[4.3 題材3:UART出力](#43-題材3uart出力)と同様のプログラムを作成する手順を示す。
+
+#### 9.5.1 題材3で作成するもの
+UARTを利用してシリアルターミナルにボタンを押下した回数をメッセージ出力するプログラムを作成する。
+
+#### 9.5.2 配線
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、接続を行う。
+
+#### 9.5.3 題材3のプロジェクト作成
+以下の手順で MicroPython のプロジェクトを作成する。
+
+1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
+2. サイドバーから New MicroPython Project をクリックする。
+   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
+3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
+4. Create ボタンをクリックする。
+	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
+
+>確認：新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに`blink.py`が生成されていれば成功。
+><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+
+#### 9.5.4 コーディング
+以下の手順で MicroPython のコーディングを行う。
+
+1. プロジェクト内にある`blink.py`を削除する。
+2. プロジェクト内に`main.py`を作成する。
+3. `main.py`の内容を以下に変更する。
+
+	<details>
+	<summary>main.pyの変更(クリックして詳細を表示)</summary>
+
+	```python
+	from machine import Pin, UART, disable_irq, enable_irq
+	from time import ticks_us, ticks_diff, sleep_ms
+
+	# ボタンを接続するGPIO番号
+	BUTTON_PIN = 14
+
+	# UARTの通信設定
+	UART_TX_PIN = 0
+	UART_RX_PIN = 1
+	UART_BAUD_RATE = 115200
+
+	# チャタリングを除去するための待ち時間（20ミリ秒）
+	DEBOUNCE_TIME_US = 20000
+
+	# ボタンの状態変化を通知するフラグ
+	button_changed = False
+
+	# 最後に割込みが発生した時刻
+	interrupt_time = 0
+
+	# GPIO割込み発生時に呼び出される関数
+	def gpio_callback(pin):
+		global button_changed, interrupt_time
+
+		# ボタンの状態変化を通知する
+		button_changed = True
+
+		# 割込みが発生した時刻を記録する
+		interrupt_time = ticks_us()
+
+	# UARTを初期化する
+	uart = UART(
+		0,
+		baudrate=UART_BAUD_RATE,
+		tx=Pin(UART_TX_PIN),
+		rx=Pin(UART_RX_PIN),
+		bits=8,
+		parity=None,
+		stop=1
+	)
+
+	# ボタン用GPIOを入力モードに設定する
+	# 内部プルアップ抵抗を有効にする
+	button = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)
+
+	# ボタンの押下回数
+	press_count = 0
+
+	# 前回確定したボタンの状態
+	button_pressed = False
+
+	# GPIOの立ち下がり・立ち上がりで割込みを有効にする
+	button.irq(
+		trigger=Pin.IRQ_FALLING | Pin.IRQ_RISING,
+		handler=gpio_callback,
+		hard=True
+	)
+
+	# メインループ
+	while True:
+
+		# ボタンの状態変化が通知されている場合
+		if button_changed:
+
+			# 割込みを一時停止する
+			irq_state = disable_irq()
+
+			# 最後の割込みから20ミリ秒経過したか確認する
+			if ticks_diff(ticks_us(), interrupt_time) >= DEBOUNCE_TIME_US:
+
+				# GPIOの現在の状態を読み取る
+				current_state = (button.value() == 0)
+
+				# 状態変化の通知を解除する
+				button_changed = False
+
+				# 割込みを再開する
+				enable_irq(irq_state)
+
+				# ボタンの状態が変化した場合
+				if current_state != button_pressed:
+
+					# ボタンの状態を更新する
+					button_pressed = current_state
+
+					# ボタンを押下した場合のみカウントする
+					if button_pressed:
+
+						# 押下回数を1増やす
+						press_count += 1
+
+						# UARTからメッセージを出力する
+						uart.write(
+							"押下回数: {}回\r\n".format(press_count).encode("utf-8")
+						)
+
+			else:
+				# チャタリングが収まっていないため割込みを再開する
+				enable_irq(irq_state)
+
+		# ループ処理によるCPUの負荷軽減
+		sleep_ms(1)
+	```
+
+	</details>
+
+#### 9.5.5 ビルド
+標準的なMicroPythonの仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+
+#### 9.5.6 書き込み
+以下の手順でマイコンに MicroPython のコードを書き込む。
+
+1. main.pyを保存する。
+2. マイコンとPCがUSBケーブル(黒)で接続されていることを確認する。
+3. main.py を右クリックし、`Upload File to Board`を選択する。
+    <br><img src="./images/p5/p5_9.3_Upload_Main_to_Board.png" width="300">
+
+>確認：VScode右下に、下記のポップアップが表示されれば成功。
+><br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
+
+#### 9.5.7 動作確認
+
+1. [2.1.2 デバッグプローブ経由の接続](#212-デバッグプローブ経由の接続)を参照し、TeraTermとの接続を行う。
+	>注意：TeraTermとの接続時、MicroPicoが使用するCOMポートも表示されるが、デバッグプローブ側のCOMポートを選択すること
+2. キーボードで`Ctrl + Shift + P`を押下し、コマンドパレットを開く。
+3. コマンドパレットから`Restart Board and Show Output`を選択する。
+   <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
+4. マイコンのタクトスイッチを複数回押下する。
+
+>確認：手順4の実行時、タクトスイッチの押下1回ごとに、TeraTermに「**押下回数: (`実際の押下回数`)回**」が表示されれば成功。
+
+
 ### 9.6 題材4:タイマ割込み
+本節では、MicroPythonで[4.4 題材4:タイマ割込み](#44-題材4タイマ割込み)と同様のプログラムを作成する手順を示す。
+
+#### 9.6.1 題材4で作成するもの
+タイマ割込みを用いて、0.5秒ごとにオンボードのLEDの点灯・消灯を切り替えるプログラムを作成する。
+
+#### 9.6.2 配線
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、接続を行う。
+
+#### 9.6.3 題材4のプロジェクト作成
+以下の手順で MicroPython のプロジェクトを作成する。
+
+1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
+2. サイドバーから New MicroPython Project をクリックする。
+   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
+3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
+4. Create ボタンをクリックする。
+	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
+
+>確認：新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに`blink.py`が生成されていれば成功。
+><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+
+#### 9.6.4 コーディング
+以下の手順で MicroPython のコーディングを行う。
+
+1. プロジェクト内にある`blink.py`を削除する。
+2. プロジェクト内に`main.py`を作成する。
+3. `main.py`の内容を以下に変更する。
+
+	<details>
+	<summary>main.pyの変更(クリックして詳細を表示)</summary>
+
+	```python
+	from machine import Pin, Timer
+	from time import sleep_ms
+
+	# タイマ割込みによって変更されるLEDの状態
+	led_state = False
+
+	# タイマ割込み時に呼び出される関数
+	def timer_callback(timer):
+		global led_state
+
+		# LEDの状態を反転させる
+		led_state = not led_state
+
+	# オンボードLEDを出力として設定する
+	led = Pin("LED", Pin.OUT)
+
+	# 起動時にLEDを消灯する
+	led.value(0)
+
+	# メインループ側の現在のLEDの状態
+	current_led_state = False
+
+	# タイマを生成する
+	timer = Timer()
+
+	# 0.5秒間隔でタイマ割込みを発生させる
+	# タイマ割込みが発生するたびにtimer_callback関数を呼び出す
+	timer.init(
+		period=500,
+		mode=Timer.PERIODIC,
+		callback=timer_callback,
+		hard=True
+	)
+
+	# メインループ
+	while True:
+
+		# タイマ割込みによってLEDの状態が変わったか確認する
+		if led_state != current_led_state:
+
+			# LEDの状態を更新する
+			current_led_state = led_state
+
+			# LEDを点灯・消灯させる
+			led.value(current_led_state)
+
+		# ループ処理によるCPUの負荷軽減
+		sleep_ms(1)
+	```
+
+	</details>
+
+#### 9.6.5 ビルド
+標準的なMicroPythonの仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+
+#### 9.6.6 書き込み
+以下の手順でマイコンに MicroPython のコードを書き込む。
+
+1. main.pyを保存する。
+2. マイコンとPCがUSBケーブル(黒)で接続されていることを確認する。
+3. main.py を右クリックし、`Upload File to Board`を選択する。
+    <br><img src="./images/p5/p5_9.3_Upload_Main_to_Board.png" width="300">
+
+>確認：VScode右下に、下記のポップアップが表示されれば成功。
+><br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
+
+#### 9.6.7 動作確認
+1. キーボードで`Ctrl + Shift + P`を押下し、コマンドパレットを開く。
+2. コマンドパレットから`Restart Board and Show Output`を選択する。
+   <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
+
+>確認：マイコンのオンボードLEDが0.5秒の間隔で点滅していることを確認する。
+書き込み実施後、マイコンのオンボードLEDが0.5秒の間隔で点滅していることを確認する。
+
 ###	9.7 デバッグ
 
 <!--
