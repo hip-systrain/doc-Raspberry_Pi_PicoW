@@ -1085,193 +1085,141 @@ MicroPython 開発を始めるにあたり、以下のツールとファーム�
 * **Python**: PC 側の実行環境（`3.10` 以降を推奨）
 * **MicroPython ファームウェア（`.uf2`）**: 使用するボード（Raspberry Pi Pico W または Raspberry Pi Pico 2 W）向けの公式 `.uf2` ファイル（MicroPython 公式サイトから入手する最新版）
 
-```mermaid
-flowchart LR
-    PC["PC (VS Code + Raspberry Pi Pico / MicroPico)"] -- "USB ケーブル (データ通信対応)" --> FW["MicroPython ファームウェア (.uf2)"]
-    FW --> PICO["Raspberry Pi Pico W / Pico 2 W"]
-    PICO -- "シリアル接続 (REPL / ファイル転送)" --> PC
-```
-
 </details>
 
-#### 9.1.1 環境構築の手順
+#### 9.1.1 MicroPython ファームウェアの書き込み手順
 
-##### MicroPython ファームウェアの書き込み手順
 以下の手順で MicroPython ファームウェアをマイコンへ書き込み、MicroPython 動作状態にする。
 
 1. ブラウザで [MicroPython 公式サイトのダウンロードページ](https://micropython.org/download/) を開く。  
 2. 使用するボード（`Pico W` または `Pico 2 W`）のページを開き、最新の MicroPython ファームウェア（`.uf2` ファイル）をダウンロードする。  
 3. マイコン本体の **BOOTSEL** ボタンを押しながら、USB ケーブルでマイコンと PC を接続する。  
 4. PC 上にストレージドライブ（Pico W は `RPI-RP2`、Pico 2 W は `RP2350`）が表示されたら、**BOOTSEL** ボタンを離す。  
-5. ダウンロードした `.uf2` ファイルを、表示されたストレージドライブの直下にコピーして配置する。  
-6. ドライブが自動的に切断され、マイコンが再起動したことを確認する。  
+5. ダウンロードした `.uf2` ファイルを、表示されたストレージドライブの直下にコピーする。  
+6. 認識したドライブの直下にファイルをペーストする。  
+7. ペースト後、ドライブが切断されれば成功。
 
-##### VS Code 拡張機能の確認と導入手順
+
+#### 9.1.2 VS Code 拡張機能の確認と導入手順
 以下の手順で VS Code 側の拡張機能を確認・導入する。
 
-7. VS Code を起動する。  
-8. 左側のアクティビティバーから **拡張機能** アイコンをクリックする。  
-9. **Raspberry Pi Pico** 拡張機能がインストール済みであることを確認する（未導入の場合は検索してインストールする）。  
-10. 検索ボックスに `MicroPico` と入力して検索する。  
-11. 検索結果の **MicroPico** を選択し、**インストール** ボタンをクリックする。  
-
-<details>
-<summary>確認と注意(クリックして詳細を表示)</summary>
-
-> 確認: 拡張機能一覧に **Raspberry Pi Pico** と **MicroPico** が表示され、マイコン再起動後に USB シリアルポートが認識されていれば成功
-
-> 注意:
-> - 充電専用の USB ケーブルを使うと、BOOTSEL ドライブの認識や MicroPython とのシリアル通信ができない場合がある。必ずデータ通信対応の USB ケーブルを使用すること。
-> - MicroPython ファームウェアを書き込むと、それまでマイコンに入っていた C/C++ プログラムは上書きされる。
-
-</details>
+1. VS Code を起動する。  
+2. 左側のアクティビティバーから **拡張機能** アイコンをクリックする。  
+3. **Raspberry Pi Pico** 拡張機能がインストール済みであることを確認する（未導入の場合は検索してインストールする）。  
+4. 検索ボックスに `MicroPico` と入力して検索する。  
+5. 検索結果の **MicroPico** を選択し、**インストール** ボタンをクリックする。  
+6. 拡張機能一覧に Raspberry Pi Pico と MicroPico が表示されることを確認する。
 
 ---
 
 ### 9.2 基本操作
 
-<details>
-<summary>基本操作の進め方(クリックして詳細を表示)</summary>
+この節では、MicroPython による開発の基本操作を示す。
 
-この節では、`Raspberry Pi Pico: New Project` で作成したプロジェクトおよび **MicroPico** を用いて、MicroPython の基本的な操作方法を学ぶ。  
-あらかじめ [9.1 準備・開発環境構築](#91-準備開発環境構築) を完了し、MicroPython ファームウェアを導入したボードを用意しておく。
-
-</details>
-
-#### 9.2.1 対話モード（REPL）
-
-<details>
-<summary>REPL の概要とシリアルターミナルとの比較(クリックして詳細を表示)</summary>
-
-##### REPL とは
-**REPL（Read-Eval-Print Loop）** とは、マイコン上で Python のプログラムを 1 行ずつ入力し、その場で評価・実行して結果を表示する対話型の実行環境である。  
-ファイルを作成・保存しなくても、LED の点灯確認や計算処理、関数・モジュールの動作確認をリアルタイムに試すことができる。
-
-##### シリアルターミナルとの比較
-第 2 章や第 4 章で使用したシリアルターミナル（Tera Term や VS Code の Serial Monitor）と、MicroPython の REPL には以下の違いがある。
-
-| 比較項目 | 対話モード（REPL） | シリアルターミナル（Tera Term 等） |
-|---|---|---|
-| **主な役割** | マイコン上の Python へ直接コマンドを送り、その場でプログラムを実行・検証する | マイコン側で動いているプログラムからの出力ログを表示したり、文字データを送受信したりする |
-| **プログラムの実行方法** | 入力した Python コードがマイコン内部のインタプリタで即座に解釈・実行される | あらかじめ書き込まれたプログラムが送信する文字列を表示するだけで、コード自体は実行できない |
-| **使いどころ** | 短い処理のテスト、エラー内容の確認、ピン動作の単体チェック | 長時間の動作ログ監視、UART 通信のデバッグ |
-
-</details>
-
-##### プロジェクト作成から REPL 接続・LED 操作までの手順
-以下の手順でプロジェクトを作成してボードへ接続し、REPL 上からオンボード LED を操作する。
+#### 9.2.1 プロジェクトの作成
+この項では、VS Code 上で新規 MicroPython プロジェクトを作成する手順を記載する。  
+以下の手順で MicroPython 用のプロジェクトを作成する。
 
 1. VS Code を起動する。  
 2. 左側のアクティビティバーにある **Raspberry Pi** のアイコンをクリックする。  
-   <img src="images/p9/p9_2_pico_icon.png" alt="Raspberry Pi アイコン選択" width="600">  
-3. サイドバーの **Project** メニューから **New Project** をクリックする。  
-   <img src="images/p9/p9_2_new_project.png" alt="New Project 選択" width="600">  
+   <img src="images/p5/p5_9_VSCode_RaspberryPiOpen.png" alt="Raspberry Pi アイコン選択" width="250">  
+3. サイドバーの **Project** メニューから **New MicroPython Project** をクリックする。  
+   <img src="images/p5/p5_9_new_project.png" alt="New Project 選択" width="250">  
 4. プロジェクト作成画面が開いたら、**Name** に任意のプロジェクト名（半角英数字）を入力する。  
-   <img src="images/p9/p9_2_project_name.png" alt="プロジェクト名入力" width="600">  
-5. **Board type** のプルダウンから、使用するマイコンを選択する（Pico W の場合は **Pico W**、Pico 2 W の場合は **Pico 2 W** を選択する）。  
-   <img src="images/p9/p9_2_board_select.png" alt="ボード選択画面" width="600">  
-6. **Location** の **Change** をクリックする。  
-7. プロジェクトを保存するフォルダを選択する。  
-   <img src="images/p9/p9_2_location.png" alt="保存先フォルダ選択" width="600">  
-8. **Features** 欄で、必要なオプションを確認・選択する。  
-   <img src="images/p9/p9_2_features.png" alt="オプション選択欄" width="600">  
-9. **Create** ボタンをクリックする。  
-   <img src="images/p9/p9_2_create_btn.png" alt="Create ボタン押下" width="600">  
-10. 新しいウィンドウでプロジェクトが開いたことを確認する。  
-11. マイコン本体と PC をデータ通信対応の USB ケーブルで接続する。  
-12. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-13. コマンドパレットに `MicroPico: Connect` と入力して実行する。  
-14. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-15. コマンドパレットに `MicroPico: Open REPL` と入力して実行する。  
-16. REPL コンソールに `from machine import Pin` と入力して `Enter` キーを押下する。  
-17. REPL コンソールに `led = Pin("LED", Pin.OUT)` と入力して `Enter` キーを押下する。  
-18. REPL コンソールに `led.value(1)` と入力して `Enter` キーを押下する。  
-19. REPL コンソールに `led.value(0)` と入力して `Enter` キーを押下する。  
+   <img src="images/p5/p5_9_project_name.png" alt="プロジェクト名入力" width="400">  
+5. **Location** の **Change** をクリックし、プロジェクトを保存するフォルダを選択する。  
+   <img src="images/p5/p5_9_location.png" alt="保存先フォルダ選択" width="400">  
+6. **Create** ボタンをクリックする。  
+   <img src="images/p5/p5_9_create_btn.png" alt="Create ボタン押下" width="400">  
+
+> 確認: 新しいウィンドウでプロジェクトが開き、MicroPython 開発用のファイル構成が生成されていれば成功
+
+---
+
+#### 9.2.2 対話モード（REPL）の基本操作
+この項では REPL の基本操作を示す。題材として REPL 上からオンボード LED を操作する。
 
 <details>
-<summary>確認と注意(クリックして詳細を表示)</summary>
+<summary>REPL の概要(クリックして詳細を表示)</summary>
 
-> 確認: プロジェクトが開いて REPL に接続したあと、`led.value(1)` を入力したタイミングでオンボード LED が点灯し、`led.value(0)` を入力したタイミングで消灯すれば成功
-
-> 注意:
-> - すでに別のシリアルターミナル（Tera Term や VS Code の Serial Monitor など）が同じ COM ポートへ接続していると、REPL へ接続できない。接続時は他のシリアル端末を閉じておくこと。
-> - REPL 上で入力・実行した命令はマイコンの電源を切ると消える。プログラムとして残したい場合は [9.2.2 ボードへのファイル保存](#922-ボードへのファイル保存) の手順で保存すること。
+**REPL（Read-Eval-Print Loop）** とは、マイコン上で Python のプログラムを 1 行ずつ入力し、その場で評価・実行して結果を表示する対話型の実行環境である。  
+ファイルを作成・保存しなくても、LED の点灯確認や計算処理、関数・モジュールの動作確認をリアルタイムに試すことができる。
 
 </details>
 
-#### 9.2.2 ボードへのファイル保存
+以下の手順で REPL を表示し、対話コンソール上からオンボード LED を操作する。
+
+1. [9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する（作成済みのプロジェクトを開いた状態の VS Code を使用する場合は手順 2 へ進む）。  
+2. VS Code を立ち上げた状態で、マイコン本体と PC をデータ通信対応の USB ケーブルで接続する。  
+3. 画面下部に REPL 用のターミナルタブ（プロンプト `>>>`）が自動的に表示されたことを確認する。  
+   <img src="images/p5/p5_9_repl_terminal.png" alt="プロジェクト名入力" width="400">  
+    > 確認：ターミナルタブが自動的に表示されない場合は、`Ctrl + @` キーを押下してパネルを表示する。  
+4. REPL コンソール（`>>>`）に `from machine import Pin` と入力して `Enter` キーを押下する。  
+5. REPL コンソールに `led = Pin("LED", Pin.OUT)` と入力して `Enter` キーを押下する。  
+   <img src="images/p5/p5_9_repl_command.png" alt="REPL" width="400">  
+6. REPL コンソールに `led.value(1)` と入力して `Enter` キーを押下し、 LED の点灯を確認する。  
+   <img src="images/p5/p5_9_repl_ledoff.png" alt="LED OFF" width="400">  
+7. REPL コンソールに `led.value(0)` と入力して `Enter` キーを押下し、 LED の消灯を確認する。  
+   <img src="images/p5/p5_9_repl_ledon.png" alt="LED ON" width="400">  
+
+> 注意: すでに別のシリアルターミナル（Tera Term や VS Code の Serial Monitor など）が同じ COM ポートへ接続していると、REPL へ接続できない。接続時は他のシリアル端末を閉じておくこと。
+
+---
+
+#### 9.2.3 ボードへのファイル保存
+この項では、PC 上で作成した Python ファイルをマイコン内部のフラッシュメモリへ保存し、REPL から `import` して実行する操作を示す。
 
 <details>
 <summary>ボードへのファイル保存について(クリックして詳細を表示)</summary>
 
 PC 上で作成した Python ファイル（例: `led_blink.py`）をマイコン内部のフラッシュメモリへアップロードすると、ボード側にプログラムファイルを保存できる。  
-`main.py` 以外のファイル名で保存したプログラムは電源投入時に自動実行されず、必要なタイミングで選択して実行できるため、機能ごとのテスト用プログラムを複数保存しておく用途に向いている。
+`main.py` 以外のファイル名で保存したプログラムは電源投入時に自動実行されず、REPL 上で `import ファイル名`（`.py` は不要）と入力することで任意のタイミングで呼び出して実行できる。
 
 </details>
 
-##### プロジェクト作成とファイル転送手順
-以下の手順でプロジェクトを作成し、Python ファイルをボードへ保存して実行する。
+以下の手順で Python ファイルをボードへ保存し、REPL からインポートして実行する。
 
-1. VS Code を起動する。  
-2. 左側のアクティビティバーにある **Raspberry Pi** のアイコンをクリックする。  
-   <img src="images/p9/p9_2_pico_icon.png" alt="Raspberry Pi アイコン選択" width="600">  
-3. サイドバーの **Project** メニューから **New Project** をクリックする。  
-   <img src="images/p9/p9_2_new_project.png" alt="New Project 選択" width="600">  
-4. プロジェクト作成画面が開いたら、**Name** に任意のプロジェクト名（半角英数字）を入力する。  
-   <img src="images/p9/p9_2_project_name.png" alt="プロジェクト名入力" width="600">  
-5. **Board type** のプルダウンから、使用するマイコンを選択する（Pico W の場合は **Pico W**、Pico 2 W の場合は **Pico 2 W** を選択する）。  
-   <img src="images/p9/p9_2_board_select.png" alt="ボード選択画面" width="600">  
-6. **Location** の **Change** をクリックする。  
-7. プロジェクトを保存するフォルダを選択する。  
-   <img src="images/p9/p9_2_location.png" alt="保存先フォルダ選択" width="600">  
-8. **Features** 欄で、必要なオプションを確認・選択する。  
-   <img src="images/p9/p9_2_features.png" alt="オプション選択欄" width="600">  
-9. **Create** ボタンをクリックする。  
-   <img src="images/p9/p9_2_create_btn.png" alt="Create ボタン押下" width="600">  
-10. 新しいウィンドウでプロジェクトが開いたことを確認する。  
-11. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `led_blink.py` を新規作成する。  
-12. 作成した `led_blink.py` に以下のコードを記述する。  
+1. [9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する（作成済みのプロジェクトを開いた状態の VS Code を使用する場合は手順 2 へ進む）。  
+2. VS Code を立ち上げた状態で、マイコン本体と PC をデータ通信対応の USB ケーブルで接続する。  
+3. 画面下部に REPL 用のターミナルタブ（プロンプト `>>>`）が自動的に表示されたことを確認する。  
+   <img src="images/p5/p5_9_repl_terminal.png" alt="プロジェクト名入力" width="400">  
+    > 確認: ターミナルタブが自動的に表示されない場合は、`Ctrl + @` キーを押下してパネルを表示する。  
+4. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `led_blink.py` を新規作成する。  
+   <img src="images/p5/p5_9_led_blink_create.png" alt="led_blink.py 作成" width="200">  
+5. 作成した `led_blink.py` に以下のコードを記述する。  
 
-    <details>
-    <summary>led_blink.py の記述内容(クリックして詳細を表示)</summary>
+   <details>
+   <summary>led_blink.py の記述内容(クリックして詳細を表示)</summary>
 
-    ```python
-    import time              # 待機処理（sleep）を行うためのモジュールを読み込む
-    from machine import Pin  # GPIO ピンを制御するためのクラスを読み込む
+   ```python
+   import time              # 待機処理（sleep）を行うためのモジュールを読み込む
+   from machine import Pin  # GPIO ピンを制御するためのクラスを読み込む
 
-    # Pico W / Pico 2 W のオンボード LED ピンを出力設定で初期化する
-    led = Pin("LED", Pin.OUT)
+   # Pico W / Pico 2 W のオンボード LED ピンを出力設定で初期化する
+   led = Pin("LED", Pin.OUT)
 
-    # オンボード LED を 3 回点滅させる
-    for i in range(3):
-        led.value(1)         # オンボード LED を点灯する
-        time.sleep(0.5)      # 0.5 秒待機する
-        led.value(0)         # オンボード LED を消灯する
-        time.sleep(0.5)      # 0.5 秒待機する
-    ```
+   # オンボード LED を 3 回点滅させる
+   for i in range(3):
+       led.value(1)         # オンボード LED を点灯する
+       time.sleep(0.5)      # 0.5 秒待機する
+       led.value(0)         # オンボード LED を消灯する
+       time.sleep(0.5)      # 0.5 秒待機する
+   ```
 
-    </details>
+   </details>
 
-13. `Ctrl + S` キーを押下して `led_blink.py` を保存する。  
-14. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-15. コマンドパレットに `MicroPico: Connect` と入力して実行する。  
-16. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-17. コマンドパレットに `MicroPico: Upload current file to Pico` と入力して実行する。  
-18. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-19. コマンドパレットに `MicroPico: Run current file on Pico` と入力して実行する。  
+6. `Ctrl + S` キーを押下して `led_blink.py` を保存する。  
+7. エクスプローラータブで `led_blink.py` を右クリックする。  
+8. 表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックしてファイルをボードへ保存する。  
+   <img src="images/p5/p5_9_led_blink_upload.png" alt="ファイルアップロード" width="400">  
+   > 確認: 画面右下に `[led_blink.py の絶対パス] was uploaded successfully.` と表示されればアップロード成功。     
+   <img src="images/p5/p5_9_led_blink_upload_successfully.png" alt="ファイルアップロード成功" width="400">  
+9. REPL コンソール（`>>>`）に `import led_blink` と入力して `Enter` キーを押下し、オンボード LED が 3 回点滅することを確認する。  
 
-<details>
-<summary>確認と注意(クリックして詳細を表示)</summary>
+---
 
-> 確認: プロジェクトが開いたあとにボードへ `led_blink.py` が保存され、オンボード LED が 3 回点滅すれば成功
-
-> 注意:
-> - ファイルを保存（`Ctrl + S`）せずにアップロードすると、変更前の古い内容がボードへ転送される。必ず保存してからアップロードすること。
-> - ボード内に保存されているファイル一覧を確認したい場合は、コマンドパレットから `MicroPico: List all files on Pico` を実行する。
-
-</details>
-
-#### 9.2.3 main.py の自動実行
+#### 9.2.4 main.py の自動実行
+この項では、電源投入時や再起動時にプログラムを自動実行させるための `main.py` の配置と動作確認を行う。
 
 <details>
 <summary>main.py の自動実行について(クリックして詳細を表示)</summary>
@@ -1281,69 +1229,51 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 
 </details>
 
-##### プロジェクト作成から main.py 転送・自動起動確認までの手順
-以下の手順でプロジェクトを作成して `main.py` をボードへ転送し、USB 再接続後に自動実行されることを確認する。
+以下の手順で `main.py` をボードへ転送し、USB 再接続後に自動実行されることを確認する。
 
-1. VS Code を起動する。  
-2. 左側のアクティビティバーにある **Raspberry Pi** のアイコンをクリックする。  
-   <img src="images/p9/p9_2_pico_icon.png" alt="Raspberry Pi アイコン選択" width="600">  
-3. サイドバーの **Project** メニューから **New Project** をクリックする。  
-   <img src="images/p9/p9_2_new_project.png" alt="New Project 選択" width="600">  
-4. プロジェクト作成画面が開いたら、**Name** に任意のプロジェクト名（半角英数字）を入力する。  
-   <img src="images/p9/p9_2_project_name.png" alt="プロジェクト名入力" width="600">  
-5. **Board type** のプルダウンから、使用するマイコンを選択する（Pico W の場合は **Pico W**、Pico 2 W の場合は **Pico 2 W** を選択する）。  
-   <img src="images/p9/p9_2_board_select.png" alt="ボード選択画面" width="600">  
-6. **Location** の **Change** をクリックする。  
-7. プロジェクトを保存するフォルダを選択する。  
-   <img src="images/p9/p9_2_location.png" alt="保存先フォルダ選択" width="600">  
-8. **Features** 欄で、必要なオプションを確認・選択する。  
-   <img src="images/p9/p9_2_features.png" alt="オプション選択欄" width="600">  
-9. **Create** ボタンをクリックする。  
-   <img src="images/p9/p9_2_create_btn.png" alt="Create ボタン押下" width="600">  
-10. 新しいウィンドウでプロジェクトが開いたことを確認する。  
-11. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `main.py` を新規作成する。  
-12. 作成した `main.py` に以下のコードを記述する。  
+1. [9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する（[9.2.3 ボードへのファイル保存](#923-ボードへのファイル保存) と同じプロジェクトを開いた状態の VS Code を使用する場合は手順 2 へ進む）。  
+2. VS Code を立ち上げた状態で、マイコン本体と PC をデータ通信対応の USB ケーブルで接続する。  
+3. 画面下部に REPL 用のターミナルタブ（プロンプト `>>>`）が自動的に表示されたことを確認する。  
+   <img src="images/p5/p5_9_repl_terminal.png" alt="プロジェクト名入力" width="400">  
+   > 確認: ターミナルタブが自動的に表示されない場合は、`Ctrl + @` キーを押下してパネルを表示する。  
+4. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `main.py` を新規作成する。  
+   <img src="images/p5/p5_9_main_create.png" alt="main.py 作成" width="200">  
+5. 作成した `main.py` に以下のコードを記述する。  
 
-    <details>
-    <summary>main.py の記述内容(クリックして詳細を表示)</summary>
+   <details>
+   <summary>main.py の記述内容(クリックして詳細を表示)</summary>
 
-    ```python
-    import time              # 待機処理（sleep）を行うためのモジュールを読み込む
-    from machine import Pin  # GPIO ピンを制御するためのクラスを読み込む
+   ```python
+   import time              # 待機処理（sleep）を行うためのモジュールを読み込む
+   from machine import Pin  # GPIO ピンを制御するためのクラスを読み込む
 
-    # Pico W / Pico 2 W のオンボード LED ピンを出力設定で初期化する
-    led = Pin("LED", Pin.OUT)
+   # Pico W / Pico 2 W のオンボード LED ピンを出力設定で初期化する
+   led = Pin("LED", Pin.OUT)
 
-    while True:
-        # オンボード LED を点灯する
-        led.value(1)
-        time.sleep(0.5)  # 0.5 秒待機する
+   while True:
+       # オンボード LED を点灯する
+       led.value(1)
+       time.sleep(0.5)  # 0.5 秒待機する
 
-        # オンボード LED を消灯する
-        led.value(0)
-        time.sleep(0.5)  # 0.5 秒待機する
-    ```
+       # オンボード LED を消灯する
+       led.value(0)
+       time.sleep(0.5)  # 0.5 秒待機する
+   ```
 
-    </details>
+   </details>
 
-13. `Ctrl + S` キーを押下して `main.py` を保存する。  
-14. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-15. コマンドパレットに `MicroPico: Connect` と入力して実行する。  
-16. コマンドパレット（`Ctrl + Shift + P`）を開く。  
-17. コマンドパレットに `MicroPico: Upload current file to Pico` と入力して実行する。  
-18. マイコンから USB ケーブルをいったん取り外す。  
-19. マイコンへ再度 USB ケーブルを接続する。  
+6. `Ctrl + S` キーを押下して `main.py` を保存する。  
+7. エクスプローラータブで `main.py` を右クリックする。  
+8. 表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックして `main.py` をボードへ転送する。  
+   <img src="images/p5/p5_9_main_upload.png" alt="ファイルアップロード" width="400">  
+   > 確認: 画面右下に `[main.py の絶対パス] was uploaded successfully.` と表示されればアップロード成功。  
+   <img src="images/p5/p5_9_main_upload_successfully.png" alt="ファイルアップロード成功" width="400">  
+9. マイコンから USB ケーブルをいったん取り外す。  
+10. マイコンへ再度 USB ケーブルを接続し、PC 上で実行操作を行わなくてもオンボード LED が約 0.5 秒間隔で自動的に点滅することを確認する。  
 
-<details>
-<summary>確認と注意(クリックして詳細を表示)</summary>
+> 注意: 通常の電力供給（単体電源での起動など）では `main.py` は問題なく継続動作するが、開発環境を起動したまま USB 再接続を行うと、通信の再確立や割り込みの影響で実行中の `main.py` の処理が中断されることがある。
 
-> 確認: プロジェクト作成後に `main.py` を転送し、USB ケーブルを再接続した直後から、PC 上で実行操作を行わなくてもオンボード LED が約 0.5 秒間隔で自動的に点滅すれば成功
-
-> 注意:
-> - `main.py` に無限ループ（`while True:`）を記述すると、電源を入れるたびに自動実行が続き、REPL の操作を受け付けにくくなる。無限ループ停止時は REPL 上で `Ctrl + C` キーを押下して処理を中断すること。
-> - 自動実行を解除したい場合は、コマンドパレットの `MicroPico: Delete all files from Pico` または REPL 上でのファイル削除（`import os; os.remove("main.py")`）でボード上の `main.py` を削除すること。
-
-</details>
+---
 
 ### 9.3 題材1:LED点滅
 ### 9.4 題材2:ボタン入力
