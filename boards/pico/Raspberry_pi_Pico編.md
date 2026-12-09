@@ -1695,17 +1695,18 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
 1. VSCodeにて任意のプロジェクトを開く。
 2. 左側のアクティビティバーにある「Raspberry Pi」のアイコンを押下する。
+   <br><img src="./images/p4/p4_6.n_VSCode_RaspberryPi_Icon.png" width="300">
 3. `Switch Build Type 〇〇`を押下し、ビルドタイプをDebugに変更する。
    <br><img src="./images/p4/p4_6.2_Debug_of_Switch_BulidType.png" width="300">
 4. ウインドウ右下の「Compile」を押下し、コンパイルを実行する。
 	<br><img src="./images/p4/p4_6.2_Debug_CompileButton.png" width="500">
 5. 左側のアクティビティバーにある「実行とデバッグ」のアイコンを押下する。
+    <br><img src="./images/p4/p4_6.n_VSCode_Debug_Icon.png" width="300">
 6. ▷マークの右のプルダウンより、「Pico Debug (Cortex-Debug)」を選択する。
 7. ▷マークを押下して、実行を行う。
-   <br><img src="./images/p4/p4_6.2_Debug_of_Start.png" width="300">
->確認：ソースコードの一部が黄色にハイライトされていれば成功
-
->注意：VSCodeのカラーテーマによってはハイライトのカラーが異なる場合がある
+   <br><img src="./images/p4/p4_6.2_Debug_of_Start.png" width="500">
+>確認：VSCode上に**デバッグ操作バー**(画像参照)が表示されていれば成功
+><br><img src="./images/p4/p4_6.2_Debug_Control_Bar.png" width="300">
 
 ### 6.3 ブレークポイント・ステップ実行
 本節では、[4.1 題材1:LED点滅](#41-題材1led点滅)のプロジェクトを用いて、ブレークポイント・ステップ実行についての確認手順を示す。
@@ -1716,7 +1717,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 1. [4.1 題材1:LED点滅](#41-題材1led点滅)のプロジェクトを開く。
 2. [6.2 デバッグの開始](#62-デバッグの開始)を参照して、デバッグを開始する。
 3. ソースコード内の、**点灯処理**および**消灯処理**にそれぞれブレークポイントを追加する(画像参照)。
-	<br><img src="./images/p4/p4_6.3_Debug_BreakPoint.png" width="300">
+	<br><img src="./images/p4/p4_6.3_Debug_BreakPoint.png" width="500">
 4. F5キーを繰り返し押下する。
 >確認：手順4で、黄色いハイライトが**点灯処理**と**消灯処理**を交互に移動していれば成功
 
@@ -1765,14 +1766,13 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 1. [4.3 題材3:UART出力](#43-題材3uart出力)のプロジェクトを開く。
 2. [6.2 デバッグの開始](#62-デバッグの開始)を参照して、デバッグを開始する。
 3. 左側のアクティビティバーにある「実行とデバッグ」のアイコン を押下する。
+   <br><img src="./images/p4/p4_6.n_VSCode_Debug_Icon.png" width="300">
 4. **変数** → **Local** とタブを展開し、`press_count`の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_Variable.png" width="300">
 5. ソースコード内の、「`press_count`の値をインクリメントする行」にブレークポイントを追加する(画像参照)。
-	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="300">
-6. F5を押下し、処理を再開する。
-7. マイコンのタクトスイッチを押下する。
-8. 手順6と手順7を繰り返す。
->確認：手順8の実行によって、`press_count`の値が1ずつ増加していれば成功。
+	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="500">
+6. `press_count`を進めるため、**F5**と**マイコンのタクトスイッチ**を交互に繰り返し押下する。
+>確認：手順6の実行によって、`press_count`の値が1ずつ増加していれば成功。
 
 <details><summary>変数の確認について</summary>
 
@@ -1789,24 +1789,27 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 	```c
 		uint32_t * volatile ptr = &press_count;
 	```
-	<img src="./images/p4/p4_6.4_Debug_Add_Ptr.png" width="300">
+	<img src="./images/p4/p4_6.4_Debug_Add_Ptr.png" width="500">
 3. [6.2 デバッグの開始](#62-デバッグの開始)を参照して、デバッグを開始する。
 4. 左側のアクティビティバーにある「実行とデバッグ」のアイコン を押下する。
-5. ソースコード内の、「`press_count`の値をインクリメントする行」にブレークポイントを追加する(画像参照)。
-   	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="300">
-6. ブレークポイントまで処理を進める（F5を押下し、マイコンのタクトスイッチを押下する。）
-7.  **変数** → **Local** とタブを展開する。
-8.  `ptr`の**アドレス値**をコピーして控えておく（画像における`0x20041fec`）。
+   <br><img src="./images/p4/p4_6.n_VSCode_Debug_Icon.png" width="300">
+5.  **変数** → **Local** とタブを展開し、`ptr`の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_Ptr_Address.png" width="300">
+6. ソースコード内の、「`press_count`の値をインクリメントする行」にブレークポイントを追加する(画像参照)。
+   	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="500">
+7. ブレークポイントまで処理を進めるため、**F5**を押下してから**マイコンのタクトスイッチ**を押下する。
+8. `ptr`の値をコピーして控えておく。
 9.  `Ctrl + Shift + P`を押下し、コマンドパレットを開く。
 10. コマンドパレットより、`Cortex-Debug: View Memory(Legacy)`を選択する。
-	<br><img src="./images/p4/p4_6.4_Debug_Ctrl+Shift+P_Memory.png" width="300">
-11. コマンドパレットに`ptr`の**アドレス値**を入力し、Enterキーを押下する。
+	<br><img src="./images/p4/p4_6.4_Debug_Ctrl+Shift+P_Memory.png">
+11. コマンドパレットに`ptr`の値を入力し、Enterキーを押下する。
+    <br><img src="./images/p4/p4_6.4_Debug_Memory_Pallet1.png">
 12. コマンドパレットに`4`(uint32_t型のサイズ)を入力し、Enterキーを押下する。
+    <br><img src="./images/p4/p4_6.4_Debug_Memory_Pallet2.png">
 13. VSCode上で `Memory [ptrのアドレス値,4].cdmem` のファイルが開かれることを確認する。
 14. `press_count`を進めるため、**F5**と**マイコンのタクトスイッチ**を交互に繰り返し押下する。
 >確認：手順14の実行によって、`Memory [ptrのアドレス値,4].cdmem` における赤枠部分の値が1ずつ増加していれば成功。
-><br><img src="./images/p4/p4_6.4_Debug_Memory.png" width="300">
+><br><img src="./images/p4/p4_6.4_Debug_Memory.png" width="500">
 
 <details><summary>メモリの確認について</summary>
 
@@ -1821,15 +1824,16 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 1. [4.3 題材3:UART出力](#43-題材3uart出力)のプロジェクトを開く。
 2. [6.2 デバッグの開始](#62-デバッグの開始)を参照して、デバッグを開始する。
 3. 左側のアクティビティバーにある「実行とデバッグ」のアイコン を押下する。
+   	<br><img src="./images/p4/p4_6.n_VSCode_Debug_Icon.png" width="300">
 4. **変数** → **Registers** とタブを展開し、`pc`の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_CPU_Register.png" width="300">
 5. 「 gpio_callbackd関数」にブレークポイントを追加する(画像参照)。
-	<br><img src="./images/p4/p4_6.4_Debug_CPU_Register_BreakPoint_1.png" width="300">
+	<br><img src="./images/p4/p4_6.4_Debug_CPU_Register_BreakPoint_1.png" width="500">
 6. 「main関数」から処理が始まっていることを確認し、その際の`pc`の値を観測する。
-7. F5を押下して「button_pressed関数」内のブレークポイントまで処理を進め、その際の`pc`の値を観測する。
+7. F5押下によって「button_pressed関数」内のブレークポイントまで処理を進め、その際の`pc`の値を観測する。
 
 >確認：手順6→7の実行によって、`pc`が「`main`を含む値」 → 「`gpio_callback`を含む値」に変化していれば成功。
-><br><img src="./images/p4/p4_6.4_Debug_CPU_Register_Check.png" width="300">
+><br><img src="./images/p4/p4_6.4_Debug_CPU_Register_Check.png" width="500">
 
 <details><summary>CPUレジスタの確認について</summary>
 CPU内部の演算結果や命令の実行位置などを確認できる。
@@ -1852,7 +1856,7 @@ CPU内部の演算結果や命令の実行位置などを確認できる。
 3. **XPeripherals** → **SIO** とタブを展開し、「タクトスイッチの入力状態に対応する周辺機器レジスタ」である **GPIO_IN** の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_XPeripherals_Register.png" width="300">
 4. ソースコード内の`press_count`の値をインクリメントする行にブレークポイントを追加する(画像参照)。
-   	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="300">
+   	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="500">
 5. ブレークポイントまで処理を進める（F5を押下し、マイコンのタクトスイッチを押下する。）
 6. マイコンのタクトスイッチを**押下せず**F10を押下し、**GPIO_IN**を観測する。
 7. マイコンのタクトスイッチを**押下しながら**F10を押下し、**GPIO_IN**を観測する。
@@ -1873,7 +1877,7 @@ CPU内部の演算結果や命令の実行位置などを確認できる。
 <summary>GPIO_INの値について</summary>
 本項では、タクトスイッチが接続されたGP14に対応するレジスタである、「<b>GPIO_IN</b> の <b>ビット番号14</b>」を確認対象としている。
 <br>レジスタの表示値とビット番号の対応関係は、以下の画像で説明する。
-<br><img src="./images/p4/p4_6.4_Debug_XPeripherals_HOSOKU1.png">
+<br><img src="./images/p4/p4_6.4_Debug_XPeripherals_HOSOKU1.png" width="500">
 </details>
 
 ## 7. トラブルシューティング
