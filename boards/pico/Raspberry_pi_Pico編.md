@@ -1192,10 +1192,10 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
     <details>
     <summary>CMakeLists.txt の追記内容(クリックして詳細を表示)</summary>
 
-    #### ① `pico_sdk_init()` の直下にポート設定を追記する
-    ファイル中ほどにある `pico_sdk_init()` を探し、そのすぐ下に **使用しているマイコン側の 1 行のみ** を追記する（片方だけ記述すればよい）。
+    #### ① ポート設定を追記する
+    `pico_sdk_init()` のすぐ下に、以下のどちらかを追記する。
 
-    - **Pico W を使用する場合**（こちらを記載）
+    - **Pico W を使用する場合** こちらを記載
       ```cmake
       # Initialise the Raspberry Pi Pico SDK
       pico_sdk_init()
@@ -1203,7 +1203,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
       include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
       ```
 
-    - **Pico 2 W を使用する場合**（こちらを記載）
+    - **Pico 2 W を使用する場合** こちらを記載
       ```cmake
       # Initialise the Raspberry Pi Pico SDK
       pico_sdk_init()
@@ -1211,44 +1211,37 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
       include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2350_ARM_NTZ/FreeRTOS_Kernel_import.cmake)
       ```
 
-    #### ② `add_executable` の直下にインクルードフォルダ設定を追記する
-    `FreeRTOSConfig.h` を読み込ませるため、`add_executable(...)` ブロックのすぐ下に以下の `target_include_directories` を追記する（`プロジェクト名` の部分は、作成したプロジェクト名に合わせる）。
+    #### ② インクルードフォルダ設定を追記する
+    手順 9 で保存した `FreeRTOSConfig.h` を読み込ませるため、`add_executable(...)` ブロックのすぐ下に、以下の内容を追記する。
 
     ```cmake
-    add_executable(プロジェクト名
-        プロジェクト名.c
-    )
-
     # FreeRTOSConfig.h を読み込むためにルートフォルダを追加
     target_include_directories(プロジェクト名 PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
     )
     ```
 
-    #### ③ ファイル下部の `target_link_libraries` に FreeRTOS ライブラリを追記する
-    ファイル下部にある `target_link_libraries`（ライブラリ設定）を探し、`FreeRTOS-Kernel-Heap4` を追記する（`プロジェクト名` の部分は、作成したプロジェクト名そのままにしておく）。
+    > 注意:
+    > 上記内容がテンプレートに最初から記述されている場合は、本手順をスキップし、③ を行う。
+
+    #### ③ FreeRTOS 本体のライブラリを追記する
+    `# Add any user requested libraries` 直下の `target_link_libraries` を以下のように追記する。  
 
     ```cmake
     # Add any user requested libraries
     target_link_libraries(プロジェクト名
-        pico_stdlib
-        pico_cyw43_arch_none
+        ...
         FreeRTOS-Kernel-Heap4        # ← 追記：FreeRTOS 本体のライブラリ
     )
     ```
-
-    > 注意:
-    > - `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
-    > - ② の `target_include_directories` がテンプレートに最初から記述されている場合は、重複して書かずに `${CMAKE_CURRENT_LIST_DIR}` が含まれていることだけ確認すればよい。
+    > 注意:`CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
 
     </details>
 
-11. コマンドパレット（`Ctrl + Shift + P`）から **Raspberry Pi Pico: Configure CMake** を実行する。  
+11. VS Code から、コマンドパレット（`Ctrl + Shift + P`）から **Raspberry Pi Pico: Configure CMake** を実行する。  
 12. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。  
 
 > 確認: ビルドがエラーなく完了すれば成功  
-
-> 注意: FreeRTOS は Pico W および Pico 2 W の開発ツールに最初から含まれていないため、プロジェクトへ取り込む手順（`FreeRTOS-Kernel` の配置、`FreeRTOSConfig.h` の作成、`CMakeLists.txt` の編集）が毎回必要になる。また、Pico W（`RP2040`）と Pico 2 W（`RP2350_ARM_NTZ`）では `CMakeLists.txt` で読み込むパスが異なるため、手元のマイコンと一致するパスが有効になっているか必ず確認すること。
 
 ---
 
