@@ -1909,35 +1909,35 @@ CPU内部の演算結果や命令の実行位置などを確認できる。
 
 1. VS Code にて任意のプロジェクトを開く。
 2. 対象ボードと PC が USB ケーブル（黒）で接続されていることを確認する。
-3. デバッグしたいプログラムファイル（〇〇.py）を右クリックする。
+3. デバッグしたいソースファイル（〇〇.py）を右クリックする。
 4. `MicroPico` → `Run Current File on Board` とクリックする。
-	<br><img src="./images/p5/p5_9.8_MicroPython_Debug_Exe.png" width="400">
+	<br><img src="./images/p5/p5_9.8_MicroPython_Debug_Exe.png">
 
 > 確認: ターミナルに画像のような表示があれば成功
->	<br><img src="./images/p5/p5_9.8_MicroPython_Debug_Start.png" width="500">
+>	<br><img src="./images/p5/p5_9.8_MicroPython_Debug_Start.png">
 
 ### 9.9 ブレークポイント・ステップ実行
 本節では、[9.3 題材 1:LED 点滅](#93-題材1led点滅)のプロジェクトを用いて、ブレークポイント・ステップ実行についての確認手順を示す。
 
 ブレークポイントやステップ実行によるデバッグは、[9.1 準備・開発環境構築](#91-準備開発環境構築)で構築した環境においては使用できない（MicroPico の機能として実装されていない）。
-<br>そのため本節においては、Python プログラム内にデバッグ用のコードを追記し実行することで、疑似的にブレークポイント・ステップ実行を行う。
+<br>そのため本節においては、ソースファイル内にデバッグ用のコードを追記し実行することで、疑似的にブレークポイント・ステップ実行を行う。
 
 #### 9.9.1 ブレークポイントの確認
 本項では MicroPython における疑似的なブレークポイントについて示す。
 <br>`input()` には入力を受け付けるまでプログラムの処理が止まる仕様があるため、これを活用する。
 
 1. [9.3 題材 1:LED 点滅](#93-題材1led点滅)のプロジェクトを開く。
-2. 疑似ブレークポイントとして、ソースコード内に下記の 2 行を追記する（追記場所は画像参照）。
+2. 疑似ブレークポイントとして、ソースファイル内に下記の 2 行を追記する（追記場所は画像参照）。
 	- `input("LED ON")`
 	- `input("LED OFF")`
-	<br><img src="./images/p5/p5_9.9.1_MicroPython_Debug_BreakPoint.png" width="300">
+	<br><img src="./images/p5/p5_9.9.1_MicroPython_Debug_BreakPoint.png">
 3. main.py を保存する。
 4. [9.8 デバッグの開始](#98-デバッグの開始)を参照して、デバッグを開始する。
 5. ターミナルに `LED ON` が表示されたら、キーボードで `半角スペース` → `Enter` と入力する。
 	> 注意：本手順において、`input()` は「何らかの文字列 + Enter」で入力をする必要がある（**Enter のみでは入力が完了しない**）。
 
 > 確認: 手順 5 の実行で、ターミナルに `LED OFF` が表示されれば成功
->   <br><img src="./images/p5/p5_9.9.1_MicroPython_Debug_BreakPoint_input2.png" width="500">
+>   <br><img src="./images/p5/p5_9.9.1_MicroPython_Debug_BreakPoint_input2.png">
 
 #### 9.9.2 ステップ実行の確認
 本項では MicroPython における疑似的なステップ実行について示す。
@@ -1953,14 +1953,14 @@ CPU内部の演算結果や命令の実行位置などを確認できる。
 <br>確認をしたい処理の直後に `print()` で変数の値を表示させることで確認を行う。
 
 1. [9.5 題材 3:UART 出力](#95-題材3uart出力)のプロジェクトを開く。
-2. ソースコード内に、画像のように下記の 1 行を追記する。
+2. ソースファイル内に、画像のように下記の 1 行を追記する。
 	<br>`print("≪デバッグ≫ press_countの値：", press_count)`
-	<br><img src="./images/p5/p5_9.10.1_MicroPython_Debug_Variable.png" width="500">
+	<br><img src="./images/p5/p5_9.10.1_MicroPython_Debug_Variable.png">
 3. [9.8 デバッグの開始](#98-デバッグの開始)を参照して、デバッグを開始する。
 4. `press_count` の値を進めるため、**対象ボードのタクトスイッチを押す操作**を繰り返す。
 
 > 確認: 手順 4 の実行によって、ターミナル上に表示される `press_count` の値が 1 ずつ増加していれば成功
->	<br><img src="./images/p5/p5_9.10.1_MicroPython_Debug_Variable_Check.png" width="300">
+>	<br><img src="./images/p5/p5_9.10.1_MicroPython_Debug_Variable_Check.png">
 
 #### 9.10.2 メモリの確認
 本項では MicroPython におけるメモリの確認手順を示す。
@@ -1970,13 +1970,13 @@ CPU内部の演算結果や命令の実行位置などを確認できる。
 2. 対象ボードと PC が USB ケーブル（黒）で接続されていることを確認する。
 3. ターミナル上で次のコマンドを入力する。
 	<br>`import machine`
-	<br><img src="./images/p5/p5_9.10.2_MicroPython_Debug_Memory_1.png" width="400">
+	<br><img src="./images/p5/p5_9.10.2_MicroPython_Debug_Memory_1.png">
 4. ターミナル上で次のコマンドを入力する。
 	<br>`machine.mem32[0x20000000]`
-	<br><img src="./images/p5/p5_9.10.2_MicroPython_Debug_Memory_2.png" width="400">
+	<br><img src="./images/p5/p5_9.10.2_MicroPython_Debug_Memory_2.png">
 
 > 確認: ターミナル上にメモリの値が表示されれば成功
-> <br><img src="./images/p5/p5_9.10.2_MicroPython_Debug_Memory_3.png" width="400">
+> <br><img src="./images/p5/p5_9.10.2_MicroPython_Debug_Memory_3.png">
 
 <details><summary>import machine について</summary>
 
@@ -2012,7 +2012,7 @@ CPU内部の演算結果や命令の実行位置などを確認できる。
 	<br>`machine.mem32[0xD0000004]`
 	<br><img src="./images/p5/p5_9.10.4_MicroPython_Debug_XPeripherals_Register_2.png">
 6. 対象ボードのタクトスイッチを**押しながら**、手順 5 と同じコマンドを実行する。
-   	<br><img src="./images/p5/p5_9.10.4_MicroPython_Debug_XPeripherals_Register_3.png" width="500">
+   	<br><img src="./images/p5/p5_9.10.4_MicroPython_Debug_XPeripherals_Register_3.png">
 
 > 確認: ①手順 5 の実行で、タクトスイッチ**未押下**を意味する値が表示されていれば成功
 ><br>確認: ②手順 6 の実行で、タクトスイッチ**押下**を意味する値が表示されていれば成功
