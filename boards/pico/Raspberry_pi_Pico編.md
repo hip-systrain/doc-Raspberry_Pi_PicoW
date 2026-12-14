@@ -224,15 +224,15 @@
 1. マイコンと PC を USBケーブルで接続する。
 2. Tera Termを起動する。
 3. シリアル欄をクリックする。
-	<br><img src="./images/p1/p1_2.3_TeraTerm_Serial_Check.png" width="300">
+	<br><img src="./images/p1/p1_2.3_TeraTerm_Serial_Check.png">
 4. 該当するポートを選択する。
-	<br><img src="./images/p1/p1_2_TeraTerm_init.png" width="300">
+	<br><img src="./images/p1/p1_2_TeraTerm_init.png">
 	- **COMポート番号の確認方法**
 	<br>COMポート番号は、デバイスマネージャーを開きながら対象機器のUSBケーブルを抜き差しすることで確認できる。
-	<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png" width="300">
+	<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png">
 
 >確認：選択したポート番号が画像の位置に表示されていたら成功
->	<br><img src="./images/p1/p1_2.3_TeraTerm_Connect_Check.png" width="300">
+>	<br><img src="./images/p1/p1_2.3_TeraTerm_Connect_Check.png">
 
 #### 2.1.2 デバッグプローブ経由の接続
 
@@ -248,23 +248,23 @@
 3. デバッグプローブとPCを、USB(白)で接続する。
 4. Tera Termを起動する。
 5. シリアル欄をクリックする。
-	<br><img src="./images/p1/p1_2.3_TeraTerm_Serial_Check.png" width="300">
+	<br><img src="./images/p1/p1_2.3_TeraTerm_Serial_Check.png">
 6. 該当するポートを選択する。
-	<br><img src="./images/p1/p1_2_TeraTerm_init.png" width="300">
+	<br><img src="./images/p1/p1_2_TeraTerm_init.png">
 	- **COMポート番号の確認方法**
 	<br>COMポート番号は、デバイスマネージャーを開きながら対象機器のUSBケーブルを抜き差しすることで確認できる。
-	<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png" width="300">
+	<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png">
 
 >確認：選択したポート番号が画像の位置に表示されていたら成功
->	<br><img src="./images/p1/p1_2.3_TeraTerm_Connect_Check.png" width="300">
+>	<br><img src="./images/p1/p1_2.3_TeraTerm_Connect_Check.png">
 
 ### 2.2 通信設定
 本節では、Tera Termでシリアル通信を行う際の設定方法を示す。
 
 1. Tera Termの設定タブより「シリアルポート」を選択する。
-	<br><img src="./images/p1/p1_2_TeraTerm_SerialPort_Config1.png" width="300">
+	<br><img src="./images/p1/p1_2_TeraTerm_SerialPort_Config1.png">
 2. 設定画面で画像のように設定値を入力する。
-	<br><img src="./images/p1/p1_2_TeraTerm_SerialPort_Config2.png" width="300"> 
+	<br><img src="./images/p1/p1_2_TeraTerm_SerialPort_Config2.png"> 
 
 >確認：[2.3 動作確認](#23-動作確認)が実施できれば成功
 
