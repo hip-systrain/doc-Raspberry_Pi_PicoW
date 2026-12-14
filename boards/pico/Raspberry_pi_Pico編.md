@@ -104,8 +104,6 @@
 
 本章では、対象ボード開発に必要なソフトウェア（シリアルターミナル・VS Code 拡張機能）およびドライバのインストールを行います。
 
-> 注意: Visual Studio Code（VS Code）のインストールは、「0.3 前提知識・事前準備」にて完了していることを前提とする。未完了の場合は先に準備を済ませること。
-
 ---
 
 ### 1.1 ツールのインストール
@@ -117,33 +115,35 @@
 
 1. 下記のリンクより、Tera Term 公式 GitHub にアクセスする。  
    [Tera Term 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
-2. Tera Term 5.7.1 の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。  
-   ![Tera Term ダウンロード画面](images/p1/p1_1_TeraTermDownLoad.png)
-3. ダウンロードした **teraterm-5.7.1-x64.exe** をダブルクリックする。  
-   ![Tera Term ダウンロード選択画面](images/p1/p1_1_TeraTermDownLoadSelect.png)
+2. Tera Term の最新版の Assets からインストーラをダウンロードする（例として本手順書作成時の最新版である **teraterm-5.7.1-x64.exe** をダウンロードする）。  
+   <img src="images/p1/p1_1_TeraTermDownLoad.png" width="600">  
+3. ダウンロードしたインストーラを開く。  
+   <img src="images/p1/p1_1_TeraTermDownLoadSelect.png" width="600">  
 4. 「インストールモードの選択」画面が開いたら、**現在のユーザー用にインストール（M）（推奨）** を選択する。  
-   ![インストールモードの選択画面](images/p1/p1_1_TeraTermInstallMode.png)
+   <img src="images/p1/p1_1_TeraTermInstallMode.png" width="300">  
 5. 「セットアップに使用する言語の選択」画面が開いたら、インストール中に利用する言語として **日本語** を選択し、「OK」をクリックする。  
-   ![セットアップ言語選択画面](images/p1/p1_1_TeraTermSetupLanguageSelect.png)
+   <img src="images/p1/p1_1_TeraTermSetupLanguageSelect.png" width="300">  
 6. 「使用許諾契約書の同意」画面が開いたら、**同意する（A）** を選択する。  
-   ![使用許諾契約書画面](images/p1/p1_1_TeraTermLicense.png)
+   <img src="images/p1/p1_1_TeraTermLicense.png" width="300">  
 7. **次へ（N）** をクリックする。  
-   ![使用許諾契約書次へ画面](images/p1/p1_1_TeraTermLicenseNext.png)
+   <img src="images/p1/p1_1_TeraTermLicenseNext.png" width="300">  
 8. 「インストール先の指定」画面が開いたら、**次へ（N）** をクリックする。  
-   ![インストール先指定画面](images/p1/p1_1_TeraTermInstallLocate.png)
+   <img src="images/p1/p1_1_TeraTermInstallLocate.png" width="300">  
 9. 「コンポーネントの選択」画面が開いたら、**次へ（N）** をクリックする。  
-   ![コンポーネントの選択画面](images/p1/p1_1_TeraTermComponent.png)
-10. 「言語の選択」画面が開いたら、**日本語（J）** を選択し、**次へ（N）** をクリックする。  
-    ![言語の選択画面](images/p1/p1_1_TeraTermLangugae.png)
-11. 「スタートメニューフォルダーの指定」画面が開いたら、**次へ（N）** をクリックする。  
-    ![スタートメニューフォルダーの指定画面](images/p1/p1_1_TeraTermStartMenu.png)
-12. 「追加タスクの選択」画面が開いたら、**次へ（N）** をクリックする。  
-    ![追加タスクの選択画面](images/p1/p1_1_TeraTermAddTask.png)
-13. 「インストールの準備完了」画面が開いたら、**インストール（I）** をクリックする。  
-    ![インストール準備完了](images/p1/p1_1_TeraTermSetupOK.png)
+   <img src="images/p1/p1_1_TeraTermComponent.png" width="300">  
+10. 「言語の選択」画面が開いたら、**日本語（J）** を選択する。  
+   <img src="images/p1/p1_1_TeraTermLangugae.png" width="300">  
+11. **次へ（N）** をクリックする。  
+   <img src="images/p1/p1_1_TeraTermComponentNext.png" width="300">  
+12. 「スタートメニューフォルダーの指定」画面が開いたら、**次へ（N）** をクリックする。  
+   <img src="images/p1/p1_1_TeraTermStartMenu.png" width="300">  
+13. 「追加タスクの選択」画面が開いたら、**次へ（N）** をクリックする。  
+   <img src="images/p1/p1_1_TeraTermAddTask.png" width="300">  
+14. 「インストールの準備完了」画面が開いたら、**インストール（I）** をクリックする。  
+   <img src="images/p1/p1_1_TeraTermSetupOK.png" width="300">  
 
 > 確認: 「Tera Term セットアップウィザードの完了」が表示されれば成功。  
-> ![インストール完了画面](images/p1/p1_1_TeraTermInstallOK.png)
+> <img src="images/p1/p1_1_TeraTermInstallOK.png" width="300">  
 
 #### 1.1.2 VS Code 拡張機能のインストール
 
@@ -173,16 +173,14 @@
 - **Pico W を使用する場合**: Windows 環境で USB 通信・書込みを行うため、**Zadig** を用いてドライバをインストールする（以下の手順を実施する）。
 - **Pico 2 W を使用する場合**: Windows 標準ドライバで動作するため、本節の作業は**不要**。「1.3 インストールできたことの確認」へ進むこと。
 
-#### 1.2.1 Zadig のダウンロードとドライバのインストール（Pico W のみ）
-
 1. 下記のリンクより、Zadig 公式サイトにアクセスする。  
    [Zadig 公式サイト](https://zadig.akeo.ie/)  
    ![Zadig 公式サイト](images/p1/p1_2_zadig_site.png)
-2. ページ内の Download 欄から最新版の **Zadig 2.x** をダウンロードする。  
+2. ページ内の **Download** 欄から最新版の **Zadig x.x**（例として本手順書作成時の最新版である **Zadig 2.9** をダウンロードする）。  
    ![Zadig ダウンロードリンク](images/p1/p1_2_zadig_download.png)
 3. Pico W 本体の **BOOTSEL ボタン** を押下したまま、USB ケーブルで PC と接続する。
 4. PC に接続したら、**BOOTSEL ボタン** から指を離す。
-5. ダウンロードした **zadig-2.x.exe** をダブルクリックする。  
+5. ダウンロードした **Zadig x.x** をダブルクリックする。  
    ![Zadig 実行ファイル選択](images/p1/p1_2_zadig_DownlaodSelect.png)
 6. 「ユーザーアカウント制御」画面が表示されたら、管理者権限で実行する。
 7. Zadig が起動したら、メニューバーの **Options** をクリックする。  
@@ -191,15 +189,13 @@
    ![List All Devices 選択](images/p1/p1_2_zadig_list_all.png)
 9. 上部のプルダウンメニューをクリックし、**RP2 Boot（Interface 1）** を選択する。  
    ![RP2 Boot (Interface 1) 選択](images/p1/p1_2_zadig_device.png)
-10. 矢印（`→`）の右側にあるドライバ選択欄の矢印をクリックし、**WinUSB（v6.1.xxxx.xxxxx）** を選択する。  
+10. 赤枠の右側にある上下矢印をクリックし、**WinUSB（v6.1.xxxx.xxxxx）** を選択する。  
     ![WinUSB ドライバ選択](images/p1/p1_2_zadig_winusb.png)
-11. **Install Driver**（すでにドライバが入っている場合は **Reinstall Driver**）をクリックする。  
+11. 赤枠内の **Install Driver**（すでにドライバが入っている場合は **Reinstall Driver**）をクリックする。  
     ![Install Driver ボタン押下](images/p1/p1_2_zadig_install.png)
 
-> 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。確認後、「×」ボタンをクリックして Zadig を閉じ、PC から Pico W の USB ケーブルを一度抜くこと。  
+> 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。確認後、**Close** をクリックして Zadig を閉じ、PC から Pico W の USB ケーブルを一度抜くこと。  
 > ![ドライバインストール完了画面](images/p1/p1_2_zadig_ok.png)
-
-> 注意: プルダウンメニューでは必ず **RP2 Boot（Interface 1）** を選択すること。PC に接続されているマウスやキーボードなど、別の USB 機器のドライバを誤って書き換えないよう十分注意すること。
 
 ---
 
@@ -207,18 +203,16 @@
 
 ここまでの手順で必要なツールと環境が正しくセットアップできているかを確認します。
 
-1. Windows のスタートメニューから **Tera Term** を起動し、起動ダイアログが表示されることを確認する。確認後、「キャンセル」をクリックして閉じる。  
+1. Windows のスタートメニューから **Tera Term** を起動する。  
+2. 起動ダイアログが表示されたら、「キャンセル」をクリックして閉じる。
    ![Tera Term 起動確認](images/p1/p1_3_TeraTermCheck.png)
-2. VS Code を開き、左側のアクティビティバーにある **Raspberry Pi のアイコン** をクリックする。
-3. サイドバーに「New C/C++ Project」「Import Project」などのメニューが表示されることを確認する。  
-<table>
-  <tr>
-    <td><img src="images/p1/p1_3_VSCode_RaspberryPiOpen.png" width="250"></td>
-    <td><img src="images/p1/p1_3_VSCode_RaspberryPiCheck.png" width="250"></td>
-  </tr>
-</table>
-> 確認: Tera Term が正常に起動し、VS Code の Raspberry Pi 拡張機能メニューが表示されていれば成功。
+3. VS Code を開き、左側のアクティビティバーにある **Raspberry Pi のアイコン** をクリックする。  
+   <img src="images/p1/p1_3_VSCode_RaspberryPiOpen.png" width="250">
 
+> 確認:
+> - Tera Term が正常に起動し、ダイアログを閉じられること。
+> - VS Code のサイドバーに Raspberry Pi 拡張機能メニューが表示されること。  
+>    <img src="images/p1/p1_3_VSCode_RaspberryPiCheck.png" width="250">
 ---
 
 ## 2. シリアルターミナルの使い方
