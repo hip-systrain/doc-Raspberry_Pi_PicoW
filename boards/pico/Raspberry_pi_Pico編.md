@@ -115,32 +115,34 @@
 なお、Tera Term が PC にインストールされていない場合のみ、本節の手順を実施すること。
 
 1. 下記のリンクより、Tera Term 公式 GitHub にアクセスする。  
-   [Tera Term 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
-2. Tera Term の最新版の Assets からインストーラをダウンロードする（例として本手順書作成時の最新版である **teraterm-5.7.1-x64.exe** をダウンロードする）。  
+   [Tera Term 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)  
+2. <b>On this page</b> の最新版（例として本手順書作成時の最新版である <b>5.7.2</b> ）をクリックする。  
+   <img src="images/p1/p1_1_TeraTermPage.png" width="600">  
+3. <b>Assets</b> タブから最新版のインストーラ（例として本手順書作成時の最新版である <b>teraterm-5.7.2-x64.exe</b> ）をダウンロードする。  
    <img src="images/p1/p1_1_TeraTermDownLoad.png" width="600">  
-3. ダウンロードしたインストーラを開く。  
+4. ダウンロードしたインストーラを開く。  
    <img src="images/p1/p1_1_TeraTermDownLoadSelect.png" width="600">  
-4. 「インストールモードの選択」画面が開いたら、<b>現在のユーザー用にインストール(M)(推奨)</b> を選択する。  
+5. 「インストールモードの選択」画面が開いたら、<b>現在のユーザー用にインストール(M)(推奨)</b> を選択する。  
    <img src="images/p1/p1_1_TeraTermInstallMode.png" width="300">  
-5. 「セットアップに使用する言語の選択」画面が開いたら、インストール中に利用する言語として <b>日本語</b> を選択し、「OK」をクリックする。  
+6. 「セットアップに使用する言語の選択」画面が開いたら、インストール中に利用する言語として <b>日本語</b> を選択し、「OK」をクリックする。  
    <img src="images/p1/p1_1_TeraTermSetupLanguageSelect.png" width="300">  
-6. 「使用許諾契約書の同意」画面が開いたら、<b>同意する(A)</b> を選択する。  
+7. 「使用許諾契約書の同意」画面が開いたら、<b>同意する(A)</b> を選択する。  
    <img src="images/p1/p1_1_TeraTermLicense.png" width="300">  
-7. <b>次へ(N)</b> をクリックする。  
+8. <b>次へ(N)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermLicenseNext.png" width="300">  
-8. 「インストール先の指定」画面が開いたら、<b>次へ(N)</b> をクリックする。  
+9. 「インストール先の指定」画面が開いたら、<b>次へ(N)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermInstallLocate.png" width="300">  
-9. 「コンポーネントの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。  
+10. 「コンポーネントの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermComponent.png" width="300">  
-10. 「言語の選択」画面が開いたら、<b>日本語(J)</b> を選択する。  
+11. 「言語の選択」画面が開いたら、<b>日本語(J)</b> を選択する。  
    <img src="images/p1/p1_1_TeraTermLangugae.png" width="300">  
-11. <b>次へ(N)</b> をクリックする。  
+12. <b>次へ(N)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermComponentNext.png" width="300">  
-12. 「スタートメニューフォルダーの指定」画面が開いたら、<b>次へ(N)</b> をクリックする。  
+13. 「スタートメニューフォルダーの指定」画面が開いたら、<b>次へ(N)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermStartMenu.png" width="300">  
-13. 「追加タスクの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。  
+14. 「追加タスクの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermAddTask.png" width="300">  
-14. 「インストールの準備完了」画面が開いたら、<b>インストール(I)</b> をクリックする。  
+15. 「インストールの準備完了」画面が開いたら、<b>インストール(I)</b> をクリックする。  
    <img src="images/p1/p1_1_TeraTermSetupOK.png" width="300">  
 
 
@@ -179,7 +181,7 @@
 1. 下記のリンクより、Zadig 公式サイトにアクセスする。  
    [Zadig 公式サイト](https://zadig.akeo.ie/)  
    ![Zadig 公式サイト](images/p1/p1_2_zadig_site.png)
-2. ページ内の **Download** 欄から最新版の **Zadig x.x**（例として本手順書作成時の最新版である **Zadig 2.9** をダウンロードする）。  
+2. ページ内の **Download** 欄から最新版の **Zadig x.x** をダウンロードする（例として本手順書作成時の最新版である **Zadig 2.9** を使用する）。  
    ![Zadig ダウンロードリンク](images/p1/p1_2_zadig_download.png)
 3. Pico W 本体の **BOOTSEL ボタン** を押下したまま、USB ケーブルで PC と接続する。
 4. PC に接続したら、**BOOTSEL ボタン** から指を離す。
@@ -192,12 +194,12 @@
    ![List All Devices 選択](images/p1/p1_2_zadig_list_all.png)
 9. 上部のプルダウンメニューをクリックし、**RP2 Boot（Interface 1）** を選択する。  
    ![RP2 Boot (Interface 1) 選択](images/p1/p1_2_zadig_device.png)
-10. 赤枠の右側にある上下矢印をクリックし、**WinUSB（v6.1.xxxx.xxxxx）** を選択する。  
+10. 赤枠の右側にある上下矢印をクリックし、最新のドライバ（例として本手順書作成時の最新版である `WinUSB（v6.1.7600.16385）` ）を選択する。  
     ![WinUSB ドライバ選択](images/p1/p1_2_zadig_winusb.png)
 11. 赤枠内の **Install Driver**（すでにドライバが入っている場合は **Reinstall Driver**）をクリックする。  
     ![Install Driver ボタン押下](images/p1/p1_2_zadig_install.png)
 
-> 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。確認後、**Close** をクリックして Zadig を閉じ、PC から Pico W の USB ケーブルを一度抜くこと。  
+> 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。
 > ![ドライバインストール完了画面](images/p1/p1_2_zadig_ok.png)
 
 ---
@@ -213,8 +215,8 @@
    <img src="images/p1/p1_3_VSCode_RaspberryPiOpen.png" width="250">
 
 > 確認:
-> - Tera Term が正常に起動し、ダイアログを閉じられること。
-> - VS Code のサイドバーに Raspberry Pi 拡張機能メニューが表示されること。  
+> - 手順 2 にて、Tera Term が正常に起動し、ダイアログを閉じられること。
+> - 手順 3 にて、VS Code のサイドバーに Raspberry Pi 拡張機能メニューが表示されること。  
 >    <img src="images/p1/p1_3_VSCode_RaspberryPiCheck.png" width="250">
 ---
 
