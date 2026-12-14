@@ -114,36 +114,36 @@
 本節では、PC と対象ボードをシリアル通信で接続し、データの送受信や確認をするために使用する Tera Term のインストール手順を記載する。  
 なお、Tera Term が PC にインストールされていない場合のみ、本節の手順を実施すること。
 
-1. 下記のリンクより、Tera Term 公式 GitHub にアクセスする。  
-   [Tera Term 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)  
-2. <b>On this page</b> の最新版（例として本手順書作成時の最新版である <b>5.7.2</b> ）をクリックする。  
-   <img src="images/p1/p1_1_TeraTermPage.png" width="600">  
-3. <b>Assets</b> タブから最新版のインストーラ（例として本手順書作成時の最新版である <b>teraterm-5.7.2-x64.exe</b> ）をダウンロードする。  
-   <img src="images/p1/p1_1_TeraTermDownLoad.png" width="600">  
-4. ダウンロードしたインストーラを開く。  
-   <img src="images/p1/p1_1_TeraTermDownLoadSelect.png" width="600">  
-5. 「インストールモードの選択」画面が開いたら、<b>現在のユーザー用にインストール(M)(推奨)</b> を選択する。  
-   <img src="images/p1/p1_1_TeraTermInstallMode.png" width="300">  
-6. 「セットアップに使用する言語の選択」画面が開いたら、インストール中に利用する言語として <b>日本語</b> を選択し、「OK」をクリックする。  
-   <img src="images/p1/p1_1_TeraTermSetupLanguageSelect.png" width="300">  
-7. 「使用許諾契約書の同意」画面が開いたら、<b>同意する(A)</b> を選択する。  
-   <img src="images/p1/p1_1_TeraTermLicense.png" width="300">  
-8. <b>次へ(N)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermLicenseNext.png" width="300">  
-9. 「インストール先の指定」画面が開いたら、<b>次へ(N)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermInstallLocate.png" width="300">  
-10. 「コンポーネントの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermComponent.png" width="300">  
-11. 「言語の選択」画面が開いたら、<b>日本語(J)</b> を選択する。  
-   <img src="images/p1/p1_1_TeraTermLangugae.png" width="300">  
-12. <b>次へ(N)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermComponentNext.png" width="300">  
-13. 「スタートメニューフォルダーの指定」画面が開いたら、<b>次へ(N)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermStartMenu.png" width="300">  
-14. 「追加タスクの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermAddTask.png" width="300">  
-15. 「インストールの準備完了」画面が開いたら、<b>インストール(I)</b> をクリックする。  
-   <img src="images/p1/p1_1_TeraTermSetupOK.png" width="300">  
+1. 下記のリンクより、Tera Term 公式 GitHub にアクセスする。<br>
+   [Tera Term 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)<br>
+2. <b>On this page</b> の最新版（例として本手順書作成時の最新版である <b>5.7.2</b> ）をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermPage.png" width="600"><br>
+3. <b>Assets</b> タブから最新版のインストーラ（例として本手順書作成時の最新版である <b>teraterm-5.7.2-x64.exe</b> ）をダウンロードする。<br>
+   <img src="images/p1/p1_1_TeraTermDownLoad.png" width="600"><br>
+4. ダウンロードしたインストーラを開く。<br>
+   <img src="images/p1/p1_1_TeraTermDownLoadSelect.png" width="600"><br>
+5. 「インストールモードの選択」画面が開いたら、<b>現在のユーザー用にインストール(M)(推奨)</b> を選択する。<br>
+   <img src="images/p1/p1_1_TeraTermInstallMode.png" width="300"><br>
+6. 「セットアップに使用する言語の選択」画面が開いたら、インストール中に利用する言語として <b>日本語</b> を選択し、「OK」をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermSetupLanguageSelect.png" width="300"><br>
+7. 「使用許諾契約書の同意」画面が開いたら、<b>同意する(A)</b> を選択する。<br>
+   <img src="images/p1/p1_1_TeraTermLicense.png" width="300"><br>
+8. <b>次へ(N)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermLicenseNext.png" width="300"><br>
+9. 「インストール先の指定」画面が開いたら、<b>次へ(N)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermInstallLocate.png" width="300"><br>
+10. 「コンポーネントの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermComponent.png" width="300"><br>
+11. 「言語の選択」画面が開いたら、<b>日本語(J)</b> を選択する。<br>
+   <img src="images/p1/p1_1_TeraTermLangugae.png" width="300"><br>
+12. <b>次へ(N)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermComponentNext.png" width="300"><br>
+13. 「スタートメニューフォルダーの指定」画面が開いたら、<b>次へ(N)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermStartMenu.png" width="300"><br>
+14. 「追加タスクの選択」画面が開いたら、<b>次へ(N)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermAddTask.png" width="300"><br>
+15. 「インストールの準備完了」画面が開いたら、<b>インストール(I)</b> をクリックする。<br>
+   <img src="images/p1/p1_1_TeraTermSetupOK.png" width="300"><br>
 
 
 
@@ -197,9 +197,9 @@
 10. 赤枠の右側にある上下矢印をクリックし、最新のドライバ（例として本手順書作成時の最新版である `WinUSB（v6.1.7600.16385）` ）を選択する。  
     ![WinUSB ドライバ選択](images/p1/p1_2_zadig_winusb.png)
 11. 赤枠内の **Install Driver**（すでにドライバが入っている場合は **Reinstall Driver**）をクリックする。  
-    ![Install Driver ボタン押下](images/p1/p1_2_zadig_install.png)
+    ![Install Driver ボタン押下](images/p1/p1_2_zadig_install.png)  
 
-> 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。
+> 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。  
 > ![ドライバインストール完了画面](images/p1/p1_2_zadig_ok.png)
 
 ---
@@ -209,7 +209,7 @@
 ここまでの手順で必要なツールと環境が正しくセットアップできているかを確認します。
 
 1. Windows のスタートメニューから **Tera Term** を起動する。  
-2. 起動ダイアログが表示されたら、「キャンセル」をクリックして閉じる。
+2. 起動ダイアログが表示されたら、「キャンセル」をクリックして閉じる。  
    ![Tera Term 起動確認](images/p1/p1_3_TeraTermCheck.png)
 3. VS Code を開き、左側のアクティビティバーにある **Raspberry Pi のアイコン** をクリックする。  
    <img src="images/p1/p1_3_VSCode_RaspberryPiOpen.png" width="250">
