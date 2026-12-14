@@ -420,32 +420,18 @@
 | GND | GND ピン | デバッグプローブ「U」の GND |
 | デバッグ | DEBUG 端子(SWCLK・GND・SWDIO) | デバッグプローブの「D」 |  
 
-  <details>
-  <summary>配線図(クリックして詳細を表示)</summary> 
+<br><img src="./images/p2/p2_4_design.png"  style="border: 1px solid black;" alt="p2_4_design.png"> 
 
-  <br><img src="./images/p2/p2_4_design.png"  style="border: 1px solid black;" alt="p2_4_design.png"> 
 
-  </details>
 
 #### 4.1.3 題材1のプロジェクト作成
 題材1を作成するにあたり、[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照してプロジェクトを作成する。  
-その際、以下の項目にチェックを入れて作成を行うこと。  
-- Console over USB  
-  <details>
-  <summary>参照画像(クリックして詳細を表示)</summary> 
-  下図赤枠の箇所にチェックを入れる。  
+その際、以下の項目にチェックを入れて作成を行うこと。
 
-  ![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png) 
-
-  </details> 
-- Pico W onboard LED  
-  <details>
-  <summary>参照画像(クリックして詳細を表示)</summary> 
-  下図赤枠の箇所にチェックを入れる。  
-  
-  ![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png) 
-
-  </details> 
+- `Console over USB` にチェックを入れる。
+	![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png) 
+- `Pico W onboard LED` にチェックを入れる。
+	![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png) 
 
 #### 4.1.4 コーディング
 題材1の動作に必要なファイルの詳細を記載する。  
@@ -490,100 +476,83 @@ int main(void)
 
 #### 4.1.5 ビルド  
 コーディング後、以下の手順でビルドを行う。
-1. vscodeの画面下部にある**compileボタン**を押下する
-1. ターミナルに「**ターミナルはタスクで再利用されます、閉じるには任意のキーを押してください。**」と表示されることを確認する 
-1. ターミナルの右枠にある**Compile Project**にチェックマークがついていていることを確認  
+<br><img src="./images/p2/p2_4_comp.png">  
 
->確認：buildフォルダに[プロジェクト名].uf2ファイルが存在していれば成功  
+1. vscodeの画面下部にある**compileボタン**を押下する。
+2. ターミナルの右枠にある**Compile Project**にチェックマークがついていることを確認。
 
-参照画像
-<details>
-<summary>CompileボタンとCompile Projectの確認(クリックして詳細を表示)</summary>  
 
-![p2_4_comp.png](./images/p2/p2_4_comp.png)  
-</details>
 
-<details>
-<summary>ビルド後に生成される[プロジェクト名].uf2ファイル(クリックして詳細を表示)</summary>
-<br><img src="./images/p2/p2_4_uf2.png"  style="border: 1px solid black;" alt="p2_4_uf2.png">  
-</details>
+>確認：buildフォルダに[プロジェクト名].uf2ファイルが存在していれば成功
+><br><img src="./images/p2/p2_4_uf2.png">  
 
 #### 4.1.6 書き込み  
-ビルド完了後、マイコンに[プロジェクト名].uf2ファイルを書き込む必要がある。  
-書き込み方法は３種類存在するため、以下にその手順を記載する。  
-また、いずれの方法でも同様の結果を得られるため、書き込みを行う場合は任意の1つを選択して実施すること。  
-  
-- USB接続による書き込み（ドライブにコピー）
-1. マイコンのbootselボタンを押下しながらUSBケーブル(黒)でPCに接続する
-    <br><img src="./images/p2/p2_4.1.6_BOOTSEL.png" width="300">  
-2. ドライブが認識されたら**bootselボタン**を離す
-3. buildフォルダにある[プロジェクト名].uf2ファイルをコピー
+本項では、ファームウェアを対象ボードに書き込む手順を示す。
+<br>書き込む手段は、「USB 接続による書き込み」、「picotool による書き込み」、「Debug Probe による書き込み」、の3通りありそれぞれの手順を下記に示す。
+
+<details><summary>USB 接続による書き込み</summary>
+　対象ボードを USB ドライブとして認識させ、ファームウェア(.uf2 ファイル)をコピーすることで書き込む方法である。
+<br>　専用のツールや機器を必要としないため、PC の基本操作のみで簡単に書き込むことができる。
+<br>　
+
+1. マイコンの **BOOTSEL** ボタンを押下しながら USB ケーブル(黒)で PC に接続する。
+	<br><img src="./images/p2/p2_4.1.6_BOOTSEL.png" width="300">  
+2. ドライブが認識されたら **BOOTSEL** ボタンから手を離す。
+	>注意: 接続で認識されるドライブは対象ボードによって異なる。
+	<br>pico Wでは**RPI-RP2**  
+	pico 2Wでは**RP2350**
+3. build フォルダにある[プロジェクト名].uf2 ファイルをコピー
 4. 認識したドライブの直下にファイルをペースト
-  >確認：ペースト後、PCのエクスプローラで、ドライブが切断されれば成功 
+	<br><img src="./images/p2/p2_4_drive_copy.png"  style="border: 1px solid black;" alt="p2_4_drive_copy.png">  
+>確認：手順4の実施後、PCのエクスプローラ上から、手順 2 で認識されたドライブが消えていれば成功
+</details>
 
-  参照画像
-    <details>
-    <summary>USBケーブル(黒)接続で認識されるドライブ(クリックして詳細を表示)</summary>
-    ※pico Wではドライブ名は**RPI-RP2**  
-    　pico 2Wではドライブ名は**RP2350**
-    <br><img src="./images/p2/p2_4_drive.png"  style="border: 1px solid black;" alt="p2_4_drive.png">  
-    </details>
+<details><summary>picotoolによる書き込み</summary>
+　VS Code の Run ボタンを使用し、内部で picotool を実行することで、USB 経由でファームウェアを書き込む方法である。
+<br>　ファームウェアの選択やコピーを手動で行う必要がなく、VS Code 上の操作で書き込みができるため、開発環境上で作業を完結させたい場合に有用である。
+<br>　
 
-  <details>
-  <summary>認識したドライブの直下にファイルをコピー(クリックして詳細を表示)</summary> 
-  <br><img src="./images/p2/p2_4_drive_copy.png"  style="border: 1px solid black;" alt="p2_4_drive_copy.png">  
-  </details>  
-
-- picotoolによる書き込み（USB経由）
 1. マイコンの**bootselボタン**を押下しながらUSBケーブル(黒)でPCに接続する
     <br><img src="./images/p2/p2_4.1.6_BOOTSEL.png" width="300">  
 2. ドライブが認識されたら**bootselボタン**を離す
 3. vscodeの画面下部にある**Runボタン**を押下する
->確認：手順実施後、ターミナルの右枠にある**Run Project**にチェックマークがついていれば成功  
+   <br><img src="./images/p2/p2_4_run.png"  alt="p2_4_run.png">
+>確認：手順実施後、ターミナルの右枠にある**Run Project**にチェックマークがついていれば成功
 
-  参照画像
-  <details>
-  <summary>RunボタンとRun Projectの確認(クリックして詳細を表示)</summary> 
-    <br><img src="./images/p2/p2_4_run.png"  alt="p2_4_run.png">  
-  </details>  
+</details>
 
-- Debug Probeによる書き込み（SWD経由）
+<details><summary>Debug Probeによる書き込み</summary>
+　Debug Probe を使用し、SWD 通信を介してファームウェアを書き込む方法である。
+<br>　BOOTSEL ボタンの押下が不要なために手順が少なく、繰り返しの作業になる場合に有用である。
+<br>　
+
 1. Debug ProbeとPCをUSBケーブル(白)で接続する
 2. マイコンとPCをUSBケーブル(黒)で接続する
 3. VSCodeの左側にあるアクティビティバーから、**raspberry pi pico**を押下する
 4. 表示されるメニューから **Flash Project (SWD)** を実行する
->確認：手順実施後、ターミナルの右枠にある**Flush**にチェックマークがついていれば成功  
+   <br><img src="./images/p2/p2_4_Flash.png"  alt="p2_4_Flash.png"> 
+>確認：手順実施後、ターミナルの右枠にある**Flash**にチェックマークがついていれば成功
 
-  参照画像
-  <details>
-  <summary>Flash ProjectとFlushの確認(クリックして詳細を表示)</summary> 
-    <br><img src="./images/p2/p2_4_Flash.png"  alt="p2_4_Flash.png">  
-  </details>  
-
-
+</details>
 
 #### 4.1.7 動作確認
-書き込みを実施後、マイコンのオンボードLEDが0.5秒の間隔で点滅していることを確認する。
+>確認: 書き込みを実施後、マイコンのオンボードLEDが0.5秒の間隔で点滅していれば成功
 
 ### 4.2 題材2:ボタン入力
 #### 4.2.1 題材2で作成するもの
 題材2では、マイコンのタクトスイッチを押下すると、オンボードのLEDが点灯するプログラムを作成する。
 
 #### 4.2.2 配線 
-マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、ビルドを行う。
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照して行う。
 
 #### 4.2.3 題材2のプロジェクト作成
 題材2を作成するにあたり、[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照してプロジェクトを作成する。  
 その際、以下の項目にチェックを入れて作成を行うこと。  
 
-- Console over USB
-    <details>
-    <summary>参照画像(クリックして詳細を表示)</summary> 
-    赤枠の箇所にチェックを入れる。  
-
-    ![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png) 
-
-    </details>
+- `Console over USB` にチェックを入れる。
+	![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png) 
+- `Pico W onboard LED` にチェックを入れる。
+	![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png) 
 
 #### 4.2.4 コーディング  
 題材2の動作に必要なファイルの詳細を記載する。
@@ -728,36 +697,30 @@ int main(void)
 [4.1.6 書き込み](#416-書き込み)の項目を参照し、書き込みを行う。
 
 #### 4.2.7 動作確認  
-書き込み実行後、タクトスイッチを押下するとLEDが点灯し、離すと消灯することを確認する。
+>確認: 書き込み実行後、タクトスイッチの押下/非押下に対応して、LEDが点灯/消灯していれば成功
 
 ### 4.3 題材3:UART出力
 #### 4.3.1 題材3で作成するもの
 UARTを利用してシリアルターミナルにボタンを押下した回数をメッセージ出力するプログラムを作成する。
 
 #### 4.3.2 配線 
-マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、ビルドを行う。
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照して行う。
 
 #### 4.3.3 題材3のプロジェクト作成
 題材3を作成するにあたり、[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照してプロジェクトを作成する。  
 その際、以下の項目にチェックを入れて作成を行うこと。  
 - Console over UART
-    <details>
-    <summary>参照画像(クリックして詳細を表示)</summary>  
-    赤枠の箇所にチェックを入れる。  
-
-    ![p2_4_pro_d1_3.png](./images/p2/p2_4_pro_d1_3.png) 
-
-    </details>
+	<br>![p2_4_pro_d1_3.png](./images/p2/p2_4_pro_d1_3.png)
 
 #### 4.3.4 コーディング
 題材3の動作に必要なファイルの詳細を記載する。  
-作成したプロジェクト内にある[プロジェクト名].cの内容を以下に変更する。
+作成したプロジェクト内にある [プロジェクト名].c の内容を以下に変更する。
 <details>
-<summary>[プロジェクト名].cの変更(クリックして詳細を表示)</summary>
-[プロジェクト名].cファイル内のコードを以下に変更する。
+<summary>[プロジェクト名].c の変更(クリックして詳細を表示)</summary>
+[プロジェクト名].c ファイル内のコードを以下に変更する。
 
 ```c
-#include <cstdio>              // printf()を使用するためのヘッダ
+#include <stdio.h>              // printf()を使用するためのヘッダ
 #include "pico/stdlib.h"       // Pico SDKの基本機能
 #include "hardware/uart.h"    // UART通信機能
 #include "hardware/sync.h"    // 割込みの一時停止・再開機能
@@ -884,48 +847,30 @@ int main(void)
 [4.1.5 ビルド](#415-ビルド)の項目を参照し、ビルドを行う。
 
 #### 4.3.6 書き込み  
-[4.1.6 書き込み](#416-書き込み)の項目を参照し、ビルドを行う。
+[4.1.6 書き込み](#416-書き込み)の項目を参照し、書き込みを行う。
 
 #### 4.3.7 動作確認
-書き込み実施後、teratermを使用して以下の手順でメッセージの確認を行う。  
-1. [2.3 動作確認](#23-動作確認)を参照し、シリアル通信の接続を行う 
-2. マイコンのタクトスイッチを複数回押下する
->確認：スイッチの押下1回ごとにメッセージが表示される。  
-また、表示内容が**押下回数: (押下回数)回**であることを確認すれば成功。
+書き込み実施後、以下の手順でメッセージの確認を行う。
 
-  参照画像
-  <details>
-  <summary>シリアルターミナルの表示確認(クリックして詳細を表示)</summary> 
-  複数回ボタンを押下した際の表示
-    <br><img src="./images/p2/p2_4_tera_check.png"  alt="p2_4_tera_top.png">  
-  </details>  
+1. Tera Term 上で UART 通信の出力を観測可能にする（[2.1.2 デバッグプローブ経由の接続](#212-デバッグプローブ経由の接続) を参照して接続を行う）。
+2. マイコンのタクトスイッチを複数回押下する。
+>確認：手順2の実行時、TeraTermに「押下回数: (`実際の押下回数`)回」が表示されれば成功。
+><br><img src="./images/p2/p2_4_tera_check.png"> 
 
 ### 4.4 題材4:タイマ割込み
 #### 4.4.1 題材4で作成するもの
 題材4ではタイマ割込みを用いて、0.5秒ごとにオンボードのLEDが点滅するプログラムを作成する。
 #### 4.4.2 配線 
-マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照し、ビルドを行う。
+マイコンと機材の配線は、[4.1.2 配線](#412-配線)の項目を参照して行う。
 
 #### 4.4.3 題材4のプロジェクト作成
 題材4を作成するにあたり、[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照してプロジェクトを作成する。  
-その際、以下の項目にチェックを入れて作成を行うこと  
-- Console over USB  
-   <details>
-  <summary>参照画像(クリックして詳細を表示)</summary> 
-  下図赤枠の箇所にチェックを入れる。  
+その際、以下の項目にチェックを入れて作成を行うこと。
 
-  ![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png) 
-
-  </details> 
-
-- Pico W onboard LED  
-  <details>
-  <summary>参照画像(クリックして詳細を表示)</summary> 
-  下図赤枠の箇所にチェックを入れる。  
-  
-  ![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png) 
-
-  </details> 
+- `Console over USB` にチェックを入れる。
+	![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png) 
+- `Pico W onboard LED` にチェックを入れる。
+	![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png) 
 
 #### 4.4.4 コーディング
 題材4の動作に必要なファイルの詳細を記載する。  
@@ -1020,7 +965,7 @@ int main(void)
 [4.1.6 書き込み](#416-書き込み)の項目を参照し、書き込みを行う。
 
 #### 4.4.7 動作確認
-書き込みを実施後、マイコンのオンボードLEDが0.5秒の間隔で点滅していることを確認する。
+>確認: 書き込みを実施後、マイコンのオンボードLEDが0.5秒の間隔で点滅していることを確認する。
 
 ---
 
