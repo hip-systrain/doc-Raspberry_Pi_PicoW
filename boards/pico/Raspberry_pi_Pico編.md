@@ -120,27 +120,27 @@
    <img src="images/p1/p1_1_TeraTermDownLoad.png" width="600">  
 3. ダウンロードしたインストーラを開く。  
    <img src="images/p1/p1_1_TeraTermDownLoadSelect.png" width="600">  
-4. 「インストールモードの選択」画面が開いたら、**現在のユーザー用にインストール（M）（推奨）** を選択する。  
+4. 「インストールモードの選択」画面が開いたら、**現在のユーザー用にインストール(M)(推奨)** を選択する。  
    <img src="images/p1/p1_1_TeraTermInstallMode.png" width="300">  
 5. 「セットアップに使用する言語の選択」画面が開いたら、インストール中に利用する言語として **日本語** を選択し、「OK」をクリックする。  
    <img src="images/p1/p1_1_TeraTermSetupLanguageSelect.png" width="300">  
-6. 「使用許諾契約書の同意」画面が開いたら、**同意する（A）** を選択する。  
+6. 「使用許諾契約書の同意」画面が開いたら、**同意する(A)** を選択する。  
    <img src="images/p1/p1_1_TeraTermLicense.png" width="300">  
-7. **次へ（N）** をクリックする。  
+7. **次へ(N)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermLicenseNext.png" width="300">  
-8. 「インストール先の指定」画面が開いたら、**次へ（N）** をクリックする。  
+8. 「インストール先の指定」画面が開いたら、**次へ(N)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermInstallLocate.png" width="300">  
-9. 「コンポーネントの選択」画面が開いたら、**次へ（N）** をクリックする。  
+9. 「コンポーネントの選択」画面が開いたら、**次へ(N)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermComponent.png" width="300">  
-10. 「言語の選択」画面が開いたら、**日本語（J）** を選択する。  
+10. 「言語の選択」画面が開いたら、**日本語(J)** を選択する。  
    <img src="images/p1/p1_1_TeraTermLangugae.png" width="300">  
-11. **次へ（N）** をクリックする。  
+11. **次へ(N)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermComponentNext.png" width="300">  
-12. 「スタートメニューフォルダーの指定」画面が開いたら、**次へ（N）** をクリックする。  
+12. 「スタートメニューフォルダーの指定」画面が開いたら、**次へ(N)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermStartMenu.png" width="300">  
-13. 「追加タスクの選択」画面が開いたら、**次へ（N）** をクリックする。  
+13. 「追加タスクの選択」画面が開いたら、**次へ(N)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermAddTask.png" width="300">  
-14. 「インストールの準備完了」画面が開いたら、**インストール（I）** をクリックする。  
+14. 「インストールの準備完了」画面が開いたら、**インストール(I)** をクリックする。  
    <img src="images/p1/p1_1_TeraTermSetupOK.png" width="300">  
 
 > 確認: 「Tera Term セットアップウィザードの完了」が表示されれば成功。  
