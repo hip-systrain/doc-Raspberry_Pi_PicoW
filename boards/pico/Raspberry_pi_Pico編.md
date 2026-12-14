@@ -208,13 +208,12 @@
 ---
 
 ## 2. シリアルターミナルの使い方
-本手順書において、シリアルターミナルとして「Tera Term」を使用する。
-<br>なお、[9.MicroPython](#9-micropython)においては「REPL」を使用する。
+本章ではシリアルターミナルの使い方を説明する。
+<br>本手順書においては、シリアルターミナルとして「Tera Term」を使用する。
 
 ### 2.1 使用するツールと接続方法
-本手順書においてシリアルターミナルとして使用するツールは、「Tera Term」である。
-<br>本節ではその接続方法を説明する。
-<br>接続方法は二種類ある。任意の接続方法でTeraTermと接続する。
+本節では、Tera Term とマイコンその接続方法を説明する。
+<br>接続方法は二種類あり、任意の接続方法で接続する。
 
 #### 2.1.1 USB経由の接続
 
@@ -222,8 +221,18 @@
 |:-|:-|
 |USBケーブル(黒)|マイコンとPCを接続する。|
 
-1. マイコンとPCをUSBケーブルで接続する。
-	>確認：[2.3 動作確認](#23-動作確認)にて、手順4の確認事項を満たせば成功
+1. マイコンと PC を USBケーブルで接続する。
+2. Tera Termを起動する。
+3. シリアル欄をクリックする。
+	<br><img src="./images/p1/p1_2.3_TeraTerm_Serial_Check.png" width="300">
+4. 該当するポートを選択する。
+	<br><img src="./images/p1/p1_2_TeraTerm_init.png" width="300">
+	- **COMポート番号の確認方法**
+	<br>COMポート番号は、デバイスマネージャーを開きながら対象機器のUSBケーブルを抜き差しすることで確認できる。
+	<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png" width="300">
+
+>確認：選択したポート番号が画像の位置に表示されていたら成功
+>	<br><img src="./images/p1/p1_2.3_TeraTerm_Connect_Check.png" width="300">
 
 #### 2.1.2 デバッグプローブ経由の接続
 
@@ -237,49 +246,30 @@
 	<br><img src="./images/p1/p1_2_DebugProbe_UART_Connection.png" width="300">
 2. マイコンとPCを、USB(黒)で接続する。
 3. デバッグプローブとPCを、USB(白)で接続する。
-	>確認：[2.3 動作確認](#23-動作確認)にて、手順6の確認事項を満たせば成功
+4. Tera Termを起動する。
+5. シリアル欄をクリックする。
+	<br><img src="./images/p1/p1_2.3_TeraTerm_Serial_Check.png" width="300">
+6. 該当するポートを選択する。
+	<br><img src="./images/p1/p1_2_TeraTerm_init.png" width="300">
+	- **COMポート番号の確認方法**
+	<br>COMポート番号は、デバイスマネージャーを開きながら対象機器のUSBケーブルを抜き差しすることで確認できる。
+	<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png" width="300">
+
+>確認：選択したポート番号が画像の位置に表示されていたら成功
+>	<br><img src="./images/p1/p1_2.3_TeraTerm_Connect_Check.png" width="300">
 
 ### 2.2 通信設定
 本節では、Tera Termでシリアル通信を行う際の設定方法を示す。
 
 1. Tera Termの設定タブより「シリアルポート」を選択する。
 	<br><img src="./images/p1/p1_2_TeraTerm_SerialPort_Config1.png" width="300">
-
 2. 設定画面で画像のように設定値を入力する。
 	<br><img src="./images/p1/p1_2_TeraTerm_SerialPort_Config2.png" width="300"> 
 
-	>確認：[2.3 動作確認](#23-動作確認)にて、手順4,6の確認事項を満たせば成功
+>確認：[2.3 動作確認](#23-動作確認)が実施できれば成功
 
 ### 2.3 動作確認
-本節では、USB経由およびデバッグプローブ経由の両方で、シリアル通信が正常に行えることを確認する。
-<br>なお、動作確認の対象となるプログラムが既にマイコンに書き込まれている場合は、手順3から実施する。
-
-1. マイコンのBOOTSELボタンを押しながら、USBケーブル(黒)でPCとマイコンを接続する。
-    >注意：表示されるドライブ名がボードによって異なる。
-	>|ドライブ名|マイコンの種類|
-	>|:-|:-|
-	>|RPI-RP2|Pico W|
-	>|RP2350|Pico 2 W|
-
-2. 下記の.uf2ファイルをダウンロードし、接続されたドライブに格納する。
-	>注意：ファイル格納後にドライブが自動切断されるが、正常な挙動である。
-	- - [hello_universal.uf2](https://github.com/raspberrypi/pico-sdk-prebuilts/releases/download/v2.3.1-0/hello_universal.uf2) （1秒おきに「Hello, world!」を繰り返し出力するプログラム。配布元：[Raspberry Pi公式GitHub](https://github.com/raspberrypi/pico-sdk-prebuilts/releases/tag/v2.3.1-0)）
-
-3. Tera Termを起動し、シリアル欄より [2.1.1 USB経由の接続](#211-usb経由の接続)のCOMポート番号を指定する。
-	<br><img src="./images/p1/p1_2_TeraTerm_init.png" width="300">
-	- **COMポート番号の確認方法**
-		<br>COMポート番号は、デバイスマネージャーを開きながら対象機器のUSBケーブルを抜き差しすることで確認できる。
-		<br><img src="./images/p1/p1_2_DeviceManager_SerialPort.png" width="300">
-
-
-4. [2.2 通信設定](#22-通信設定ポートボーレートなど)に従い、通信設定を行う。
-	>確認：Tera Termの画面にプログラムの想定通りの文字列が表示されていれば、**USB経由の接続**は成功<br>
-
-
-5. 再度Tera Termを起動し、シリアル欄より [2.1.2 デバッグプローブ経由の接続](#212-デバッグプローブ経由の接続)のCOMポート番号を指定する。
-   
-6. [2.2 通信設定](#22-通信設定ポートボーレートなど)に従い、通信設定を行う。
-	>確認：Tera Termの画面にプログラムの想定通りの文字列が表示されていれば、**デバッグプローブ経由の接続**は成功
+[4.3 題材3:UART出力](#43-題材3uart出力)の実施を、シリアルターミナル接続の動作確認とする。  
 
 ## 3. プロジェクト作成
 
