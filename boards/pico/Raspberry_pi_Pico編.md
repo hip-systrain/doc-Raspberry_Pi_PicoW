@@ -1917,9 +1917,14 @@ CPU 内部の演算結果や命令の実行位置などを確認できる。
 | [9. MicroPython](#9-micropython)の作業において、マイコンの接続がうまくいかない。 | MicroPico拡張機能の設定において、接続先のCOMポートが誤ったCOMポートに固定されている。 | VSCodeの設定を開き、`micropico.manualComDevice` の設定値を空欄（自動検出）に変更する。 |
 
 ## 8. 参考資料
-
-- 
-
+- [Hardware APIs](https://www.raspberrypi.com/documentation/pico-sdk/hardware.html)：C/C++ におけるハードウェア制御用 API の仕様
+- [FreeRTOS Documentation](https://freertos.org/Documentation/00-Overview)：FreeRTOS の API の仕様
+- [Quick reference for the RP2](https://docs.micropython.org/en/latest/rp2/quickref.html)：MicroPython におけるハードウェア制御用 API の使用方法
+- [Raspberry Pi Pico W Pinout](https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf)：Pico W のピン配置および各ピンの機能
+- [Raspberry Pi Pico 2 W Pinout](https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w/documents/RP-008305-DS-1-pico-2-w-pinout.pdf)：Pico 2 W のピン配置および各ピンの機能
+- [RP2040 Datasheet](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)：RP2040 のハードウェア仕様、レジスタおよびメモリマップ
+- [RP2350 Datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf)：RP2350 のハードウェア仕様、レジスタおよびメモリマップ  
+  
 <!-- ボード独自の追加章がある場合は、ここから「## 9. ～」として追加する -->
 ## 9. MicroPython による開発
 
