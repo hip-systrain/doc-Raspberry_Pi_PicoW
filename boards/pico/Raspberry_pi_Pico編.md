@@ -356,12 +356,12 @@ target_link_libraries([プロジェクト名]
 
 ## 8. 参考資料
 - [Hardware APIs](https://www.raspberrypi.com/documentation/pico-sdk/hardware.html)：C/C++ におけるハードウェア制御用 API の仕様
-- [FreeRTOS API Reference](https://www.freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/00-Task-creation)：FreeRTOS の API の仕様
+- [FreeRTOS Documentation](https://freertos.org/Documentation/00-Overview)：FreeRTOS の API の仕様
 - [Quick reference for the RP2](https://docs.micropython.org/en/latest/rp2/quickref.html)：MicroPython におけるハードウェア制御用 API の使用方法
 - [Raspberry Pi Pico W Pinout](https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf)：Pico W のピン配置および各ピンの機能
-- [Raspberry Pi Pico 2 W Pinout](https://datasheets.raspberrypi.com/pico2w/pico-2-w-pinout.pdf)：Pico 2 W のピン配置および各ピンの機能
+- [Raspberry Pi Pico 2 W Pinout](https://pip-assets.raspberrypi.com/categories/1088-raspberry-pi-pico-2-w/documents/RP-008305-DS-1-pico-2-w-pinout.pdf)：Pico 2 W のピン配置および各ピンの機能
 - [RP2040 Datasheet](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)：RP2040 のハードウェア仕様、レジスタおよびメモリマップ
-- [RP2350 Datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf)：RP2350 のハードウェア仕様、レジスタおよびメモリマップ
+- [RP2350 Datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf)：RP2350 のハードウェア仕様、レジスタおよびメモリマップ  
   
 <!-- ボード独自の追加章がある場合は、ここから「## 9. 〜」として追加する -->
 ## 9. MicroPython
