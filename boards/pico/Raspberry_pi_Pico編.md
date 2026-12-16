@@ -994,21 +994,12 @@ int main(void)
 
 ## 5. コーディング・ビルド・書込み（FreeRTOS）
 
-本章では、リアルタイム OS（RTOS）である **FreeRTOS** を導入し、複数タスクの並行動作およびタスク間通信の実装と実機での動作確認を行う。
-
-### 5.1 FreeRTOS の導入・設定
-
-この節では、マルチタスク OS である **FreeRTOS** をプロジェクトへ導入し、複数の処理をタスクとして並行動作させるための設定を行う。
-
-RTOS の基礎知識として理解してほしい内容は以下の通り。
-
-<div style="margin-left: 1.5em;">
-
+本章では、リアルタイム OS（RTOS）である **FreeRTOS** を導入し、複数タスクの並行動作およびタスク間通信の実装と実機での動作確認を行う。  
+なお、RTOS の基礎知識を以下に示す。  
 <details>
 <summary>RTOS なしの題材との違い</summary>
 
-第 4 章のプログラムでは、1 つのループ内で経過時間を計算したり、タイマ割込みと共有変数・割込み禁止処理を組み合わせてタイミングを管理したりする必要があった。
-
+第 4 章のプログラムでは、1 つのループ内で経過時間を計算したり、タイマ割込みと共有変数・割込み禁止処理を組み合わせてタイミングを管理したりする必要があった。  
 FreeRTOS を導入すると、機能ごとに独立したタスクとして記述できるため、他の処理の待ち時間を意識したタイミング調整や複雑な割込み管理を書かずに、複数の処理を同時に動かしやすくなる。
 
 </details>
@@ -1019,33 +1010,34 @@ FreeRTOS を導入すると、機能ごとに独立したタスクとして記�
 Pico W および Pico 2 W には、計算を行う CPU コアが **2 つ** 搭載されている。  
 FreeRTOS では、設定によって **1 つのコアだけを使う動き** と **2 つのコアを同時に使う動き（SMP: Symmetric Multiprocessing / 対称型マルチプロセッシング）** を切り替えられる。
 
-| 比較項目 | 1 コア動作（本手順書の標準設定） | 2 コア動作（SMP） |
-|---|---|---|
-| **タスクの動き方** | **1 つのコアだけ**を使い、複数のタスクを高速に切り替えながら並行して動かす | **2 つのコアの両方**にタスクを割り振り、本当に同時に動かす |
-| **扱いやすさ** | 同一コア上でタスクが切り替わるため、コア間での同時アクセス競合を考えずに済み、挙動を追いやすい | 2 コアが同時に処理を進めるため、共有データや周辺機器への同時アクセスを防ぐ排他制御（ミューテックスなど）の設計が必要になる |
-
+- **1 コア動作（本手順書の標準設定）**:  
+   **1 つのコア**で複数のタスクを高速に切り替えながら動かす。  
+   処理が同時にぶつかりにくいため挙動を追いやすく、初めて FreeRTOS を使う場合でも扱いやすいのがメリット。  
+- **2 コア動作（SMP）**:  
+   **2 つのコア**にタスクを割り振り、本当に同時に動かす。  
+   重い処理や複数の処理を分けて走らせられるため、処理性能を高めやすいのがメリット。  
+   一方で、2 つの処理が同じデータに同時に触れないよう順番やルールを意識した作りが必要になる。  
 </details>
 
-</div>
-<br>
+### 5.1 FreeRTOS の導入・設定
 
-あらかじめ [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照して新規プロジェクトを作成したうえで、以下の手順を実施する。
+この節では、マルチタスク OS である **FreeRTOS** をプロジェクトへ導入し、複数の処理をタスクとして並行動作させるための設定を行う。  
 
-1. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。  
-2. 下記のリンクより、[Raspberry Pi 公式 FreeRTOS-Kernel GitHub](https://github.com/raspberrypi/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。  
-3. ページ右上の **Code** ボタンをクリックする。  
+1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成) を参照して新規プロジェクトを作成する。 
+2. プロジェクトのルートフォルダ（`CMakeLists.txt` がある階層）をエクスプローラーで開く。  
+3. 下記のリンクより、[Raspberry Pi 公式 FreeRTOS-Kernel GitHub](https://github.com/raspberrypi/FreeRTOS-Kernel)（FreeRTOS のプログラム本体）にアクセスする。  
+4. ページ右上の **Code** ボタンをクリックする。  
    <img src="images/p3/p3_5_freertos_code.png" alt="FreeRTOS-Kernel Code ボタン" width="450">  
-4. **Download ZIP** をクリックしてダウンロードする。  
+5. **Download ZIP** をクリックしてダウンロードする。  
    <img src="images/p3/p3_5_freertos_download.png" alt="FreeRTOS-Kernel ダウンロード" width="450">  
-5. ダウンロードした ZIP ファイルを展開する。  
+6. ダウンロードした ZIP ファイルを展開する。  
    <img src="images/p3/p3_5_freertos_unzip.png" alt="FreeRTOS-Kernel 解凍" width="450">  
-6. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更する。  
-   フォルダ名は任意だが、手順を統一するためにこの名称とする。  
+7. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更する（フォルダ名は任意だが、手順を統一するためにこの名称とする）。  
    <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="450">
-7. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
-8. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
+8. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
+9. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
    <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル生成" width="450">  
-9. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
+10. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
 
    <details>
    <summary>FreeRTOSConfig.h の記述内容（クリックして詳細を表示）</summary>
@@ -1149,7 +1141,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    </details>
    <br>
 
-10. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **3 箇所** に設定を追記して保存する。  
+11. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **3 箇所** に設定を追記して保存する。  
     <img src="images/p3/p3_5_freertos_cmakelists.png" alt="FreeRTOS CMakeLists" width="600">  
 
     <details>
@@ -1201,8 +1193,8 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
     </details>
 
-11. VS Code からコマンドパレット（`Ctrl + Shift + P`）を開き、**Raspberry Pi Pico: Configure CMake** をクリックする。  
-12. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。  
+12. VS Code からコマンドパレット（`Ctrl + Shift + P`）を開き、**Raspberry Pi Pico: Configure CMake** をクリックする。  
+13. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。  
 
 > 確認: ビルドがエラーなく完了すれば成功。  
 
@@ -1261,17 +1253,17 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
       {
          if (s_blink_enabled)
          {
-               led_state = !led_state;
-               set_onboard_led(led_state);
+            led_state = !led_state;
+            set_onboard_led(led_state);
 
-               // 待機を入れて他タスクへ CPU 実行権を譲る（入れないと他タスクへ処理権が回らなくなる）
-               vTaskDelay(pdMS_TO_TICKS(BLINK_DELAY_MS));
+            // ms を Tick 数に変換して待機し、他タスクへ CPU 実行権を譲る（待機なしだと処理権が回らなくなる）
+            vTaskDelay(pdMS_TO_TICKS(BLINK_DELAY_MS));
          }
          else
          {
-               led_state = false;
-               set_onboard_led(false);
-               vTaskDelay(pdMS_TO_TICKS(50));
+            led_state = false;
+            set_onboard_led(false);
+            vTaskDelay(pdMS_TO_TICKS(50));
          }
       }
    }
@@ -1289,7 +1281,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
          // 「未押下 → 押下」に変化した瞬間のみ反転
          if (is_pressed && !prev_pressed)
          {
-               s_blink_enabled = !s_blink_enabled;
+            s_blink_enabled = !s_blink_enabled;
          }
 
          prev_pressed = is_pressed;
@@ -1312,7 +1304,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
       set_onboard_led(false);
 
-      // 優先度（数値が大きいほど高優先度）を指定してタスクを登録
+      // タスクを生成してスケジューラへ登録する（優先度は数値が大きいほど高い）
       xTaskCreate(
          vLedTask,
          "LED_Task",
@@ -1340,26 +1332,6 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
       }
    }
    ```
-
-   </details>
-
-   <details>
-   <summary>プログラムのポイント解説（クリックして詳細を表示）</summary>
-
-   ##### 使用している主な FreeRTOS 関数・マクロ
-   | 関数・マクロ名 | 役割 | 本プログラムでの使い方 |
-   |---|---|---|
-   | **`xTaskCreate()`** | 新しいタスクを作成し、FreeRTOS の管理対象（スケジューラ）に登録する | `main()` 内で `vLedTask`（優先度 `2`）と `vButtonTask`（優先度 `1`）の 2 つを登録している |
-   | **`vTaskDelay()`** | 指定した時間だけ現在のタスクを「待機状態」にし、CPU の実行権を他のタスクへ譲る | `vLedTask` では 250 ms（点滅時）または 50 ms（消灯維持時）、`vButtonTask` では 20 ms の待機に使用。待機中は別のタスクが動くため処理が止まらない |
-   | **`pdMS_TO_TICKS()`** | ミリ秒（ms）を FreeRTOS 内部の時間単位（Tick 数）へ変換する | `pdMS_TO_TICKS(250)` のように記述することで、`configTICK_RATE_HZ` の設定値に関わらずミリ秒単位で直感的に時間を指定できる |
-   | **`vTaskStartScheduler()`** | 登録されたタスクの管理（スケジューリング）を開始する | `main()` の最後で 1 回だけ呼び出す。この関数を呼んだ瞬間から各タスクが動き始める |
-
-   ##### タスク関数の書き方のルール
-   - **戻り値と引数の型を固定する**: `void 関数名(void *pvParameters)` の形で定義する。
-   - **無限ループ（`while (1)`）で構成する**: タスクは対象ボードの電源が入っている間ずっと動き続ける前提のため、関数の末尾に到達して `return` してはいけない。
-   - **ループ内に必ず待機処理（`vTaskDelay()` など）を入れる**: 待機処理を入れずに無限ループを回すと、同じ優先度や低い優先度のタスクへ処理権が回らなくなる。
-
-   </details>
 
 #### 5.2.5 ビルド
 [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを行う。
@@ -1426,7 +1398,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    #include "queue.h"              // キュー生成（xQueueCreate）、送受信（xQueueSend / xQueueReceive）に使用
 
    #define BUTTON_PIN      14      // GP14
-   #define QUEUE_LENGTH    5       // キューに保持できる最大要素数（FIFO で先入れ先出し）
+   #define QUEUE_LENGTH    5       // FIFO（先入れ先出し）で最大 5 件までイベントを保持し、連打時の取りこぼしを防ぐ
 
    static QueueHandle_t s_button_queue = NULL;
 
@@ -1438,7 +1410,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
       cyw43_arch_lwip_end();
    }
 
-   // 送信側タスク：ボタン押下イベントをキューの末尾へ送信
+   // 送信側タスク：ボタン押下イベントをキューの末尾へ送信する
    void vButtonTask(void *pvParameters)
    {
       (void)pvParameters;
@@ -1449,13 +1421,13 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
          // 内部プルアップ有効のため、押下時に LOW（0）になる
          bool is_pressed = (gpio_get(BUTTON_PIN) == 0);
 
-         // 「未押下 → 押下」に変化した瞬間のみ送信
+         // 「未押下 → 押下」に変化した瞬間のみイベント（値 1）を送信
          if (is_pressed && !prev_pressed)
          {
-               uint8_t event = 1;
+            uint8_t event = 1;
 
-               // キューの末尾へデータをコピー送信（空きができるまで待機）
-               xQueueSend(s_button_queue, &event, portMAX_DELAY);
+            // キュー末尾へコピー送信（空きができるまで待機）
+            xQueueSend(s_button_queue, &event, portMAX_DELAY);
          }
 
          prev_pressed = is_pressed;
@@ -1474,12 +1446,12 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
       while (1)
       {
-         // データが届くまで CPU を使わず待機（portMAX_DELAY で無期限待ち）
-         // vTaskDelay() がなくてもイベント到着時に自動で再開される
+         // キュー先頭から受信（データ到着まで CPU を使わず待機・ブロックする）
+         // portMAX_DELAY 指定により、vTaskDelay() なしでもイベント到着時に自動で再開される
          if (xQueueReceive(s_button_queue, &received_event, portMAX_DELAY) == pdPASS)
          {
-               led_state = !led_state;
-               set_onboard_led(led_state);
+            led_state = !led_state;
+            set_onboard_led(led_state);
          }
       }
    }
@@ -1497,27 +1469,29 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
       set_onboard_led(false);
 
-      // タスク生成・スケジューラ開始より前にキューを生成する
+      // タスク生成・スケジューラ開始より前にキューを生成する（未生成のまま参照すると停止の原因になる）
+      // 1 バイト（uint8_t）のデータを最大 QUEUE_LENGTH（5）個まで保持できるキューを作成
       s_button_queue = xQueueCreate(QUEUE_LENGTH, sizeof(uint8_t));
 
+      // NULL チェックで生成成功を確認してからタスクを登録・起動する
       if (s_button_queue != NULL)
       {
          xTaskCreate(
-               vButtonTask,
-               "Button_Task",
-               configMINIMAL_STACK_SIZE,
-               NULL,
-               2,
-               NULL
+            vButtonTask,
+            "Button_Task",
+            configMINIMAL_STACK_SIZE,
+            NULL,
+            2,
+            NULL
          );
 
          xTaskCreate(
-               vControlTask,
-               "Control_Task",
-               configMINIMAL_STACK_SIZE,
-               NULL,
-               1,
-               NULL
+            vControlTask,
+            "Control_Task",
+            configMINIMAL_STACK_SIZE,
+            NULL,
+            1,
+            NULL
          );
 
          vTaskStartScheduler();
@@ -1530,25 +1504,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    }
    ```
 
-   > 注意: キューの生成（`xQueueCreate`）は、必ずタスク生成（`xTaskCreate`）およびスケジューラ開始（`vTaskStartScheduler`）よりも前に実行すること。未生成のキュー（`NULL`）へアクセスするとプログラムが停止する原因となる。
-
-   </details>
-
-   <details>
-   <summary>プログラムのポイント解説（クリックして詳細を表示）</summary>
-
-   ##### 使用している主な FreeRTOS 関数・マクロ
-   | 関数・マクロ名 | 役割 | 本プログラムでの使い方 |
-   |---|---|---|
-   | **`xQueueCreate()`** | 指定した個数・データサイズのキューをメモリ上に作成する | `main()` 内で `xQueueCreate(5, sizeof(uint8_t))` を呼び出し、1 バイトのデータを最大 5 個まで保持できるキューを作成している |
-   | **`xQueueSend()`** | キューの末尾にデータのコピーを書き込む（送信する） | `vButtonTask` がボタン押下を検知したタイミングで、`event` 変数（値 `1`）をキューへ送信している |
-   | **`xQueueReceive()`** | キューの先頭からデータを取り出す（受信する）。キューが空の間は待機状態になる | `vControlTask` のループ先頭で呼び出し、データが届くまで CPU を消費せずに待機（ブロック）している |
-   | **`portMAX_DELAY`** | キューの空き待ちやデータ到着待ちの最大時間を「無期限」に指定する定数 | `xQueueReceive(..., portMAX_DELAY)` と指定することで、ボタンが押されるまで `vControlTask` が無駄なループを回さず効率よく待機できる |
-
-   ##### キューを使うメリットと注意点
-   - **データの取りこぼしを防げる（FIFO：先入れ先出し）**: 素早くボタンを複数回押下した場合でも、キューに順番にデータが蓄えられるため、受信側タスクは送られた回数分だけ確実に処理を実行できる。
-   - **イベント駆動で効率よく待機できる**: 受信側の `vControlTask` には `vTaskDelay()` を書いていないが、`xQueueReceive()` がデータ到着まで自動的にタスクを待機状態にしてくれる。
-   - **生成順序のルール**: キューは必ず `xTaskCreate()` および `vTaskStartScheduler()` よりも前に `xQueueCreate()` で生成し、戻り値が `NULL` でないことを確認してからタスクを起動する。
+   > 注意: キューの生成（xQueueCreate）は、必ずタスク生成（xTaskCreate）およびスケジューラ開始（vTaskStartScheduler）よりも前に実行すること。未生成のキュー（NULL）へアクセスするとプログラムが停止する原因となる。
 
    </details>
 
