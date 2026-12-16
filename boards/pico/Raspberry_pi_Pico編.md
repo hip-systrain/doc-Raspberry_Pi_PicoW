@@ -1728,7 +1728,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    <br><img src="./images/p4/p4_6.2_Debug_Start_PullDown.png" width="500">  
 7. ▷ マークをクリックして、実行を行う。
    <br><img src="./images/p4/p4_6.2_Debug_of_Start.png" width="500">
-> 確認: VS Code 上に **デバッグ操作バー**（画像参照）が表示されていれば成功。
+> 確認: VS Code 上に **デバッグ操作バー**が表示されていれば成功。
 ><br><img src="./images/p4/p4_6.2_Debug_Control_Bar.png" width="300">
 
 ### 6.3 ブレークポイント・ステップ実行
@@ -1742,7 +1742,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 
 1. [4.1 題材 1: LED 点滅](#41-題材-1-led-点滅) のプロジェクトを開く。
 2. [6.2 デバッグの開始](#62-デバッグの開始) を参照して、デバッグを開始する。
-3. ソースコード内の、**点灯処理** および **消灯処理** にそれぞれブレークポイントを追加する（画像参照）。
+3. ソースコード内の、**点灯処理** および **消灯処理** にそれぞれブレークポイントを追加する。
 	<br><img src="./images/p4/p4_6.3_Debug_BreakPoint.png" width="500">
 4. **F5 キー**を繰り返し押下する。
 >確認：手順4の実行で、黄色いハイライトが**点灯処理**と**消灯処理**を交互に移動していれば成功
@@ -1788,7 +1788,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    <br><img src="./images/p4/p4_6.n_VSCode_Debug_Icon.png" width="300">
 4. **変数** → **Local** とタブを展開し、`press_count` の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_Variable.png" width="300">
-5. ソースコード内の、「`press_count` の値をインクリメントする行」にブレークポイントを追加する（画像参照）。
+5. ソースコード内の、「`press_count` の値をインクリメントする行」にブレークポイントを追加する。
 	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="500">
 6. `press_count`を進める（**F5 キー**と**対象ボードのタクトスイッチ**を交互に繰り返し押下する）。
 >確認：手順6の実行で、`press_count`の値が1ずつ増加していれば成功。
@@ -1808,7 +1808,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    <br><img src="./images/p4/p4_6.n_VSCode_Debug_Icon.png" width="300">
 5.  **変数** → **Local** とタブを展開し、`ptr` の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_Ptr_Address.png" width="300">
-6. ソースコード内の、「`press_count` の値をインクリメントする行」にブレークポイントを追加する（画像参照）。
+6. ソースコード内の、「`press_count` の値をインクリメントする行」にブレークポイントを追加する。
    	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="500">
 7. ブレークポイントまで処理を進める（**F5 キー** を押下してから**対象ボードのタクトスイッチ**を押下する）。
 8. `ptr` の値をコピーして控えておく。
@@ -1844,7 +1844,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 	<br><img src="./images/p4/p4_6.4_Debug_CPU_Register.png" width="300">
 5. 「`main` 関数」から処理が始まっていることを確認し、その際の `pc` の値を観測する。
 	<br><img src="./images/p4/p4_6.4_Debug_HighLight_of_main.png"> 
-6. 「`gpio_callback` 関数」にブレークポイントを追加する（画像参照）。
+6. 「`gpio_callback` 関数」にブレークポイントを追加する。
 	<br><img src="./images/p4/p4_6.4_Debug_CPU_Register_BreakPoint_1.png" width="500">
 7. 手順6で追加したブレークポイントまで処理を進め（**F5 キー** を押下してから**対象ボードのタクトスイッチ**を押下する）、その際の `pc` の値を観測する。
 	<br><img src="./images/p4/p4_6.4_Debug_HighLight_of_KANSUU.png"> 
@@ -1873,7 +1873,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 2. [6.2 デバッグの開始](#62-デバッグの開始) を参照して、デバッグを開始する。
 3. **XPeripherals** → **SIO** とタブを展開し、「タクトスイッチの入力状態に対応する周辺機器レジスタ」である **GPIO_IN** の値を観測できるようにする。
 	<br><img src="./images/p4/p4_6.4_Debug_XPeripherals_Register.png" width="300">
-4. ソースコード内の `press_count` の値をインクリメントする行にブレークポイントを追加する（画像参照）。
+4. ソースコード内の `press_count` の値をインクリメントする行にブレークポイントを追加する。
    	<br><img src="./images/p4/p4_6.4_Debug_UART_BreakPoint.png" width="500">
 5. ブレークポイントまで処理を進める（**F5 キー** を押下してから**対象ボードのタクトスイッチ**を押下する）。
 6. 対象ボードのタクトスイッチを **押下せず** `F10` キーを押下し、**GPIO_IN** を観測する。
