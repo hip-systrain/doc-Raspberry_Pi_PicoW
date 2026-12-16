@@ -1869,6 +1869,8 @@ CPU 内部の演算結果や命令の実行位置などを確認できる。
   
 <!-- ボード独自の追加章がある場合は、ここから「## 9. ～」として追加する -->
 ## 9. MicroPython による開発
+本章では、前章までに C/C++ で扱った題材を用いて、MicroPython における開発手順を示す。
+<br>開発環境の準備から、題材 1 ～ 4 に対応したプログラムの作成・実行、およびデバッグまでの手順を扱う。
 
 ### 9.1 準備・開発環境構築
 
@@ -1961,7 +1963,7 @@ MicroPython 開発を始めるにあたり、以下のツールとファーム�
    <img src="images/p5/p5_9_create_btn.png" alt="Create ボタン押下" width="400">  
 
 > 確認: 新しいウィンドウでプロジェクトが開き、プロジェクト内にデフォルト生成されるファイルである `blink.py` が生成されていれば成功。  
-   <img src="images/p5/p5_9_create_blink.png" alt="blink.py 生成確認" width="400">  
+   <img src="images/p5/p5_9_blink(default)_create.png" alt="blink.py 生成確認" width="400">  
 
 ---
 
@@ -2012,9 +2014,11 @@ PC 上で作成した Python ファイル（例: `led_blink.py`）を対象ボ�
 3. 画面下部に REPL 用のターミナルタブ（プロンプト `>>>`）が自動的に表示されたことを確認する。  
    <img src="images/p5/p5_9_repl_terminal.png" alt="プロジェクト名入力" width="400">  
     > 注意: ターミナルタブが自動的に表示されない場合は、`Ctrl + @` キーを押下してパネルを表示する。  
-4. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `led_blink.py` を新規作成する。  
-   <img src="images/p5/p5_9_led_blink_create.png" alt="led_blink.py 作成" width="200">  
-5. 作成した `led_blink.py` に以下のコードを記述する。  
+4. VS Code のエクスプローラーで、プロジェクトフォルダ直下に新しいファイルを作成する。  
+	<img src="images/p5/p5_9_create_new_file.png" alt="led_blink.py 作成" width="200">  
+5. ファイル名を`led_blink.py`にする。  
+	<img src="images/p5/p5_9_led_blink_create.png" alt="led_blink.py 作成" width="200"> 
+6. 作成した `led_blink.py` に以下のコードを記述する。  
 
    <details>
    <summary>led_blink.py の記述内容（クリックして詳細を表示）</summary>
@@ -2036,12 +2040,12 @@ PC 上で作成した Python ファイル（例: `led_blink.py`）を対象ボ�
 
    </details>
 
-6. `Ctrl + S` キーを押下して `led_blink.py` を保存する。  
-7. エクスプローラータブで `led_blink.py` を右クリックする。  
-8. 表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックしてファイルをボードへ保存する。  
+7. `Ctrl + S` キーを押下して `led_blink.py` を保存する。  
+8. エクスプローラータブで `led_blink.py` を右クリックする。  
+9.  表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックしてファイルをボードへ保存する。  
    <img src="images/p5/p5_9_led_blink_upload.png" alt="ファイルアップロード" width="400">  
-   > 確認: 画面右下に `[led_blink.py の絶対パス] was uploaded successfully.` と表示されればアップロード成功。     
-   <img src="images/p5/p5_9_led_blink_upload_successfully.png" alt="ファイルアップロード成功" width="400">  
+> 確認: 画面右下に `[led_blink.py の絶対パス] was uploaded successfully.` と表示されればアップロード成功。     
+<img src="images/p5/p5_9_led_blink_upload_successfully.png" alt="ファイルアップロード成功" width="400">  
 
 ---
 
@@ -2061,11 +2065,13 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 1. [9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する（[9.2.3 ボードへのファイル保存](#923-ボードへのファイル保存) と同じプロジェクトを開いた状態の VS Code を使用する場合は手順 2 へ進む）。  
 2. VS Code を立ち上げた状態で、対象ボード本体と PC をデータ通信対応の USB ケーブルで接続する。  
 3. 画面下部に REPL 用のターミナルタブ（プロンプト `>>>`）が自動的に表示されたことを確認する。  
-   <img src="images/p5/p5_9_repl_terminal.png" alt="プロジェクト名入力" width="400">  
-   > 注意: ターミナルタブが自動的に表示されない場合は、`Ctrl + @` キーを押下してパネルを表示する。  
-4. VS Code のエクスプローラーで、プロジェクトフォルダ直下に `main.py` を新規作成する。  
+   <br><img src="images/p5/p5_9_repl_terminal.png" alt="プロジェクト名入力" width="400">  
+   > 注意: ターミナルタブが自動的に表示されない場合は、`Ctrl + @` キーを押下してパネルを表示する。
+4. VS Code のエクスプローラーで、プロジェクトフォルダ直下に新しいファイルを作成する。  
+	<img src="images/p5/p5_9_create_new_file.png" alt="led_blink.py 作成" width="200">  
+5. ファイル名を`main.py`にする。  
    <img src="images/p5/p5_9_main_create.png" alt="main.py 作成" width="200">  
-5. 作成した `main.py` に以下のコードを記述する。  
+6. 作成した `main.py` に以下のコードを記述する。  
 
    <details>
    <summary>main.py の記述内容（クリックして詳細を表示）</summary>
@@ -2093,11 +2099,11 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 7. エクスプローラータブで `main.py` を右クリックする。  
 8. 表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックして `main.py` をボードへ転送する。  
    <img src="images/p5/p5_9_main_upload.png" alt="ファイルアップロード" width="400">  
-9. 対象ボードから USB ケーブルをいったん取り外す。  
+9.  対象ボードから USB ケーブルをいったん取り外す。  
 10. 対象ボードへ再度 USB ケーブルを接続する。  
 11. コマンドパレットから `MicroPico: Restart Board and Show Output` を選択する。  
    <img src="images/p5/p5_9_command_palette.png" alt="コマンドパレット" width="400">  
-> 確認: `main.py` が実行（LED が約 0.5 秒間隔で自動的に点滅）されれば成功。  
+> 確認: 対象ボードのオンボード LED が 0.5 秒の間隔で点滅していれば成功。
 
 ---
 
@@ -2111,40 +2117,13 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 対象ボードと機材の配線は、[4.1.2 配線](#412-配線) の項目を参照し、接続を行う。
 
 #### 9.3.3 題材 1 のプロジェクト作成
-以下の手順で MicroPython のプロジェクトを作成する。
-
-1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
-2. サイドバーから New MicroPython Project をクリックする。
-   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
-3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
-4. Create ボタンをクリックする。
-	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
-
-> 確認: 新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに `blink.py` が生成されていれば成功。
-><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+[9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する。
 
 #### 9.3.4 コーディング
 以下の手順で MicroPython のコーディングを行う。
 
 1. プロジェクト内にある `blink.py` を削除する。
 2. プロジェクト内に `main.py` を作成する。
-
-	<details><summary>ファイル名と自動実行について</summary>
-	
-	標準的な MicroPython の仕様において、対象ボードに書き込んだ `.py` ファイルのうち `main.py` と `boot.py` の 2 つは、起動時に自動実行される。
-	<br>本節では作成したプログラムを自動実行させるため、`blink.py`（デフォルトのファイル名）を削除し、`main.py` に変更している。
-
-	| ファイル名 | 実行タイミング | 主な用途 |
-	|:-|:-|:-|
-	| `boot.py` | 起動時（最初） | 初期設定 |
-	| `main.py` | 起動時（`boot.py` の後） | メイン処理 |
-	| その他の `.py` | 実行指示・呼び出し時 | 個別の機能・処理 |
-
-	≪未定≫参考: [MicroPython 公式 - Reset and Boot Sequence](https://docs.micropython.org/en/latest/reference/reset_boot.html)
-
-	</details>
-	<br>
-
 3. `main.py` の内容を以下に変更する。
 
 	<details>
@@ -2176,10 +2155,11 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 	</details>
 
 #### 9.3.5 ビルド
-標準的な MicroPython の仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+MicroPython では、作成したプログラムをそのまま対象ボードに転送して実行できる。
+<br>そのため、C/C++ のような事前ビルドは不要であり、必要な操作手順はない。
 
 #### 9.3.6 書込み
-以下の手順で対象ボードに MicroPython のコードを書き込む。
+以下の手順で対象ボードに MicroPython のプログラムを書き込む。
 
 1. `main.py` を保存する。
 2. 対象ボードと PC が USB ケーブル（黒）で接続されていることを確認する。
@@ -2206,17 +2186,7 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 対象ボードと機材の配線は、[4.1.2 配線](#412-配線) の項目を参照し、接続を行う。
 
 #### 9.4.3 題材 2 のプロジェクト作成
-以下の手順で MicroPython のプロジェクトを作成する。
-
-1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
-2. サイドバーから New MicroPython Project をクリックする。
-   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
-3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
-4. Create ボタンをクリックする。
-	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
-
-> 確認: 新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに `blink.py` が生成されていれば成功。
-><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+[9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する。
 
 #### 9.4.4 コーディング
 以下の手順で MicroPython のコーディングを行う。
@@ -2314,7 +2284,8 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 	</details>
 
 #### 9.4.5 ビルド
-標準的な MicroPython の仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+MicroPython では、作成したプログラムをそのまま対象ボードに転送して実行できる。
+<br>そのため、C/C++ のような事前ビルドは不要であり、必要な操作手順はない。
 
 #### 9.4.6 書込み
 以下の手順で対象ボードに MicroPython のコードを書き込む。
@@ -2346,17 +2317,7 @@ UART を利用してシリアルターミナルにボタンを押下した回数
 対象ボードと機材の配線は、[4.1.2 配線](#412-配線) の項目を参照し、接続を行う。
 
 #### 9.5.3 題材 3 のプロジェクト作成
-以下の手順で MicroPython のプロジェクトを作成する。
-
-1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
-2. サイドバーから New MicroPython Project をクリックする。
-   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
-3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
-4. Create ボタンをクリックする。
-	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
-
-> 確認: 新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに `blink.py` が生成されていれば成功。
-><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+[9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する。
 
 #### 9.5.4 コーディング
 以下の手順で MicroPython のコーディングを行う。
@@ -2476,7 +2437,8 @@ UART を利用してシリアルターミナルにボタンを押下した回数
 	</details>
 
 #### 9.5.5 ビルド
-標準的な MicroPython の仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+MicroPython では、作成したプログラムをそのまま対象ボードに転送して実行できる。
+<br>そのため、C/C++ のような事前ビルドは不要であり、必要な操作手順はない。
 
 #### 9.5.6 書込み
 以下の手順で対象ボードに MicroPython のコードを書き込む。
@@ -2511,17 +2473,7 @@ UART を利用してシリアルターミナルにボタンを押下した回数
 対象ボードと機材の配線は、[4.1.2 配線](#412-配線) の項目を参照し、接続を行う。
 
 #### 9.6.3 題材 4 のプロジェクト作成
-以下の手順で MicroPython のプロジェクトを作成する。
-
-1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
-2. サイドバーから New MicroPython Project をクリックする。
-   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
-3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
-4. Create ボタンをクリックする。
-	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
-
-> 確認: 新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに `blink.py` が生成されていれば成功。
-><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
+[9.2.1 プロジェクトの作成](#921-プロジェクトの作成) を参照し、新規プロジェクトを作成する。
 
 #### 9.6.4 コーディング
 以下の手順で MicroPython のコーディングを行う。
@@ -2587,7 +2539,8 @@ UART を利用してシリアルターミナルにボタンを押下した回数
 	</details>
 
 #### 9.6.5 ビルド
-標準的な MicroPython の仕様において、C/C++ のような事前ビルドは不要であるため、必要な操作手順はない。
+MicroPython では、作成したプログラムをそのまま対象ボードに転送して実行できる。
+<br>そのため、C/C++ のような事前ビルドは不要であり、必要な操作手順はない。
 
 #### 9.6.6 書込み
 以下の手順で対象ボードに MicroPython のコードを書き込む。
