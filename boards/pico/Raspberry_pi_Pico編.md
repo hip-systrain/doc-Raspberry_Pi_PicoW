@@ -1879,7 +1879,7 @@ PC 上で作成した Python ファイル（例: `led_blink.py`）を対象ボ�
 5. 作成した `led_blink.py` に以下のコードを記述する。  
 
    <details>
-   <summary>led_blink.py の記述内容（クリックして詳細を表示）</summary>
+   <summary>led_blink.py のサンプルコード（クリックして詳細を表示）</summary>
 
    ```python
    import time              # 待機処理（sleep）を行うためのモジュールを読み込む
@@ -1930,7 +1930,7 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 5. 作成した `main.py` に以下のコードを記述する。  
 
    <details>
-   <summary>main.py の記述内容（クリックして詳細を表示）</summary>
+   <summary>main.py サンプルコード（クリックして詳細を表示）</summary>
 
    ```python
    import time              # 待機処理（sleep）を行うためのモジュールを読み込む
