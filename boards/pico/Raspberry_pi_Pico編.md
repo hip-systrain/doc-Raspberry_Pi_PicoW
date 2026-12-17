@@ -2095,14 +2095,15 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 
    </details>
 
-6. `Ctrl + S` キーを押下して `main.py` を保存する。  
-7. エクスプローラータブで `main.py` を右クリックする。  
-8. 表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックして `main.py` をボードへ転送する。  
+7. `Ctrl + S` キーを押下して `main.py` を保存する。  
+8. エクスプローラータブで `main.py` を右クリックする。  
+9. 表示されたメニューの **MicroPico >** から **Upload File to Board** をクリックして `main.py` をボードへ転送する。  
    <img src="images/p5/p5_9_main_upload.png" alt="ファイルアップロード" width="400">  
-9.  対象ボードから USB ケーブルをいったん取り外す。  
-10. 対象ボードへ再度 USB ケーブルを接続する。  
-11. コマンドパレットから `MicroPico: Restart Board and Show Output` を選択する。  
-   <img src="images/p5/p5_9_command_palette.png" alt="コマンドパレット" width="400">  
+10. VS Code の画面下部にある `Board　Connected` をクリックし、接続を切断する。  
+    <img src="images/p5/p5_9._MicroPython_DOUSA_Check.png" alt="動作チェック" width="400">  
+11. 対象ボードから USB ケーブルを取り外す。  
+12. 対象ボードへ再度 USB ケーブルを接続する。  
+
 > 確認: 対象ボードのオンボード LED が 0.5 秒の間隔で点滅していれば成功。
 
 ---
@@ -2170,9 +2171,10 @@ MicroPython では、作成したプログラムをそのまま対象ボード�
 >	<br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
 
 #### 9.3.7 動作確認
-1.  キーボードで `Ctrl + Shift + P` キーを押下し、コマンドパレットを開く。
-2.  コマンドパレットから `Restart Board and Show Output` を選択する。
-    <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
+1. VS Code の画面下部にある `Board　Connected` をクリックし、接続を切断する。
+    <br><img src="images/p5/p5_9._MicroPython_DOUSA_Check.png" alt="動作チェック" width="400">  
+2. 対象ボードから USB ケーブルを取り外す。
+3. 対象ボードへ再度 USB ケーブルを接続する。
 
 > 確認: 対象ボードのオンボード LED が 0.5 秒の間隔で点滅していれば成功。
 
@@ -2299,10 +2301,11 @@ MicroPython では、作成したプログラムをそのまま対象ボード�
 ><br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
 
 #### 9.4.7 動作確認
-1. キーボードで `Ctrl + Shift + P` キーを押下し、コマンドパレットを開く。
-2. コマンドパレットから `Restart Board and Show Output` を選択する。
-   <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
-3. 対象ボードのタクトスイッチを押下する。
+1. VS Code の画面下部にある `Board　Connected` をクリックし、接続を切断する
+    <br><img src="images/p5/p5_9._MicroPython_DOUSA_Check.png" alt="動作チェック" width="400">  
+2. 対象ボードから USB ケーブルを取り外す。
+3. 対象ボードへ再度 USB ケーブルを接続する。
+4. 対象ボードのタクトスイッチを押下する。
 
 > 確認: タクトスイッチを押下すると LED が点灯し、離すと消灯すれば成功。
 
@@ -2455,13 +2458,13 @@ MicroPython では、作成したプログラムをそのまま対象ボード�
 
 1. [2.1.2 デバッグプローブ経由の接続](#212-デバッグプローブ経由の接続) を参照し、Tera Term との接続を行う。
 	> 注意: Tera Term との接続時、MicroPico が使用する COM ポートも表示されるが、デバッグプローブ側の COM ポートを選択すること。
-2. キーボードで `Ctrl + Shift + P` キーを押下し、コマンドパレットを開く。
-3. コマンドパレットから `Restart Board and Show Output` を選択する。
-   <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
-4. 対象ボードのタクトスイッチを複数回押下する。
+2. VS Code の画面下部にある `Board　Connected` をクリックし、接続を切断する
+    <br><img src="images/p5/p5_9._MicroPython_DOUSA_Check.png" alt="動作チェック" width="400">  
+3. 対象ボードから USB ケーブルを取り外す。
+4. 対象ボードへ再度 USB ケーブルを接続する。
+5. 対象ボードのタクトスイッチを複数回押下する。
 
-> 確認: 手順 4 の実行時、タクトスイッチの押下 1 回ごとに、Tera Term に「**押下回数: （実際の押下回数）回**」が表示されれば成功。
-
+> 確認: 手順 5 の実行時、タクトスイッチの押下 1 回ごとに、Tera Term に「**押下回数: （実際の押下回数）回**」が表示されれば成功。
 
 ### 9.6 題材 4: タイマ割込み
 本節では、MicroPython で [4.4 題材 4: タイマ割込み](#44-題材-4-タイマ割込み) と同様のプログラムを作成する手順を示す。
@@ -2554,9 +2557,10 @@ MicroPython では、作成したプログラムをそのまま対象ボード�
 ><br><img src="./images/p5/p5_9.3_Writing_Finish.png" width="300">
 
 #### 9.6.7 動作確認
-1. キーボードで `Ctrl + Shift + P` キーを押下し、コマンドパレットを開く。
-2. コマンドパレットから `Restart Board and Show Output` を選択する。
-   <br><img src="./images/p5/p5_9.3_Ctrl+Shift+P_Writing_Board.png" width="300">
+1. VS Code の画面下部にある `Board　Connected` をクリックし、接続を切断する
+    <br><img src="images/p5/p5_9._MicroPython_DOUSA_Check.png" alt="動作チェック" width="400">  
+2. 対象ボードから USB ケーブルを取り外す。
+3. 対象ボードへ再度 USB ケーブルを接続する。
 
 > 確認: 対象ボードのオンボード LED が 0.5 秒の間隔で点滅していれば成功。
 
