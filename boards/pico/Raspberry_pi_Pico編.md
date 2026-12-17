@@ -1006,9 +1006,12 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 7. 展開したフォルダの名前を `FreeRTOS-Kernel` に変更する（フォルダ名は任意だが、手順を統一するためにこの名称とする）。  
    <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="450">
 8. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
-9. プロジェクトのルートフォルダ直下に `FreeRTOSConfig.h` を新規作成する。  
-   <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル生成" width="450">  
-10. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
+   <img src="images/p3/p3_5_freertos_folderplacement.png" alt="FreeRTOS ファイル生成" width="450">  
+9. VS Code でプロジェクトを開き、`新しいファイル` ボタンをクリックする。  
+   <img src="images/p3/p3_5_freertos_newfile.png" alt="FreeRTOS 新しいファイル" width="300">  
+10. `FreeRTOSConfig.h` と入力し、ファイルを新規作成する。  
+   <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル保存" width="300">  
+11. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
 
    <details>
    <summary>FreeRTOSConfig.h の記述内容（クリックして詳細を表示）</summary>
@@ -1112,60 +1115,51 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    </details>
    <br>
 
-11. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **3 箇所** に設定を追記して保存する。  
-    <img src="images/p3/p3_5_freertos_cmakelists.png" alt="FreeRTOS CMakeLists" width="600">  
+12. プロジェクトのルートフォルダ直下にある `CMakeLists.txt` を開き、以下の **3 箇所** に設定を追記して保存する。  
+    <img src="images/p3/p3_5_freertos_cmakelists.png" alt="FreeRTOS CMakeLists" width="300">  
 
     <details>
     <summary>CMakeLists.txt の追記内容（クリックして詳細を表示）</summary>
 
     ##### ① ポート設定を追記する
-    `pico_sdk_init()` のすぐ下に、使用する対象ボードに合わせて以下を追記する。
+    `pico_sdk_init()` のすぐ下に、使用する対象ボードに合わせて以下を追記する。  
 
-    - **Pico W を使用する場合**（こちらを記載）
+    - **Pico W を使用する場合**  
       ```cmake
-      # Initialise the Raspberry Pi Pico SDK
-      pico_sdk_init()
-
       include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
       ```
+      <img src="images/p3/p3_5_RP2040_port.png" alt="Pico W ポート" width="800">  
 
-    - **Pico 2 W を使用する場合**（こちらを記載）
+    - **Pico 2 W を使用する場合**  
       ```cmake
-      # Initialise the Raspberry Pi Pico SDK
-      pico_sdk_init()
-
       include(${CMAKE_CURRENT_LIST_DIR}/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2350_ARM_NTZ/FreeRTOS_Kernel_import.cmake)
       ```
+      <img src="images/p3/p3_5_RP2350_port.png" alt="Pico 2 W ポート" width="800">  
 
     ##### ② インクルードフォルダ設定を追記する
-    手順 9 で保存した `FreeRTOSConfig.h` を読み込ませるため、`add_executable(...)` ブロックのすぐ下に以下を追記する。
+    手順 9 で保存した `FreeRTOSConfig.h` を読み込ませるため、`add_executable(...)` ブロックのすぐ下に以下を追記する。  
 
     ```cmake
-    # FreeRTOSConfig.h を読み込むためにルートフォルダを追加
-    target_include_directories(プロジェクト名 PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
-    )
+      ${CMAKE_CURRENT_LIST_DIR}
     ```
+    <img src="images/p3/p3_5_includesetting.png" alt="インクルードフォルダ設定" width="400">  
 
     > 注意: 上記内容がテンプレートに最初から記述されている場合は、本手順をスキップし、③ を行う。
 
     ##### ③ FreeRTOS 本体のライブラリを追記する
-    `# Add any user requested libraries` 直下の `target_link_libraries` に以下を追記する。
+    `# Add any user requested libraries` 直下の `target_link_libraries` に以下を追記する。  
 
     ```cmake
-    # Add any user requested libraries
-    target_link_libraries(プロジェクト名
-        ...
-        FreeRTOS-Kernel-Heap4        # ← 追記：FreeRTOS 本体のライブラリ
-    )
+      FreeRTOS-Kernel-Heap4
     ```
+    <img src="images/p3/p3_5_library_add.png" alt="Library 追記" width="400">  
 
     > 注意: `CMakeLists.txt` にはプロジェクト固有の設定が自動生成されているため、既存の記述は消さずに追記すること。
 
     </details>
 
-12. VS Code からコマンドパレット（`Ctrl + Shift + P`）を開き、**Raspberry Pi Pico: Configure CMake** をクリックする。  
-13. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。  
+13. VS Code からコマンドパレット（`Ctrl + Shift + P`）を開き、**Raspberry Pi Pico: Configure CMake** をクリックする。  
+14. [4.1.5 ビルド](#415-ビルド) を参照し、ビルドを実行する。  
 
 > 確認: ビルドがエラーなく完了すれば成功。  
 
@@ -1184,6 +1178,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 #### 5.2.3 題材 5 のプロジェクト作成と FreeRTOS の導入
 1. [3. プロジェクト作成](#3-プロジェクト作成) を参照してプロジェクトを作成する。  
    その際、手順 7 では以下の項目にチェックを入れて作成を行うこと。  
+   また、記載がない設定項目については変更を加えないこと。  
 
    - `Console over USB` にチェックを入れる。  
    	![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png)  
@@ -1358,6 +1353,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 #### 5.3.3 題材 6 のプロジェクト作成と FreeRTOS の導入
 1. [3. プロジェクト作成](#3-プロジェクト作成) を参照してプロジェクトを作成する。  
    その際、手順 7 では以下の項目にチェックを入れて作成を行うこと。  
+   また、記載がない設定項目については変更を加えないこと。  
 
    - `Console over USB` にチェックを入れる。  
    	![p2_4_pro_d1.png](./images/p2/p2_4_pro_d1.png)  
