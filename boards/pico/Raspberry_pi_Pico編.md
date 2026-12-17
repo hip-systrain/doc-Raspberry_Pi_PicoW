@@ -454,7 +454,7 @@
 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更する。
 
 <details>
-<summary>[プロジェクト名].c の変更（クリックして詳細を表示）</summary>
+<summary>[プロジェクト名].c のサンプルコード（クリックして詳細を表示）</summary>
 
 `[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
 
@@ -577,7 +577,7 @@ int main(void)
 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更する。
 
 <details>
-<summary>[プロジェクト名].c の変更（クリックして詳細を表示）</summary>
+<summary>[プロジェクト名].c のサンプルコード（クリックして詳細を表示）</summary>
 
 `[プロジェクト名].c` 内のコードを以下に変更する。
 
@@ -737,7 +737,7 @@ UART を利用してシリアルターミナルにボタンを押下した回数
 題材 3 の動作に必要なファイルの詳細を記載する。  
 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更する。
 <details>
-<summary>[プロジェクト名].cの変更(クリックして詳細を表示)</summary>
+<summary>[プロジェクト名].c のサンプルコード（クリックして詳細を表示）</summary>
 
 `[プロジェクト名].c` ファイル内のコードを以下に変更する。
 
@@ -897,7 +897,7 @@ int main(void)
 作成したプロジェクト内にある `[プロジェクト名].c` の内容を以下に変更する。
 
 <details>
-<summary>[プロジェクト名].c の変更（クリックして詳細を表示）</summary>
+<summary>[プロジェクト名].c のサンプルコード（クリックして詳細を表示）</summary>
 
 ```c
 #include "pico/stdlib.h"       // Pico SDKの基本機能
@@ -1214,7 +1214,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 2. 既存のコードをすべて削除し、以下の内容を貼り付けて保存する。  
 
    <details>
-   <summary>[プロジェクト名].c の変更（クリックして詳細を表示）</summary>
+   <summary>[プロジェクト名].c のサンプルコード（クリックして詳細を表示）</summary>
 
    `[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
 
@@ -1379,7 +1379,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
 2. 既存のコードをすべて削除し、以下の内容を貼り付けて保存する。  
 
    <details>
-   <summary>[プロジェクト名].c の変更（クリックして詳細を表示）</summary>
+   <summary>[プロジェクト名].c のサンプルコード（クリックして詳細を表示）</summary>
 
    `[プロジェクト名].c` ファイル内のコードを以下の内容に変更する。
 
@@ -2008,7 +2008,7 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 3. `main.py` の内容を以下に変更する。
 
 	<details>
-	<summary>main.py の変更（クリックして詳細を表示）</summary>
+	<summary>main.py のサンプルコード（クリックして詳細を表示）</summary>
 
 	```python
 	from machine import Pin
@@ -2084,7 +2084,7 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 3. `main.py` の内容を以下に変更する。
 
 	<details>
-	<summary>main.py の変更（クリックして詳細を表示）</summary>
+	<summary>main.py のサンプルコード（クリックして詳細を表示）</summary>
 
 	```python
 	from machine import Pin, disable_irq, enable_irq
@@ -2222,7 +2222,7 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 3. `main.py` の内容を以下に変更する。
 
 	<details>
-	<summary>main.py の変更（クリックして詳細を表示）</summary>
+	<summary>main.py のサンプルコード（クリックして詳細を表示）</summary>
 
 	```python
 	from machine import Pin, UART, disable_irq, enable_irq
@@ -2385,7 +2385,7 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 3. `main.py` の内容を以下に変更する。
 
 	<details>
-	<summary>main.py の変更（クリックして詳細を表示）</summary>
+	<summary>main.py のサンプルコード（クリックして詳細を表示）</summary>
 
 	```python
 	from machine import Pin, Timer
