@@ -216,10 +216,10 @@
    ![List All Devices 選択](images/p1/p1_2_zadig_list_all.png)
 9. 上部のプルダウンメニューをクリックし、**RP2 Boot（Interface 1）** を選択する。  
    ![RP2 Boot (Interface 1) 選択](images/p1/p1_2_zadig_device.png)
-10. 赤枠の右側にある上下矢印をクリックし、最新のドライバ（例として本手順書作成時の最新版である `WinUSB（v6.1.7600.16385）` ）を選択する。  
+10. 赤枠の右側にある上下矢印をクリックし、`WinUSB（v6.1.7600.16385）` を選択する。  
     ![WinUSB ドライバ選択](images/p1/p1_2_zadig_winusb.png)
 11. 赤枠内の **Install Driver**（すでにドライバが入っている場合は **Reinstall Driver**）をクリックする。  
-    ![Install Driver ボタン押下](images/p1/p1_2_zadig_install.png)  
+    <img src="images/p1/p1_2_zadig_install.png" width="559">
 
 > 確認: 「The driver was installed successfully.」のダイアログが表示されれば成功。  
 > ![ドライバインストール完了画面](images/p1/p1_2_zadig_ok.png)
