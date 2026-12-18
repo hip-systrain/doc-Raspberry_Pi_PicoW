@@ -2165,10 +2165,10 @@ PC と接続せずに USB 充電器やモバイルバッテリーなどで単体
 
 1. 左側のアクティビティバーにある Raspberry Pi のアイコンをクリックする。
 2. サイドバーから New MicroPython Project をクリックする。
-   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="300">
+   <br><img src="./images/p5/p5_9.3_Make_Python_Project_01.png" width="200">
 3. プロジェクト作成画面が開いたら、Name に任意のプロジェクト名（半角英数字）を入力する。
 4. Create ボタンをクリックする。
-	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="300">
+	<br><img src="./images/p5/p5_9.3_Make_Python_Project_02.png" width="600">
 
 > 確認: 新しいウィンドウでプロジェクトが開き、左側のエクスプローラーに `blink.py` が生成されていれば成功。
 ><br><img src="./images/p5/p5_9.3_Make_Python_Project_03.png" width="300">
