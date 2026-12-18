@@ -1010,12 +1010,14 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    <img src="images/p3/p3_5_freertos_folder.png" alt="FreeRTOS-Kernel 配置" width="450">
 8. 名前を変更した `FreeRTOS-Kernel` フォルダを、プロジェクトのルートフォルダ直下に配置する。  
    <img src="images/p3/p3_5_freertos_folderplacement.png" alt="FreeRTOS ファイル生成" width="450">  
+   > 注意: この時 `FreeRTOS-Kernel` フォルダ直下に `examples` や `include` フォルダなどが配置されているかを確認する。  
+   > <img src="images/p3/p3_5_freertos_directories.png" alt="FreeRTOS ファイル生成" width="450">  
+
 9. VS Code でプロジェクトを開き、`新しいファイル` ボタンをクリックする。  
    <img src="images/p3/p3_5_freertos_newfile.png" alt="FreeRTOS 新しいファイル" width="300">  
 10. `FreeRTOSConfig.h` と入力し、ファイルを新規作成する。  
    <img src="images/p3/p3_5_freertos_filecreate.png" alt="FreeRTOS ファイル保存" width="300">  
 11. `FreeRTOSConfig.h` の内容を以下に記述して保存する。  
-
    <details>
    <summary>FreeRTOSConfig.h の記述内容（クリックして詳細を表示）</summary>
 
@@ -1185,7 +1187,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    - `Pico W onboard LED` にチェックを入れる。  
 	   ![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png)  
 
-2. [5.1 FreeRTOS の導入・設定](#51-freertos-の導入設定) を実施し、プロジェクトへ FreeRTOS を導入する。  
+2. [5.1 FreeRTOS の導入・設定](#51-freertos-の導入設定) を実施し、作成したプロジェクトへ FreeRTOS を導入する。  
 
 #### 5.2.3 コーディング
 1. 作成したプロジェクト内にある `[プロジェクト名].c` を開く。  
@@ -1358,7 +1360,7 @@ FreeRTOS では、設定によって **1 つのコアだけを使う動き** と
    - `Pico W onboard LED` にチェックを入れる。  
 	   ![p2_4_pro_d1_2.png](./images/p2/p2_4_pro_d1_2.png)  
 
-2. [5.1 FreeRTOS の導入・設定](#51-freertos-の導入設定) を実施し、プロジェクトへ FreeRTOS を導入する。  
+2. [5.1 FreeRTOS の導入・設定](#51-freertos-の導入設定) を実施し、作成したプロジェクトへ FreeRTOS を導入する。  
 
 #### 5.3.3 コーディング
 1. 作成したプロジェクト内にある `[プロジェクト名].c` を開く。  
